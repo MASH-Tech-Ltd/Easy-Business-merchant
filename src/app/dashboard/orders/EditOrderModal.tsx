@@ -192,7 +192,9 @@ export function EditOrderModal({ order, onClose, onSave }: EditOrderModalProps) 
                   onChange={(e) => setStatus(e.target.value)}
                   className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-[#5022C3] bg-white font-medium text-gray-700"
                 >
-                  <option value="pending">Pending (Awaiting Confirmation)</option>
+                  {order.status === 'pending' && (
+                    <option value="pending">Pending (Awaiting Confirmation)</option>
+                  )}
                   <option value="confirmed">Confirmed</option>
                   <option value="shipped">Shipped</option>
                   <option value="delivered">Delivered</option>

@@ -665,8 +665,14 @@ export default function OrdersPage() {
                     <Edit className="w-4 h-4" />
                   </button>
                   <button
-                    onClick={() => setDeleteOrder(order)}
-                    className="w-8 h-8 flex items-center justify-center bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 rounded-lg transition-colors"
+                    onClick={() => order.status === "pending" && setDeleteOrder(order)}
+                    disabled={order.status !== "pending"}
+                    className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors ${
+                      order.status === "pending"
+                        ? "bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 cursor-pointer"
+                        : "bg-gray-100 text-gray-300 cursor-not-allowed"
+                    }`}
+                    title={order.status === "pending" ? "Delete Order" : "Only pending orders can be deleted"}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -687,7 +693,7 @@ export default function OrdersPage() {
                 <th className="px-6 py-4 font-bold">Date</th>
                 <th className="px-6 py-4 font-bold">Total</th>
                 <th className="px-6 py-4 font-bold">Status</th>
-                <th className="px-6 py-4 font-bold text-center">Actions</th>
+                <th className="pl-6 pr-10 py-4 font-bold text-center">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -766,8 +772,8 @@ export default function OrdersPage() {
                     <td className="px-6 py-4">
                       {getStatusBadge(order.status)}
                     </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center justify-center gap-2">
+                    <td className="pl-6 pr-10 py-4">
+                      <div className="flex items-center justify-end gap-2">
                         {order.status === "pending" && (
                           <button
                             onClick={() => handleQuickConfirmOrder(order)}
@@ -870,9 +876,14 @@ export default function OrdersPage() {
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
-                          onClick={() => setDeleteOrder(order)}
-                          className="w-8 h-8 flex items-center justify-center bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 rounded-xl transition-colors tooltip"
-                          title="Delete Order"
+                          onClick={() => order.status === "pending" && setDeleteOrder(order)}
+                          disabled={order.status !== "pending"}
+                          className={`w-8 h-8 flex items-center justify-center rounded-xl transition-colors tooltip ${
+                            order.status === "pending"
+                              ? "bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 cursor-pointer"
+                              : "bg-gray-100 text-gray-300 cursor-not-allowed"
+                          }`}
+                          title={order.status === "pending" ? "Delete Order" : "Only pending orders can be deleted"}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
