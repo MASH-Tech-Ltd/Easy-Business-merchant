@@ -4,6 +4,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { io, Socket } from 'socket.io-client';
 import { getWsUrl } from '@/utils/api';
+import { registerMerchantFcmToken, unregisterMerchantFcmToken } from '@/utils/fcm';
+import FcmPermissionPrompt from '@/components/FcmPermissionPrompt';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -21,6 +23,7 @@ let currentJoinedUserId: string | null = null;
 export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   const [socket, setSocket] = useState<Socket | null>(globalSocket);
   const [isConnected, setIsConnected] = useState(globalSocket?.connected || false);
+  const [activeUserId, setActiveUserId] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -32,7 +35,11 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
         globalSocket.close();
         globalSocket = null;
       }
+      if (currentJoinedUserId) {
+        unregisterMerchantFcmToken();
+      }
       currentJoinedUserId = null;
+      setActiveUserId(null);
       setSocket(null);
       setIsConnected(false);
       return;
@@ -42,6 +49,7 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       user = JSON.parse(storedUser);
     } catch (e) {}
+    setActiveUserId(user?._id ? String(user._id) : null);
 
     if (currentJoinedUserId && currentJoinedUserId !== user?._id) {
       if (globalSocket) {
@@ -78,6 +86,7 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
       if (currentJoinedUserId !== user._id) {
         currentJoinedUserId = user._id;
         currentSocket.emit('join_user_room', user._id);
+        registerMerchantFcmToken(user._id);
         const tenantId = user?.tenantId || user?._id;
         if (tenantId) {
           currentSocket.emit('join_tenant_room', tenantId);
@@ -112,6 +121,7 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <SocketContext.Provider value={{ socket, isConnected }}>
       {children}
+      <FcmPermissionPrompt userId={activeUserId} />
     </SocketContext.Provider>
   );
 };
