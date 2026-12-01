@@ -489,10 +489,10 @@ export default function DashboardOverview() {
                   setShowSeedModal(true);
                   setSeedResult(null);
                 }}
-                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl shadow-xs hover:shadow-md hover:from-violet-700 hover:to-indigo-700 transition-all whitespace-nowrap"
+                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl shadow-xs hover:shadow-md hover:from-sky-600 hover:to-blue-700 transition-all whitespace-nowrap cursor-pointer"
                 title="Seed demo categories and products"
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                {/* <Sparkles className="w-3.5 h-3.5 shrink-0" /> */}
                 <span>Make demo store</span>
               </button>
             )}
@@ -507,7 +507,7 @@ export default function DashboardOverview() {
                 <div className="w-px h-4 bg-gray-200"></div>
                 <button
                   onClick={copyToClipboard}
-                  className="text-gray-400 hover:text-indigo-600 transition-colors p-1"
+                  className="text-gray-400 hover:text-blue-600 transition-colors p-1"
                   title="Copy URL"
                 >
                   <Copy className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -516,7 +516,7 @@ export default function DashboardOverview() {
                   href={storeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg hover:bg-indigo-100 transition-colors shrink-0"
+                  className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold bg-sky-50 text-blue-600 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg hover:bg-sky-100 transition-colors shrink-0"
                 >
                   <span>View Store</span>
                   <ExternalLink className="w-3 h-3" />
@@ -1239,10 +1239,10 @@ export default function DashboardOverview() {
       {/* Floating Action Button */}
       <Link
         href="/dashboard/support"
-        className="fixed bottom-6 right-6 w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-[0_8px_30px_rgb(79,70,229,0.3)] hover:bg-indigo-700 hover:scale-105 transition-all duration-300 z-50"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-sky-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-[0_8px_30px_rgb(14,165,233,0.35)] hover:from-sky-600 hover:to-blue-700 hover:scale-105 transition-all duration-300 z-50"
       >
         <Headset className="w-6 h-6" />
-        <span className="absolute top-2 right-2 w-3 h-3 bg-green-400 border-2 border-indigo-600 rounded-full"></span>
+        <span className="absolute top-2 right-2 w-3 h-3 bg-green-400 border-2 border-blue-600 rounded-full"></span>
       </Link>
 
       {/* ── Seed Demo Data Modal ─────────────────────────────────────────────── */}

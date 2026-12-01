@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Plus, Search, Edit, Trash2, Package, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Plus, Search, Edit, Trash2, Package, ChevronLeft, ChevronRight, X, Copy, Check, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { api } from '@/utils/api';
 import { getMerchantProductThumbnailUrl } from '@/utils/imageOptimizer';
@@ -10,6 +10,7 @@ import toast from 'react-hot-toast';
 interface Product {
   _id: string;
   title: string;
+  slug?: string;
   originalPrice: number;
   discountedPrice: number;
   images?: {
@@ -24,9 +25,17 @@ interface Product {
   clicksCount?: number;
 }
 
+interface StoreInfo {
+  slug?: string;
+  customDomain?: string;
+  domainStatus?: string;
+  name?: string;
+}
+
 let globalProductsCache: Product[] = [];
 let globalTotalPages = 1;
 let globalTotalRecords = 0;
+let globalStoreInfoCache: StoreInfo | null = null;
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>(globalProductsCache);
@@ -45,6 +54,10 @@ export default function ProductsPage() {
   const [sortOrder, setSortOrder] = useState('');
   const [categories, setCategories] = useState<any[]>([]);
 
+  // Store info for product URL copy/share
+  const [storeInfo, setStoreInfo] = useState<StoreInfo | null>(globalStoreInfoCache);
+  const [copiedProductId, setCopiedProductId] = useState<string | null>(null);
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -54,7 +67,19 @@ export default function ProductsPage() {
         console.error('Error fetching categories:', e);
       }
     };
+    const fetchStoreInfo = async () => {
+      try {
+        const response = await api.get('/tenants/my-store');
+        if (response.data?.data) {
+          globalStoreInfoCache = response.data.data;
+          setStoreInfo(response.data.data);
+        }
+      } catch (e) {
+        console.error('Error fetching store info:', e);
+      }
+    };
     fetchCategories();
+    fetchStoreInfo();
   }, []);
 
   // Modals
@@ -103,6 +128,92 @@ export default function ProductsPage() {
       toast.error(error.response?.data?.message || 'Failed to delete product');
     } finally {
       setIsDeleting(false);
+    }
+  };
+
+  const getProductUrl = (product: Product): string | null => {
+    if (!storeInfo?.slug) {
+      toast.error('Store URL is still loading. Please try again.');
+      return null;
+    }
+
+    const baseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN || 'localhost:3000';
+    const protocol = process.env.NEXT_PUBLIC_BASE_DOMAIN ? 'https' : 'http';
+    const customDomain = storeInfo.customDomain
+      ?.trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .split('/')[0];
+
+    const isLocalhost = typeof window !== 'undefined' && window.location.hostname.includes('localhost');
+    const origin =
+      customDomain && storeInfo.domainStatus === 'active' && !isLocalhost
+        ? `https://${customDomain}`
+        : `${protocol}://${storeInfo.slug}.${baseDomain}`;
+
+    const identifier = product.slug ? encodeURIComponent(product.slug) : product._id;
+    return `${origin}/product/${identifier}`;
+  };
+
+  const copyTextToClipboard = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return copied;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleCopyProductUrl = async (product: Product) => {
+    const url = getProductUrl(product);
+    if (!url) return;
+
+    const ok = await copyTextToClipboard(url);
+    if (ok) {
+      setCopiedProductId(product._id);
+      toast.success('Product URL copied to clipboard!');
+      setTimeout(() => {
+        setCopiedProductId((prev) => (prev === product._id ? null : prev));
+      }, 2000);
+    } else {
+      toast.error('Failed to copy product URL');
+    }
+  };
+
+  const handleShareProduct = async (product: Product) => {
+    const url = getProductUrl(product);
+    if (!url) return;
+
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: product.title,
+          text: `Check out ${product.title}`,
+          url,
+        });
+        return;
+      } catch (err: any) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+
+    const ok = await copyTextToClipboard(url);
+    if (ok) {
+      toast.success('Product link copied! Ready to share.');
+    } else {
+      toast.error('Unable to share product URL');
     }
   };
 
@@ -240,6 +351,28 @@ export default function ProductsPage() {
                 <div className="flex items-center justify-between pt-3 border-t border-gray-100">
                   {getStatusBadge(product.status || 'ACTIVE')}
                   <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleCopyProductUrl(product)}
+                      className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                        copiedProductId === product._id
+                          ? 'bg-emerald-50 text-emerald-600'
+                          : 'bg-purple-50 text-[#5022C3] hover:bg-purple-100'
+                      }`}
+                      title="Copy Product URL"
+                      aria-label={`Copy URL for ${product.title}`}
+                    >
+                      {copiedProductId === product._id ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleShareProduct(product)}
+                      className="w-8 h-8 flex items-center justify-center bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer"
+                      title="Share Product"
+                      aria-label={`Share ${product.title}`}
+                    >
+                      <Share2 className="w-4 h-4" />
+                    </button>
                     <Link 
                       href={`/dashboard/products/${product._id}/edit`}
                       className="w-8 h-8 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-lg transition-colors"
@@ -342,6 +475,28 @@ export default function ProductsPage() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyProductUrl(product)}
+                          className={`w-8 h-8 flex items-center justify-center rounded-xl transition-colors tooltip cursor-pointer ${
+                            copiedProductId === product._id
+                              ? 'bg-emerald-50 text-emerald-600'
+                              : 'bg-purple-50 text-[#5022C3] hover:bg-purple-100'
+                          }`}
+                          title="Copy Product URL"
+                          aria-label={`Copy URL for ${product.title}`}
+                        >
+                          {copiedProductId === product._id ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleShareProduct(product)}
+                          className="w-8 h-8 flex items-center justify-center bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl transition-colors tooltip cursor-pointer"
+                          title="Share Product"
+                          aria-label={`Share ${product.title}`}
+                        >
+                          <Share2 className="w-4 h-4" />
+                        </button>
                         <Link 
                           href={`/dashboard/products/${product._id}/edit`}
                           className="w-8 h-8 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-xl transition-colors tooltip"
