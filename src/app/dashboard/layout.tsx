@@ -52,6 +52,7 @@ import { api } from "@/utils/api";
 import { useSocket } from "@/context/SocketContext";
 import NotificationBell from "@/components/NotificationBell";
 import DemoVideoFloatingButton, { extractYouTubeId } from "@/components/DemoVideoFloatingButton";
+import { PwaSidebarInstallButton, PwaFloatingInstallButton } from "@/components/PwaInstallButton";
 import { FaYoutube } from "react-icons/fa";
 
 const Badge = ({
@@ -985,6 +986,7 @@ export default function DashboardLayout({
 
         {/* Subscription Status Card */}
         <div className="p-4 border-t border-white/10 bg-[#122846]">
+          <PwaSidebarInstallButton />
           {subscriptionExpired ? (
             <div className="border border-red-500/30 rounded-xl p-3 bg-red-500/10 shadow-sm">
               <div className="flex items-center gap-2 mb-1">
@@ -1358,6 +1360,9 @@ export default function DashboardLayout({
           demoVideos={demoVideos}
           masterEnabled={demoVideosMasterEnabled}
         />
+
+        {/* Mobile Floating PWA Get App Button */}
+        <PwaFloatingInstallButton />
       </main>
 
       <Toaster position="top-right" />

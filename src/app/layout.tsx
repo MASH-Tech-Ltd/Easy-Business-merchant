@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.masheco.com/',
   },
+  manifest: '/manifest.webmanifest',
   appleWebApp: {
     title: 'MASH ECO',
     capable: true,

@@ -1,0 +1,25 @@
+{
+  "name": "MASH ECO Merchant Hub",
+  "short_name": "MASH ECO",
+  "description": "Manage your MASH ECO store, orders, products, and real-time notifications.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F2342",
+  "theme_color": "#0F2342",
+  "icons": [
+    {
+      "src": "/masheco-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/masheco-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
