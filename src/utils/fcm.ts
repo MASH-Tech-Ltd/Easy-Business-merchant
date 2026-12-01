@@ -78,12 +78,8 @@ export async function registerMerchantFcmToken(
 
     if (!token) return null;
 
-    const cachedKey = `fcm_token_merchant_${userId}`;
-    if (localStorage.getItem(cachedKey) !== token) {
-      await api.post('/notifications/fcm-token', { token });
-      localStorage.setItem(cachedKey, token);
-      localStorage.setItem('fcm_active_merchant_token', token);
-    }
+    await api.post('/notifications/fcm-token', { token });
+    localStorage.setItem('fcm_active_merchant_token', token);
 
     if (!foregroundListenerBound) {
       foregroundListenerBound = true;
