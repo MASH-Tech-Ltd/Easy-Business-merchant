@@ -18,7 +18,9 @@ import {
   Filter, 
   CreditCard,
   Sparkles,
-  PlusCircle
+  PlusCircle,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { useSocket } from '@/context/SocketContext';
 import { billingCacheStore } from '@/utils/billingCache';
@@ -46,6 +48,9 @@ function PaymentHistoryContent() {
   const [loading, setLoading] = useState(!hasCache);
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
+  const [resourcePurchases, setResourcePurchases] = useState<any[]>([]);
+  const [resourcePage, setResourcePage] = useState(1);
+  const RESOURCE_PAGE_SIZE = 5;
   
   // Edit State
   const [editingPayment, setEditingPayment] = useState<PaymentSubmission | null>(null);
@@ -65,10 +70,16 @@ function PaymentHistoryContent() {
       if (billingCacheStore.myPayments === null) {
         setLoading(true);
       }
-      const res = await api.get('/billing/my-payments');
+      const [res, rRes] = await Promise.all([
+        api.get('/billing/my-payments'),
+        api.get('/resources/addons/my-purchases').catch(() => ({ data: { data: [] } })),
+      ]);
       if (res.data?.data) {
         setMyPayments(res.data.data);
         billingCacheStore.myPayments = res.data.data;
+      }
+      if (rRes.data?.data) {
+        setResourcePurchases(rRes.data.data);
       }
     } catch (error) {
       console.error('Failed to load payment history', error);
@@ -335,6 +346,92 @@ function PaymentHistoryContent() {
           </table>
         </div>
       </div>
+
+      {/* Resource Add-on Purchase History */}
+      {resourcePurchases.length > 0 && (() => {
+        const totalResourcePages = Math.max(1, Math.ceil(resourcePurchases.length / RESOURCE_PAGE_SIZE));
+        const safePage = Math.min(resourcePage, totalResourcePages);
+        const startIdx = (safePage - 1) * RESOURCE_PAGE_SIZE;
+        const paginatedResources = resourcePurchases.slice(startIdx, startIdx + RESOURCE_PAGE_SIZE);
+
+        return (
+          <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-bold text-gray-900">Resource Add-on Purchase History</h3>
+              <span className="text-xs text-gray-500 font-medium">
+                Total: {resourcePurchases.length}
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs text-left">
+                <thead className="text-gray-500 border-b border-gray-100">
+                  <tr>
+                    <th className="py-2 pr-3">Add-on</th>
+                    <th className="py-2 pr-3">Qty</th>
+                    <th className="py-2 pr-3">Amount</th>
+                    <th className="py-2 pr-3">Status</th>
+                    <th className="py-2">Expires</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {paginatedResources.map((rp) => (
+                    <tr key={rp._id}>
+                      <td className="py-2.5 pr-3 font-semibold text-gray-900">{rp.snapshot?.name}</td>
+                      <td className="py-2.5 pr-3 text-gray-700">{rp.quantity}</td>
+                      <td className="py-2.5 pr-3 font-bold text-gray-900">৳{rp.totalPrice}</td>
+                      <td className="py-2.5 pr-3">
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold capitalize ${
+                          rp.status === 'active'
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : rp.status === 'pending'
+                              ? 'bg-amber-50 text-amber-700'
+                              : 'bg-gray-100 text-gray-600'
+                        }`}>
+                          {rp.status === 'active' ? <CheckCircle2 className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
+                          {rp.status}
+                        </span>
+                      </td>
+                      <td className="py-2.5 text-gray-600">
+                        {rp.expiresAt ? new Date(rp.expiresAt).toLocaleDateString() : 'Permanent'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {totalResourcePages > 1 && (
+              <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                <span>
+                  Showing {startIdx + 1}–{Math.min(startIdx + RESOURCE_PAGE_SIZE, resourcePurchases.length)} of {resourcePurchases.length}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => setResourcePage((p) => Math.max(1, p - 1))}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed text-gray-700 font-medium cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    Prev
+                  </button>
+                  <span className="px-2 font-semibold text-gray-700">
+                    {safePage} / {totalResourcePages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safePage >= totalResourcePages}
+                    onClick={() => setResourcePage((p) => Math.min(totalResourcePages, p + 1))}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed text-gray-700 font-medium cursor-pointer"
+                  >
+                    Next
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {/* Edit Pending Proof Modal */}
       {editingPayment && (

@@ -211,6 +211,35 @@ export default function AddonsPage() {
     setFormErrors({});
   };
 
+  const handleOpenResourcePaymentModal = (resourceAddon: any, qty: number) => {
+    const totalAmount = Math.round((resourceAddon.effectivePrice || 0) * qty * 100) / 100;
+    const capacityLabel = `${resourceAddon.displayQuantity * qty} ${resourceAddon.displayUnit}`;
+
+    setPaymentModal({
+      isOpen: true,
+      addon: {
+        _id: resourceAddon.id,
+        name: `${resourceAddon.name} (+${capacityLabel})`,
+        slug: `resource-${resourceAddon.category}`,
+        price: totalAmount,
+        description: resourceAddon.description || `Add +${capacityLabel} to your store resource quota.`,
+        defaultLimit: capacityLabel,
+        isResourceAddon: true,
+        resourceQuantity: qty,
+      },
+      existingPayment: null,
+    });
+
+    setPaymentForm({
+      provider: platformAccounts[0]?.provider || 'bKash',
+      senderNumber: '',
+      transactionId: '',
+      amount: String(totalAmount),
+      note: `Purchase of ${resourceAddon.name} x${qty} (+${capacityLabel})`,
+    });
+    setFormErrors({});
+  };
+
   const handleClosePaymentModal = () => {
     setPaymentModal({ isOpen: false, addon: null, existingPayment: null });
     setFormErrors({});
@@ -266,6 +295,23 @@ export default function AddonsPage() {
 
     try {
       setSubmittingPayment(true);
+
+      if (addon.isResourceAddon) {
+        await api.post('/resources/addons/purchase', {
+          addonId: addon._id,
+          quantity: addon.resourceQuantity || 1,
+          payment: {
+            provider: paymentForm.provider,
+            senderNumber: isMobileBanking ? sanitizedMobile : rawSender,
+            transactionId: paymentForm.transactionId.trim(),
+            note: paymentForm.note.trim(),
+          },
+        });
+        toast.success(`Payment proof submitted for ${addon.name}! Admin will verify shortly.`);
+        handleClosePaymentModal();
+        fetchData();
+        return;
+      }
 
       // 1. Submit Addon Purchase Request if not already requested
       const purchasedAddon = purchasedAddons.find(p => p.id === addon._id);
@@ -1000,7 +1046,10 @@ export default function AddonsPage() {
         </div>
       )}
 
-      <ResourceAddonsSection platformAccounts={platformAccounts} />
+      <ResourceAddonsSection
+        platformAccounts={platformAccounts}
+        onSelectResourceAddon={handleOpenResourcePaymentModal}
+      />
     </div>
   );
 }
