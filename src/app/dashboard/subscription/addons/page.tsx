@@ -41,7 +41,8 @@ export default function AddonsPage() {
 
   const [addons, setAddons] = useState<any[]>(billingCacheStore.addons || []);
   const [currentPackage, setCurrentPackage] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState<'all' | 'basic' | 'standard' | 'premium' | 'active'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'basic' | 'standard' | 'premium' | 'active' | 'resource'>('all');
+  const [resourceAddonsCount, setResourceAddonsCount] = useState<number | null>(null);
   const [purchasedAddons, setPurchasedAddons] = useState<{
     id: string;
     status: string;
@@ -428,6 +429,9 @@ export default function AddonsPage() {
   };
 
   const displayedAddons = addons.filter((addon) => {
+    if (activeTab === 'resource') {
+      return false;
+    }
     if (activeTab === 'basic') {
       return addon.applicablePlans?.includes('basic');
     }
@@ -529,6 +533,17 @@ export default function AddonsPage() {
               >
                 Active Add-ons ({purchasedAddons.filter(p => p.status === 'active').length})
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('resource')}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  activeTab === 'resource'
+                    ? 'bg-gradient-to-r from-[#122846] to-[#0284c7] text-white shadow-md shadow-slate-900/15'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                }`}
+              >
+                Storage &amp; Bandwidth{resourceAddonsCount !== null ? ` (${resourceAddonsCount})` : ''}
+              </button>
             </div>
 
             {currentPackage && (
@@ -545,6 +560,7 @@ export default function AddonsPage() {
           </div>
 
           {/* Add-ons Grid */}
+          {activeTab !== 'resource' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-6 w-full">
             {displayedAddons.map((addon) => {
               const purchasedAddon = purchasedAddons.find(p => p.id === addon._id);
@@ -805,6 +821,7 @@ export default function AddonsPage() {
               );
             })}
           </div>
+          )}
         </div>
       ) : (
         <div className="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm max-w-2xl mx-auto">
@@ -1049,6 +1066,8 @@ export default function AddonsPage() {
       <ResourceAddonsSection
         platformAccounts={platformAccounts}
         onSelectResourceAddon={handleOpenResourcePaymentModal}
+        onLoadedCount={setResourceAddonsCount}
+        hidden={activeTab !== 'all' && activeTab !== 'resource'}
       />
     </div>
   );

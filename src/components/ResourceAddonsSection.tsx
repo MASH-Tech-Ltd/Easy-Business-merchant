@@ -10,28 +10,42 @@ const CATEGORY_META: Record<string, { label: string; icon: any; badge: string }>
   general_bandwidth: { label: 'General Traffic', icon: Globe, badge: 'bg-blue-50 text-blue-700' },
 };
 
+let cachedResourceAddons: any[] | null = null;
+
 export default function ResourceAddonsSection({
   onSelectResourceAddon,
+  onLoadedCount,
+  hidden = false,
 }: {
   platformAccounts?: any[];
   onSelectResourceAddon?: (addon: any, qty: number) => void;
+  onLoadedCount?: (count: number) => void;
+  hidden?: boolean;
 }) {
-  const [addons, setAddons] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [addons, setAddons] = useState<any[]>(cachedResourceAddons || []);
+  const [loading, setLoading] = useState(cachedResourceAddons === null);
   const [customQtyById, setCustomQtyById] = useState<Record<string, number>>({});
 
   const load = async () => {
     try {
       const aRes = await api.get('/resources/addons');
-      setAddons(aRes.data?.data || []);
+      const list = aRes.data?.data || [];
+      cachedResourceAddons = list;
+      setAddons(list);
+      onLoadedCount?.(list.length);
     } catch {
-      // silent if no active subscription yet
+      if (cachedResourceAddons === null) {
+        onLoadedCount?.(0);
+      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
+    if (cachedResourceAddons !== null) {
+      onLoadedCount?.(cachedResourceAddons.length);
+    }
     load();
   }, []);
 
@@ -50,16 +64,7 @@ export default function ResourceAddonsSection({
     setCustomQtyById((prev) => ({ ...prev, [a.id]: next }));
   };
 
-  if (loading) {
-    return (
-      <div className="mt-8 pt-8 border-t border-gray-200 flex items-center gap-2 text-xs text-gray-500">
-        <Loader2 className="w-4 h-4 animate-spin" />
-        <span>Loading storage &amp; bandwidth add-ons...</span>
-      </div>
-    );
-  }
-
-  if (addons.length === 0) return null;
+  if (hidden || loading || addons.length === 0) return null;
 
   return (
     <div className="space-y-5 mt-8 pt-8 border-t border-gray-200">
