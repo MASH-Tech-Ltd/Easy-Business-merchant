@@ -89,7 +89,7 @@ export default function MediaUsageCard() {
       ? 'bg-red-500'
       : quota && quota.usedPercent >= 85
         ? 'bg-amber-500'
-        : 'bg-indigo-600';
+        : 'bg-blue-600';
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-xs">

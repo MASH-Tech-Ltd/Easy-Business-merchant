@@ -209,7 +209,7 @@ export default function CheckoutLeadsPage() {
             <select 
               value={timeframe} 
               onChange={(e) => setTimeframe(e.target.value)}
-              className="bg-gray-50 border border-gray-200 text-xs sm:text-sm rounded-lg px-2.5 sm:px-3 py-1.5 font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#5022C3] cursor-pointer"
+              className="bg-gray-50 border border-gray-200 text-xs sm:text-sm rounded-lg px-2.5 sm:px-3 py-1.5 font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
             >
               <option value="allTime">All Time</option>
               <option value="thisYear">This Year</option>
@@ -221,7 +221,7 @@ export default function CheckoutLeadsPage() {
           <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             <div className="bg-gradient-to-br from-purple-50 to-white border border-purple-100 rounded-xl p-3 sm:p-4 shadow-sm">
               <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-purple-100 flex items-center justify-center text-[#5022C3] shrink-0">
+                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-purple-100 flex items-center justify-center text-blue-600 shrink-0">
                   <ShoppingCart className="w-3 h-3 sm:w-4 sm:h-4" />
                 </div>
                 <span className="text-[10px] sm:text-sm font-medium text-purple-900 leading-tight">Abandoned Checkouts</span>
@@ -273,7 +273,7 @@ export default function CheckoutLeadsPage() {
                 setPage(1);
               }}
               onKeyDown={(e) => e.key === 'Enter' && fetchLeads()}
-              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] w-full bg-white transition-all"
+              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full bg-white transition-all"
             />
           </div>
           <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-xl w-full sm:w-auto justify-center">
@@ -291,7 +291,7 @@ export default function CheckoutLeadsPage() {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   statusFilter === tab.key
-                    ? 'bg-white text-[#5022C3] shadow-sm'
+                    ? 'bg-white text-blue-600 shadow-sm'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -321,12 +321,12 @@ export default function CheckoutLeadsPage() {
         <div className="md:hidden flex-1 p-3 space-y-3 bg-gray-50/50 overflow-y-auto">
           {loading ? (
             <div className="text-center py-10 text-gray-500">
-              <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+              <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
               Loading leads...
             </div>
           ) : leads.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
-              <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-3 mx-auto">
+              <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-3 mx-auto">
                 <Users className="w-6 h-6" />
               </div>
               <h3 className="text-base font-medium text-gray-900 mb-1">No leads found</h3>
@@ -360,7 +360,7 @@ export default function CheckoutLeadsPage() {
                     className="w-full text-left bg-purple-50/50 hover:bg-purple-50 border border-purple-100 rounded-lg p-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-7 h-7 rounded-md bg-white border border-purple-100 flex items-center justify-center text-[#5022C3] shrink-0">
+                      <div className="w-7 h-7 rounded-md bg-white border border-purple-100 flex items-center justify-center text-blue-600 shrink-0">
                         <Package className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
@@ -371,7 +371,7 @@ export default function CheckoutLeadsPage() {
                         <div className="text-[11px] text-gray-500 truncate">{lead.items[0]?.title}</div>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5022C3] shrink-0">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 shrink-0">
                       <Eye className="w-3.5 h-3.5" /> View
                     </span>
                   </button>
@@ -391,7 +391,7 @@ export default function CheckoutLeadsPage() {
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
                         lead.status === 'completed'
                           ? 'bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-200'
-                          : 'bg-purple-50 text-[#5022C3] border-purple-200 hover:bg-purple-100'
+                          : 'bg-purple-50 text-blue-600 border-blue-200 hover:bg-purple-100'
                       }`}
                     >
                       <CheckCircle className="w-3 h-3" />
@@ -436,14 +436,14 @@ export default function CheckoutLeadsPage() {
               {loading ? (
                 <tr>
                   <td colSpan={7} className="text-center py-20 text-gray-500">
-                    <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+                    <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
                     Loading leads...
                   </td>
                 </tr>
               ) : leads.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="text-center py-20">
-                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4 mx-auto">
+                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                       <Users className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-1">No leads found</h3>
@@ -465,7 +465,7 @@ export default function CheckoutLeadsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedLead(lead)}
-                          className="w-full text-left flex items-center gap-2.5 p-2 rounded-xl border border-gray-200/80 bg-gray-50/70 hover:bg-purple-50/60 hover:border-[#5022C3]/35 transition-all cursor-pointer group/btn"
+                          className="w-full text-left flex items-center gap-2.5 p-2 rounded-xl border border-gray-200/80 bg-gray-50/70 hover:bg-purple-50/60 hover:border-blue-600/35 transition-all cursor-pointer group/btn"
                         >
                           {lead.items[0]?.image ? (
                             <img
@@ -474,12 +474,12 @@ export default function CheckoutLeadsPage() {
                               className="w-9 h-9 rounded-lg object-cover border border-gray-200 shrink-0"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-lg bg-purple-100 text-[#5022C3] flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-lg bg-purple-100 text-blue-600 flex items-center justify-center shrink-0">
                               <Package className="w-4 h-4" />
                             </div>
                           )}
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs font-bold text-gray-900 truncate group-hover/btn:text-[#5022C3] transition-colors">
+                            <div className="text-xs font-bold text-gray-900 truncate group-hover/btn:text-blue-600 transition-colors">
                               {lead.items[0]?.title}
                             </div>
                             <div className="text-[11px] text-gray-500 flex items-center gap-1.5 mt-0.5">
@@ -489,7 +489,7 @@ export default function CheckoutLeadsPage() {
                               {typeof lead.subTotal === 'number' && lead.subTotal > 0 && (
                                 <span>· ৳{lead.subTotal.toLocaleString()}</span>
                               )}
-                              <span className="text-[#5022C3] font-semibold inline-flex items-center gap-0.5 ml-auto">
+                              <span className="text-blue-600 font-semibold inline-flex items-center gap-0.5 ml-auto">
                                 <Eye className="w-3 h-3" /> View
                               </span>
                             </div>
@@ -529,7 +529,7 @@ export default function CheckoutLeadsPage() {
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
                             lead.status === 'completed'
                               ? 'bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-200'
-                              : 'bg-purple-50 text-[#5022C3] border-purple-200 hover:bg-purple-100'
+                              : 'bg-purple-50 text-blue-600 border-blue-200 hover:bg-purple-100'
                           }`}
                         >
                           <CheckCircle className="w-3.5 h-3.5" />
@@ -586,7 +586,7 @@ export default function CheckoutLeadsPage() {
                     onClick={() => setPage(i + 1)}
                     className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-lg border text-sm font-semibold transition-colors ${
                       page === i + 1 
-                        ? 'bg-[#5022C3] border-[#5022C3] text-white shadow-sm' 
+                        ? 'bg-blue-600 border-blue-600 text-white shadow-sm' 
                         : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
                     }`}
                   >
@@ -632,7 +632,7 @@ export default function CheckoutLeadsPage() {
                   setFraudErrorModal(null);
                   router.push('/dashboard/subscription/addons');
                 }}
-                className="flex-1 py-3 text-sm font-bold bg-[#5022C3] text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md"
+                className="flex-1 py-3 text-sm font-bold bg-blue-600 text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md"
               >
                 Purchase Add-on
               </button>
@@ -651,7 +651,7 @@ export default function CheckoutLeadsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Gradient Header */}
-            <div className="bg-gradient-to-r from-[#5022C3] to-[#6D38EB] px-6 py-5 text-white flex items-start justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#155dfc] to-[#6D38EB] px-6 py-5 text-white flex items-start justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h2 className="text-lg font-bold tracking-tight">
@@ -692,9 +692,9 @@ export default function CheckoutLeadsPage() {
                     <div className="flex items-center justify-between gap-2">
                       <a
                         href={`tel:${selectedLead.phone}`}
-                        className="inline-flex items-center gap-2 text-sm font-bold text-gray-900 hover:text-[#5022C3] transition-colors"
+                        className="inline-flex items-center gap-2 text-sm font-bold text-gray-900 hover:text-blue-600 transition-colors"
                       >
-                        <Phone className="w-3.5 h-3.5 text-[#5022C3]" />
+                        <Phone className="w-3.5 h-3.5 text-blue-600" />
                         {selectedLead.phone}
                       </a>
                       <button
@@ -703,7 +703,7 @@ export default function CheckoutLeadsPage() {
                           navigator.clipboard.writeText(selectedLead.phone || '');
                           toast.success('Phone number copied');
                         }}
-                        className="text-xs text-gray-400 hover:text-[#5022C3] p-1 rounded cursor-pointer"
+                        className="text-xs text-gray-400 hover:text-blue-600 p-1 rounded cursor-pointer"
                         title="Copy phone"
                       >
                         <Copy className="w-3.5 h-3.5" />
@@ -723,7 +723,7 @@ export default function CheckoutLeadsPage() {
                 <div className="bg-gray-50 border border-gray-100 rounded-xl p-3.5 space-y-1.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Delivery Location</div>
                   <div className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
-                    <MapPin className="w-3.5 h-3.5 text-[#5022C3] shrink-0 mt-0.5" />
+                    <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                     <span>
                       {[selectedLead.address, selectedLead.upazila, selectedLead.district, selectedLead.division]
                         .filter(Boolean)
@@ -737,11 +737,11 @@ export default function CheckoutLeadsPage() {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
-                    <ShoppingCart className="w-3.5 h-3.5 text-[#5022C3]" />
+                    <ShoppingCart className="w-3.5 h-3.5 text-blue-600" />
                     Cart Products ({selectedLead.items?.length || 0})
                   </h3>
                   {typeof selectedLead.subTotal === 'number' && selectedLead.subTotal > 0 && (
-                    <span className="text-xs font-bold text-[#5022C3] bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-100">
+                    <span className="text-xs font-bold text-blue-600 bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-100">
                       Subtotal: ৳{selectedLead.subTotal.toLocaleString()}
                     </span>
                   )}
@@ -760,7 +760,7 @@ export default function CheckoutLeadsPage() {
                               className="w-12 h-12 rounded-xl object-cover border border-gray-200 shrink-0"
                             />
                           ) : (
-                            <div className="w-12 h-12 rounded-xl bg-purple-50 text-[#5022C3] flex items-center justify-center shrink-0">
+                            <div className="w-12 h-12 rounded-xl bg-purple-50 text-blue-600 flex items-center justify-center shrink-0">
                               <Package className="w-5 h-5" />
                             </div>
                           )}
@@ -809,7 +809,7 @@ export default function CheckoutLeadsPage() {
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
                     selectedLead.status === 'completed'
                       ? 'bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-200'
-                      : 'bg-[#5022C3] text-white border-[#5022C3] hover:bg-[#401b9c]'
+                      : 'bg-blue-600 text-white border-blue-600 hover:bg-[#401b9c]'
                   }`}
                 >
                   <CheckCircle className="w-3.5 h-3.5" />

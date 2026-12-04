@@ -186,7 +186,7 @@ export function MultipleImageUpload({
 
             {/* Main Badge */}
             {index === 0 ? (
-              <div className="absolute top-1.5 left-1.5 z-10 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-md">
+              <div className="absolute top-1.5 left-1.5 z-10 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-md">
                 <Star className="w-2.5 h-2.5 fill-current" />
                 Main
               </div>
@@ -261,7 +261,7 @@ export function MultipleImageUpload({
           <div
             className={`relative aspect-square border-2 border-dashed rounded-xl flex flex-col items-center justify-center text-center cursor-pointer p-2 transition-all duration-200 ${
               dragActive
-                ? 'border-[#5022C3] bg-purple-50/50 scale-[0.99]'
+                ? 'border-blue-600 bg-purple-50/50 scale-[0.99]'
                 : error && previewUrls.length === 0
                 ? 'border-red-300 bg-red-50/30'
                 : 'border-gray-200 bg-gray-50/60 hover:bg-gray-100/80 hover:border-gray-300 hover:shadow-sm'
@@ -284,13 +284,13 @@ export function MultipleImageUpload({
                 }
               }}
             />
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center text-[#5022C3] mb-1 group-hover:scale-110 transition-transform">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center text-blue-600 mb-1 group-hover:scale-110 transition-transform">
               <ImagePlus className="w-4 h-4" />
             </div>
             <p className="text-xs font-bold text-gray-800 px-1 truncate w-full">Add Image</p>
             <p className="text-[10px] text-gray-400 mt-0.5 truncate w-full">JPG, PNG, WebP</p>
             {recommendedRatio && (
-              <span className="mt-1 inline-block text-[10px] font-semibold text-[#5022C3] bg-purple-50 px-2 py-0.5 rounded-md border border-purple-100 max-w-[95%] truncate">
+              <span className="mt-1 inline-block text-[10px] font-semibold text-blue-600 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-100 max-w-[95%] truncate">
                 {recommendedRatio}
               </span>
             )}

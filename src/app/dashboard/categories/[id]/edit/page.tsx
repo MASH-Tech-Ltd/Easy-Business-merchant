@@ -198,7 +198,7 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
           <button 
             type="submit" 
             disabled={loading}
-            className="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white bg-[#5022C3] hover:bg-purple-700 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-70"
+            className="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-70"
           >
             <Save className="w-4 h-4" /> {loading ? 'Updating...' : 'Save Changes'}
           </button>

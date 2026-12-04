@@ -239,7 +239,7 @@ export default function ProductsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && fetchProducts()}
-              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] w-full bg-white transition-all"
+              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full bg-white transition-all"
             />
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full sm:w-auto mt-1 sm:mt-0">
@@ -250,7 +250,7 @@ export default function ProductsPage() {
                   setCategoryId(e.target.value);
                   setPage(1); // Reset page on filter change
                 }}
-                className="border border-gray-300 rounded-lg text-xs sm:text-sm px-2.5 sm:px-3 py-2 sm:py-2.5 focus:outline-none focus:border-[#5022C3] bg-white text-gray-600 font-medium flex-1 sm:flex-none min-w-0">
+                className="border border-gray-300 rounded-lg text-xs sm:text-sm px-2.5 sm:px-3 py-2 sm:py-2.5 focus:outline-none focus:border-blue-600 bg-white text-gray-600 font-medium flex-1 sm:flex-none min-w-0">
                 <option value="all">All Categories</option>
                 {categories.map((cat) => (
                   <option key={cat._id} value={cat._id}>{cat.name}</option>
@@ -264,7 +264,7 @@ export default function ProductsPage() {
                   setSortOrder(order === 'default' ? '' : order);
                   setPage(1); // Reset page on sort change
                 }}
-                className="border border-gray-300 rounded-lg text-xs sm:text-sm px-2.5 sm:px-3 py-2 sm:py-2.5 focus:outline-none focus:border-[#5022C3] bg-white text-gray-600 font-medium flex-1 sm:flex-none min-w-0">
+                className="border border-gray-300 rounded-lg text-xs sm:text-sm px-2.5 sm:px-3 py-2 sm:py-2.5 focus:outline-none focus:border-blue-600 bg-white text-gray-600 font-medium flex-1 sm:flex-none min-w-0">
                 <option value="default-default">Sort: Newest</option>
                 <option value="createdAt-asc">Oldest</option>
                 <option value="impressionsCount-desc">Impressions: High to Low</option>
@@ -279,11 +279,11 @@ export default function ProductsPage() {
             {categories.length === 0 ? (
               <button 
                 onClick={() => toast.error('Please create a category first before adding products.')}
-                className="bg-[#5022C3] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap opacity-50 cursor-not-allowed w-full sm:w-auto">
+                className="bg-blue-600 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap opacity-50 cursor-not-allowed w-full sm:w-auto">
                 <Plus className="w-4 h-4 sm:w-5 sm:h-5" /> Add Product
               </button>
             ) : (
-              <Link href="/dashboard/products/new" className="bg-[#5022C3] hover:bg-[#401a9c] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap w-full sm:w-auto">
+              <Link href="/dashboard/products/new" className="bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap w-full sm:w-auto">
                 <Plus className="w-4 h-4 sm:w-5 sm:h-5" /> Add Product
               </Link>
             )}
@@ -294,12 +294,12 @@ export default function ProductsPage() {
         <div className="md:hidden flex-1 p-4 space-y-4 bg-gray-50/50">
           {loading ? (
             <div className="text-center py-10 text-gray-500">
-              <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+              <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
               Loading products...
             </div>
           ) : products.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
-              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4 mx-auto">
+              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                 <Package className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">No products found</h3>
@@ -308,7 +308,7 @@ export default function ProductsPage() {
                 categories.length === 0 ? (
                   <Link href="/dashboard/categories" className="text-red-500 font-bold text-sm hover:underline">Create a category first</Link>
                 ) : (
-                  <Link href="/dashboard/products/new" className="text-[#5022C3] font-bold text-sm hover:underline">Add your first product</Link>
+                  <Link href="/dashboard/products/new" className="text-blue-600 font-bold text-sm hover:underline">Add your first product</Link>
                 )
               )}
             </div>
@@ -339,7 +339,7 @@ export default function ProductsPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2 pt-2 border-t border-gray-100 text-xs">
-                      <span className="bg-purple-50 text-[#5022C3] font-semibold px-2 py-0.5 rounded">
+                      <span className="bg-purple-50 text-blue-600 font-semibold px-2 py-0.5 rounded">
                         {(product.impressionsCount || 0).toLocaleString()} Impressions
                       </span>
                       <span className="bg-blue-50 text-blue-600 font-semibold px-2 py-0.5 rounded">
@@ -357,7 +357,7 @@ export default function ProductsPage() {
                       className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                         copiedProductId === product._id
                           ? 'bg-emerald-50 text-emerald-600'
-                          : 'bg-purple-50 text-[#5022C3] hover:bg-purple-100'
+                          : 'bg-purple-50 text-blue-600 hover:bg-purple-100'
                       }`}
                       title="Copy Product URL"
                       aria-label={`Copy URL for ${product.title}`}
@@ -411,14 +411,14 @@ export default function ProductsPage() {
               {loading ? (
                 <tr>
                   <td colSpan={8} className="text-center py-20 text-gray-500">
-                    <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+                    <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
                     Loading products...
                   </td>
                 </tr>
               ) : products.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="text-center py-20">
-                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4 mx-auto">
+                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                       <Package className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-1">No products found</h3>
@@ -427,7 +427,7 @@ export default function ProductsPage() {
                       categories.length === 0 ? (
                         <Link href="/dashboard/categories" className="text-red-500 font-bold text-sm hover:underline">Create a category first</Link>
                       ) : (
-                        <Link href="/dashboard/products/new" className="text-[#5022C3] font-bold text-sm hover:underline">Add your first product</Link>
+                        <Link href="/dashboard/products/new" className="text-blue-600 font-bold text-sm hover:underline">Add your first product</Link>
                       )
                     )}
                   </td>
@@ -481,7 +481,7 @@ export default function ProductsPage() {
                           className={`w-8 h-8 flex items-center justify-center rounded-xl transition-colors tooltip cursor-pointer ${
                             copiedProductId === product._id
                               ? 'bg-emerald-50 text-emerald-600'
-                              : 'bg-purple-50 text-[#5022C3] hover:bg-purple-100'
+                              : 'bg-purple-50 text-blue-600 hover:bg-purple-100'
                           }`}
                           title="Copy Product URL"
                           aria-label={`Copy URL for ${product.title}`}
@@ -549,7 +549,7 @@ export default function ProductsPage() {
                     onClick={() => setPage(i + 1)}
                     className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-lg border text-sm font-semibold transition-colors ${
                       page === i + 1 
-                        ? 'bg-[#5022C3] border-[#5022C3] text-white shadow-sm' 
+                        ? 'bg-blue-600 border-blue-600 text-white shadow-sm' 
                         : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
                     }`}
                   >

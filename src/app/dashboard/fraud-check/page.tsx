@@ -53,7 +53,7 @@ export default function FraudCheckHistory() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
         <div>
           <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-            <ShieldCheck className="w-6 h-6 text-[#5022C3]" /> Fraud Check History
+            <ShieldCheck className="w-6 h-6 text-blue-600" /> Fraud Check History
           </h2>
           <p className="text-gray-500 mt-1 text-sm">Review historical fraud analyses of your customer orders.</p>
         </div>
@@ -64,7 +64,7 @@ export default function FraudCheckHistory() {
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         {loading ? (
-          <div className="flex justify-center py-20"><div className="animate-spin w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full"></div></div>
+          <div className="flex justify-center py-20"><div className="animate-spin w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full"></div></div>
         ) : checks.length === 0 ? (
           <div className="text-center py-20 text-gray-500">No fraud checks performed yet.</div>
         ) : (

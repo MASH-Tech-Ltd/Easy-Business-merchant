@@ -178,7 +178,7 @@ function PaymentHistoryContent() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 pb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-[#5022C3] text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-blue-600 text-xs font-bold uppercase tracking-wider mb-2">
             <FileText className="w-3.5 h-3.5" /> Billing History
           </div>
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">My Payment History</h1>
@@ -190,7 +190,7 @@ function PaymentHistoryContent() {
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/subscription/payment"
-            className="px-5 py-2.5 rounded-xl bg-[#5022C3] hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2"
           >
             <PlusCircle className="w-4 h-4" /> Make New Payment
           </Link>
@@ -230,7 +230,7 @@ function PaymentHistoryContent() {
             placeholder="Search purpose, TrxID, sender number..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+            className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </div>
 
@@ -239,7 +239,7 @@ function PaymentHistoryContent() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value as any)}
-            className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+            className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
           >
             <option value="all">All Statuses ({totalCount})</option>
             <option value="pending">Pending ({pendingCount})</option>
@@ -269,7 +269,7 @@ function PaymentHistoryContent() {
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-gray-400">
                     <div className="flex items-center justify-center gap-2">
-                      <Loader2 className="w-5 h-5 animate-spin text-[#5022C3]" />
+                      <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
                       <span>Loading payment history...</span>
                     </div>
                   </td>
@@ -458,7 +458,7 @@ function PaymentHistoryContent() {
                   <select
                     value={editForm.provider}
                     onChange={(e) => setEditForm({ ...editForm, provider: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   >
                     <option value="bKash">bKash</option>
                     <option value="Nagad">Nagad</option>
@@ -476,7 +476,7 @@ function PaymentHistoryContent() {
                     required
                     value={editForm.amount}
                     onChange={(e) => setEditForm({ ...editForm, amount: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
               </div>
@@ -488,7 +488,7 @@ function PaymentHistoryContent() {
                   required
                   value={editForm.senderNumber}
                   onChange={(e) => setEditForm({ ...editForm, senderNumber: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
@@ -499,7 +499,7 @@ function PaymentHistoryContent() {
                   required
                   value={editForm.transactionId}
                   onChange={(e) => setEditForm({ ...editForm, transactionId: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
                 <p className="text-[11px] text-gray-400 mt-1">
                   💡 Enter full TrxID or last 6 digits of sender number.
@@ -512,7 +512,7 @@ function PaymentHistoryContent() {
                   type="text"
                   value={editForm.note}
                   onChange={(e) => setEditForm({ ...editForm, note: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
@@ -527,7 +527,7 @@ function PaymentHistoryContent() {
                 <button
                   type="submit"
                   disabled={submittingEdit}
-                  className="px-7 py-2.5 rounded-xl bg-[#5022C3] hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
+                  className="px-7 py-2.5 rounded-xl bg-blue-600 hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
                 >
                   {submittingEdit ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   Save Changes
@@ -545,7 +545,7 @@ export default function PaymentHistoryPage() {
   return (
     <Suspense fallback={
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#5022C3]" />
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     }>
       <PaymentHistoryContent />

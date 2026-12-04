@@ -628,7 +628,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
           <button 
             type="submit" 
             disabled={loading}
-            className="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white bg-[#5022C3] hover:bg-purple-700 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-70"
+            className="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-70"
           >
             <Save className="w-4 h-4" /> {loading ? 'Updating...' : 'Save Changes'}
           </button>
@@ -699,7 +699,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                   <button 
                     type="button"
                     onClick={addVideo}
-                    className="text-sm font-medium text-[#5022C3] flex items-center gap-1 mt-2 hover:underline"
+                    className="text-sm font-medium text-blue-600 flex items-center gap-1 mt-2 hover:underline"
                   >
                     <Plus className="w-3 h-3" /> Add Video URL
                   </button>
@@ -728,7 +728,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                 <button 
                   type="button"
                   onClick={addFeature}
-                  className="text-sm font-medium text-[#5022C3] flex items-center gap-1 mt-2 hover:underline"
+                  className="text-sm font-medium text-blue-600 flex items-center gap-1 mt-2 hover:underline"
                 >
                   <Plus className="w-3 h-3" /> Add Feature
                 </button>
@@ -830,7 +830,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                       <button 
                         type="button"
                         onClick={() => addSpecEntry(groupIndex)}
-                        className="text-sm font-medium text-[#5022C3] flex items-center gap-1 mt-2 hover:underline"
+                        className="text-sm font-medium text-blue-600 flex items-center gap-1 mt-2 hover:underline"
                       >
                         <Plus className="w-3 h-3" /> Add Spec Entry
                       </button>
@@ -911,7 +911,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                         onChange={(e) => handleToggleVariants(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5022C3]"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                     </label>
                   </div>
 
@@ -922,13 +922,13 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                           <span className="text-xs font-bold uppercase tracking-wider text-gray-600">
                             Product Variations
                           </span>
-                          <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-purple-100 text-[#5022C3]">
+                          <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-purple-100 text-blue-600">
                             {variants.length} {variants.length === 1 ? 'Variant' : 'Variants'}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-medium text-gray-500">Total Calculated Stock:</span>
-                          <span className="text-sm font-black text-[#5022C3] bg-white px-2.5 py-0.5 rounded-lg border border-purple-200 shadow-2xs">
+                          <span className="text-sm font-black text-blue-600 bg-white px-2.5 py-0.5 rounded-lg border border-blue-200 shadow-2xs">
                             {variants.reduce((sum, v) => sum + (Number(v.stock) || 0), 0)} units
                           </span>
                         </div>
@@ -952,7 +952,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                 placeholder="e.g. Red, Black, Blue"
                                 value={variant.color}
                                 onChange={(e) => handleVariantChange(index, 'color', e.target.value)}
-                                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5022C3]/30 focus:border-[#5022C3]"
+                                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600"
                               />
                             </div>
                             <div className="sm:col-span-3">
@@ -962,7 +962,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                 placeholder="e.g. S, M, L, XL"
                                 value={variant.size}
                                 onChange={(e) => handleVariantChange(index, 'size', e.target.value)}
-                                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5022C3]/30 focus:border-[#5022C3]"
+                                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600"
                               />
                             </div>
                             <div className="sm:col-span-3">
@@ -973,7 +973,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                 placeholder="e.g. 10"
                                 value={variant.stock}
                                 onChange={(e) => handleVariantChange(index, 'stock', e.target.value)}
-                                className="w-full px-3 py-2 text-sm font-semibold border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5022C3]/30 focus:border-[#5022C3]"
+                                className="w-full px-3 py-2 text-sm font-semibold border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600"
                               />
                             </div>
                             <div className="sm:col-span-2 flex justify-end">
@@ -994,7 +994,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                         <button 
                           type="button"
                           onClick={handleAddVariant}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#5022C3] bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors border border-purple-200"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-600 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors border border-blue-200"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Variant Option</span>
@@ -1030,7 +1030,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                 )}
                 <Link 
                   href="/dashboard/categories/new"
-                  className="w-full mt-4 block text-center px-4 py-2.5 text-sm font-medium text-white bg-[#5022C3] hover:bg-purple-700 rounded-lg transition-colors"
+                  className="w-full mt-4 block text-center px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
                 >
                   Add Category
                 </Link>
@@ -1113,7 +1113,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                   name="isAuthentic"
                   checked={formData.isAuthentic}
                   onChange={handleChange}
-                  className="w-5 h-5 text-[#5022C3] rounded focus:ring-[#5022C3]"
+                  className="w-5 h-5 text-blue-600 rounded focus:ring-blue-600"
                 />
                 <div>
                   <span className="font-semibold text-gray-900 block">100% Authentic Product</span>

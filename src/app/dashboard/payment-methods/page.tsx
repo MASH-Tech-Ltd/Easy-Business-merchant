@@ -150,7 +150,7 @@ export default function PaymentMethodsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-10 h-10 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -160,7 +160,7 @@ export default function PaymentMethodsPage() {
       <div className="mb-6 flex justify-end">
         <button
           onClick={handleAddMethod}
-          className="bg-white border-2 border-[#5022C3] text-[#5022C3] hover:bg-purple-50 px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-2 shadow-sm"
+          className="bg-white border-2 border-blue-600 text-blue-600 hover:bg-purple-50 px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-2 shadow-sm"
         >
           <Plus className="w-5 h-5" /> Add Method
         </button>
@@ -177,7 +177,7 @@ export default function PaymentMethodsPage() {
             <button
               type="button"
               onClick={handleAddMethod}
-              className="bg-[#5022C3] text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:bg-[#401a9c] transition-all inline-flex items-center gap-2"
+              className="bg-blue-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:bg-blue-700 transition-all inline-flex items-center gap-2"
             >
               <Plus className="w-5 h-5" /> Add First Method
             </button>
@@ -185,7 +185,7 @@ export default function PaymentMethodsPage() {
         ) : (
           <div className="space-y-4">
             {methods.map((method, index) => (
-              <div key={method.id} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] relative group transition-all hover:border-purple-200">
+              <div key={method.id} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] relative group transition-all hover:border-blue-200">
                 <div className="absolute top-4 right-4 flex items-center gap-3 z-10">
                   <label className="flex items-center gap-2 cursor-pointer z-10">
                     <span className="text-sm font-medium text-gray-600">Active</span>
@@ -193,7 +193,7 @@ export default function PaymentMethodsPage() {
                       type="checkbox"
                       checked={method.isActive}
                       onChange={(e) => handleChange(method.id, 'isActive', e.target.checked)}
-                      className="w-4 h-4 text-[#5022C3] rounded border-gray-300 focus:ring-[#5022C3]"
+                      className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-600"
                     />
                   </label>
                   <button
@@ -218,7 +218,7 @@ export default function PaymentMethodsPage() {
                     <select
                       value={method.provider}
                       onChange={(e) => handleChange(method.id, 'provider', e.target.value)}
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3] focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     >
                       <option value="bKash">bKash</option>
                       <option value="Nagad">Nagad</option>
@@ -233,7 +233,7 @@ export default function PaymentMethodsPage() {
                     <select
                       value={method.type}
                       onChange={(e) => handleChange(method.id, 'type', e.target.value)}
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3] focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     >
                       <option value="Personal">Personal</option>
                       <option value="Agent">Agent</option>
@@ -249,7 +249,7 @@ export default function PaymentMethodsPage() {
                       placeholder="e.g. 017XXXXXXXX"
                       value={method.number}
                       onChange={(e) => handleChange(method.id, 'number', e.target.value)}
-                      className={`w-full px-4 py-3 bg-gray-50 border ${errors[method.id] ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:ring-[#5022C3]'} rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:border-transparent transition-all`}
+                      className={`w-full px-4 py-3 bg-gray-50 border ${errors[method.id] ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:ring-blue-600'} rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:border-transparent transition-all`}
                     />
                     {errors[method.id] && (
                       <p className="mt-2 text-sm text-red-500 font-medium">{errors[method.id]}</p>
@@ -264,7 +264,7 @@ export default function PaymentMethodsPage() {
                     placeholder="Enter instructions (e.g. Please use Send Money option and put your Order ID as reference)"
                     value={method.instructions}
                     onChange={(e) => handleChange(method.id, 'instructions', e.target.value)}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3] focus:border-transparent transition-all resize-none"
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all resize-none"
                   />
                 </div>
               </div>
@@ -276,7 +276,7 @@ export default function PaymentMethodsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="bg-[#5022C3] hover:bg-[#401a9c] text-white px-10 py-3.5 rounded-xl font-bold shadow-md shadow-purple-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 w-full sm:w-auto text-lg"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-3.5 rounded-xl font-bold shadow-md shadow-purple-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 w-full sm:w-auto text-lg"
           >
             <Save className="w-6 h-6" />
             {saving ? 'Saving...' : 'Save Payment Methods'}

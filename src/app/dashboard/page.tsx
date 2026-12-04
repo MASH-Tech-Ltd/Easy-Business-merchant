@@ -532,7 +532,7 @@ export default function DashboardOverview() {
             {/* Top Bar: Title, Score Badge, Stats, Action Controls */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-7 h-7 rounded-lg bg-[#5022C3]/10 text-[#5022C3] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
                 <div className="min-w-0 flex items-center gap-2 flex-wrap">
@@ -544,7 +544,7 @@ export default function DashboardOverview() {
                       storeSetup.score === 100
                         ? "bg-emerald-100 text-emerald-800"
                         : storeSetup.score >= 70
-                          ? "bg-purple-100 text-[#5022C3]"
+                          ? "bg-purple-100 text-blue-600"
                           : "bg-amber-100 text-amber-800"
                     }`}
                   >
@@ -587,7 +587,7 @@ export default function DashboardOverview() {
                 <button
                   type="button"
                   onClick={() => setIsChecklistExpanded(!isChecklistExpanded)}
-                  className="text-[10px] sm:text-[11px] font-semibold text-[#5022C3] bg-purple-50 hover:bg-purple-100 px-2.5 py-0.5 rounded-md flex items-center gap-1 transition-all"
+                  className="text-[10px] sm:text-[11px] font-semibold text-blue-600 bg-purple-50 hover:bg-purple-100 px-2.5 py-0.5 rounded-md flex items-center gap-1 transition-all"
                 >
                   <span>{isChecklistExpanded ? "Collapse" : "Steps"}</span>
                   {isChecklistExpanded ? (
@@ -603,11 +603,11 @@ export default function DashboardOverview() {
             <div className="mt-2.5 flex items-center gap-2">
               <div className="h-1.5 flex-1 rounded-full bg-gray-100 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-violet-600 via-[#5022C3] to-emerald-500 transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-violet-600 via-[#155dfc] to-emerald-500 transition-all duration-500"
                   style={{ width: `${Math.max(storeSetup.score, 5)}%` }}
                 />
               </div>
-              <span className="text-[11px] font-extrabold text-[#5022C3] shrink-0">
+              <span className="text-[11px] font-extrabold text-blue-600 shrink-0">
                 {storeSetup.score}%
               </span>
             </div>
@@ -628,7 +628,7 @@ export default function DashboardOverview() {
                       onClick={() => setChecklistFilter(filter.id as any)}
                       className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium whitespace-nowrap transition-all ${
                         checklistFilter === filter.id
-                          ? "bg-[#5022C3] text-white shadow-xs"
+                          ? "bg-blue-600 text-white shadow-xs"
                           : "bg-gray-50 text-gray-600 hover:bg-gray-100"
                       }`}
                     >
@@ -674,7 +674,7 @@ export default function DashboardOverview() {
                                 className={`text-[11px] sm:text-xs font-bold truncate transition-colors ${
                                   step.completed
                                     ? "text-gray-700"
-                                    : "text-gray-900 group-hover:text-[#5022C3]"
+                                    : "text-gray-900 group-hover:text-blue-600"
                                 }`}
                               >
                                 {step.title}
@@ -703,7 +703,7 @@ export default function DashboardOverview() {
                             className={`text-[10px] font-semibold px-2 py-0.5 rounded transition-colors flex items-center gap-0.5 ${
                               step.completed
                                 ? "text-gray-500 group-hover:text-gray-800 bg-gray-50 group-hover:bg-gray-100"
-                                : "text-white bg-[#5022C3] group-hover:bg-[#431ca7] shadow-xs"
+                                : "text-white bg-blue-600 group-hover:bg-[#431ca7] shadow-xs"
                             }`}
                           >
                             <span>{step.completed ? "Edit" : "Setup"}</span>

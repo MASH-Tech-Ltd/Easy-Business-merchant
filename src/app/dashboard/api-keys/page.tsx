@@ -70,7 +70,7 @@ export default function ApiKeysPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-10 h-10 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -102,12 +102,12 @@ export default function ApiKeysPage() {
                       placeholder="SG.xxxxxxxxxxxxxxx"
                       value={sendgridKey}
                       onChange={(e) => setSendgridKey(e.target.value)}
-                      className="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3] focus:border-transparent transition-all font-mono text-sm"
+                      className="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all font-mono text-sm"
                     />
                     <button
                       type="button"
                       onClick={() => setShowSendgrid(!showSendgrid)}
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-[#5022C3] transition-colors"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-blue-600 transition-colors"
                     >
                       {showSendgrid ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -137,12 +137,12 @@ export default function ApiKeysPage() {
                       placeholder="pk_live_xxxxxxxxxxxxxxx"
                       value={stripePublishableKey}
                       onChange={(e) => setStripePublishableKey(e.target.value)}
-                      className="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3] focus:border-transparent transition-all font-mono text-sm"
+                      className="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all font-mono text-sm"
                     />
                     <button
                       type="button"
                       onClick={() => setShowStripePublishable(!showStripePublishable)}
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-[#5022C3] transition-colors"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-blue-600 transition-colors"
                     >
                       {showStripePublishable ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -157,12 +157,12 @@ export default function ApiKeysPage() {
                       placeholder="sk_live_xxxxxxxxxxxxxxx"
                       value={stripeSecretKey}
                       onChange={(e) => setStripeSecretKey(e.target.value)}
-                      className="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3] focus:border-transparent transition-all font-mono text-sm"
+                      className="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all font-mono text-sm"
                     />
                     <button
                       type="button"
                       onClick={() => setShowStripeSecret(!showStripeSecret)}
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-[#5022C3] transition-colors"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-blue-600 transition-colors"
                     >
                       {showStripeSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -176,7 +176,7 @@ export default function ApiKeysPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="bg-[#5022C3] hover:bg-[#401a9c] text-white px-8 py-3 rounded-xl font-bold shadow-md shadow-purple-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 w-full sm:w-auto"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold shadow-md shadow-purple-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 w-full sm:w-auto"
               >
                 <Save className="w-5 h-5" />
                 {saving ? 'Saving Changes...' : 'Save Configuration'}

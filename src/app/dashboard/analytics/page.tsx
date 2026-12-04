@@ -80,7 +80,7 @@ export default function AnalyticsPage() {
           <p className="text-xs sm:text-sm text-gray-500">Monitor your revenue and track business growth in real-time</p>
         </div>
         <select 
-          className="border border-gray-200 rounded-lg text-xs sm:text-sm px-3 py-2 bg-white text-gray-700 font-medium cursor-pointer focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] w-full sm:w-auto shadow-sm transition-all"
+          className="border border-gray-200 rounded-lg text-xs sm:text-sm px-3 py-2 bg-white text-gray-700 font-medium cursor-pointer focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full sm:w-auto shadow-sm transition-all"
           value={timeframe}
           onChange={(e) => setTimeframe(Number(e.target.value))}
         >
@@ -280,7 +280,7 @@ export default function AnalyticsPage() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-bold text-[#5022C3]">{product.salesCount} sold</p>
+                  <p className="text-sm font-bold text-blue-600">{product.salesCount} sold</p>
                 </div>
               </div>
             ))}
@@ -327,7 +327,7 @@ export default function AnalyticsPage() {
                   </div>
                 </div>
                 <div className="text-right flex flex-col items-end">
-                  <p className="text-sm font-bold text-[#5022C3]">{customer.totalSpent.toLocaleString()} BDT</p>
+                  <p className="text-sm font-bold text-blue-600">{customer.totalSpent.toLocaleString()} BDT</p>
                   <p className="text-xs text-gray-500">{customer.ordersCount} orders</p>
                 </div>
               </div>
@@ -343,7 +343,7 @@ export default function AnalyticsPage() {
       <div className={`mt-4 sm:mt-6 bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden transition-opacity duration-300 ${loading ? 'opacity-50' : 'opacity-100'}`}>
         <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between">
           <h3 className="text-sm sm:text-base font-bold text-gray-900">Recent Orders</h3>
-          <button className="text-sm font-medium text-[#5022C3] hover:text-[#3f199b] transition-colors">
+          <button className="text-sm font-medium text-blue-600 hover:text-[#3f199b] transition-colors">
             View All Orders
           </button>
         </div>

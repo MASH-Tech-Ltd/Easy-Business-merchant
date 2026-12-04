@@ -146,7 +146,7 @@ export function ImageUpload({
         <div 
           className={`relative w-full max-w-[320px] mx-auto aspect-square border-2 border-dashed rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer p-6 transition-all duration-200 ${
             dragActive 
-              ? 'border-[#5022C3] bg-purple-50/60 scale-[0.99]' 
+              ? 'border-blue-600 bg-purple-50/60 scale-[0.99]' 
               : error 
               ? 'border-red-400 bg-red-50/40' 
               : 'border-gray-300 bg-gray-50/60 hover:bg-purple-50/30 hover:border-purple-300 hover:shadow-sm'
@@ -157,7 +157,7 @@ export function ImageUpload({
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
         >
-          <div className="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-[#5022C3] mb-3 group-hover:scale-110 transition-transform">
+          <div className="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-blue-600 mb-3 group-hover:scale-110 transition-transform">
             <ImagePlus className="w-6 h-6" />
           </div>
           <p className="text-sm font-semibold text-gray-800 mb-1">
@@ -167,12 +167,12 @@ export function ImageUpload({
             or click to browse files
           </p>
           {hint && (
-            <span className="inline-block text-[11px] font-semibold text-[#5022C3] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-100 mb-3">
+            <span className="inline-block text-[11px] font-semibold text-blue-600 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-100 mb-3">
               {hint}
             </span>
           )}
-          <div className="px-3.5 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold text-gray-700 shadow-sm hover:border-[#5022C3] hover:text-[#5022C3] transition-colors flex items-center gap-1.5">
-            <ImagePlus className="w-3.5 h-3.5 text-[#5022C3]" />
+          <div className="px-3.5 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold text-gray-700 shadow-sm hover:border-blue-600 hover:text-blue-600 transition-colors flex items-center gap-1.5">
+            <ImagePlus className="w-3.5 h-3.5 text-blue-600" />
             Add Image
           </div>
         </div>

@@ -88,7 +88,7 @@ export default function NotificationsPage() {
           <div className="p-4 border-b border-gray-100 flex justify-end bg-gray-50/30">
             <button 
               onClick={markAllAsRead}
-              className="flex items-center gap-2 text-sm font-medium text-[#5022C3] hover:text-[#401ba0] hover:bg-purple-50 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-purple-100 shrink-0"
+              className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-[#401ba0] hover:bg-purple-50 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-purple-100 shrink-0"
             >
               <CheckCircle2 className="w-4 h-4" />
               Mark all as read
@@ -99,7 +99,7 @@ export default function NotificationsPage() {
         {/* Content Section */}
         {loading && page === 1 ? (
           <div className="p-12 flex justify-center items-center flex-col gap-4">
-            <div className="w-8 h-8 border-4 border-gray-100 border-t-[#5022C3] rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-4 border-gray-100 border-t-blue-600 rounded-full animate-spin"></div>
             <p className="text-gray-500 text-sm animate-pulse">Loading your notifications...</p>
           </div>
         ) : notifications.length === 0 ? (
@@ -125,7 +125,7 @@ export default function NotificationsPage() {
                 >
                   <div className="shrink-0 mt-1">
                     {!notification.read ? (
-                      <div className="w-2.5 h-2.5 bg-[#5022C3] rounded-full shadow-[0_0_8px_rgba(80,34,195,0.4)]"></div>
+                      <div className="w-2.5 h-2.5 bg-blue-600 rounded-full shadow-[0_0_8px_rgba(80,34,195,0.4)]"></div>
                     ) : (
                       <div className="w-2.5 h-2.5 bg-transparent border-2 border-gray-300 rounded-full"></div>
                     )}
@@ -156,7 +156,7 @@ export default function NotificationsPage() {
                 <button
                   onClick={loadMore}
                   disabled={loading}
-                  className="px-6 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#5022C3] disabled:opacity-50 transition-all"
+                  className="px-6 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50 transition-all"
                 >
                   {loading ? 'Loading...' : 'Load Older Notifications'}
                 </button>

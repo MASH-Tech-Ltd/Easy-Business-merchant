@@ -30,7 +30,7 @@ function barColor(pct: number): string {
   if (pct >= 100) return 'bg-red-500';
   if (pct >= 95) return 'bg-orange-500';
   if (pct >= 85) return 'bg-amber-500';
-  return 'bg-indigo-600';
+  return 'bg-blue-600';
 }
 
 export default function ResourceUsagePage() {
@@ -106,7 +106,7 @@ export default function ResourceUsagePage() {
           </button>
           <Link
             href="/dashboard/subscription/addons"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs"
           >
             <PlusCircle className="w-4 h-4" /> Buy Resource Add-ons
           </Link>

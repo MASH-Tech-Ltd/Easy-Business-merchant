@@ -276,7 +276,7 @@ export default async function BlogPage({
       case "business growth":
         return "bg-emerald-50 text-emerald-700 border-emerald-200/80";
       case "guides":
-        return "bg-purple-50 text-purple-700 border-purple-200/80";
+        return "bg-purple-50 text-purple-700 border-blue-200/80";
       case "tutorial":
         return "bg-amber-50 text-amber-700 border-amber-200/80";
       case "case study":

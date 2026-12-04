@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Save, X, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { api } from '@/utils/api';
+import { saveDraftImages, loadDraftImages, clearDraftImages } from '@/utils/draftStorage';
 import toast from 'react-hot-toast';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -19,6 +20,7 @@ export default function AddCategoryPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   // Form State
+  const [isClient, setIsClient] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -26,6 +28,44 @@ export default function AddCategoryPage() {
     description: '',
     status: 'ACTIVE',
   });
+
+  useEffect(() => {
+    setIsClient(true);
+    const saved = localStorage.getItem('draftCategory');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.formData) {
+          setFormData(parsed.formData);
+        }
+      } catch (e) {
+        console.error('Failed to parse draft category', e);
+      }
+    }
+
+    let cancelled = false;
+    loadDraftImages('draftCategoryImage').then((cachedFiles) => {
+      if (cancelled || cachedFiles.length === 0) return;
+      const file = cachedFiles[0];
+      setImageFile(file);
+      setPreviewUrl(URL.createObjectURL(file));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isClient) {
+      localStorage.setItem('draftCategory', JSON.stringify({ formData }));
+    }
+  }, [formData, isClient]);
+
+  const handleDiscard = () => {
+    localStorage.removeItem('draftCategory');
+    void clearDraftImages('draftCategoryImage');
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -41,6 +81,7 @@ export default function AddCategoryPage() {
 
   const handleImageChange = (file: File | null) => {
     setImageFile(file);
+    void saveDraftImages('draftCategoryImage', file ? [file] : []);
     if (fieldErrors.image) {
       setFieldErrors(prev => {
         const updated = { ...prev };
@@ -119,6 +160,8 @@ export default function AddCategoryPage() {
       });
 
       toast.success('Category created successfully!');
+      localStorage.removeItem('draftCategory');
+      void clearDraftImages('draftCategoryImage');
       router.push('/dashboard/categories');
     } catch (err: any) {
       const serverErrors: Record<string, string> = {};
@@ -150,7 +193,7 @@ export default function AddCategoryPage() {
       {/* Top Action Bar */}
       <div className="bg-white border-b border-gray-200 px-3 sm:px-6 py-3 sm:py-4 flex justify-between items-center sticky top-0 z-10">
         <div className="flex items-center gap-2 sm:gap-4 min-w-0">
-          <Link href="/dashboard/categories" className="text-gray-400 hover:text-gray-600 transition-colors p-1">
+          <Link href="/dashboard/categories" onClick={handleDiscard} className="text-gray-400 hover:text-gray-600 transition-colors p-1">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <h1 className="text-base sm:text-xl font-bold text-gray-900 truncate">Add Category</h1>
@@ -158,6 +201,7 @@ export default function AddCategoryPage() {
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link 
             href="/dashboard/categories"
+            onClick={handleDiscard}
             className="px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors flex items-center gap-1.5"
           >
             <X className="w-4 h-4" /> Discard
@@ -165,7 +209,7 @@ export default function AddCategoryPage() {
           <button 
             type="submit" 
             disabled={loading}
-            className="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white bg-[#5022C3] hover:bg-purple-700 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-70"
+            className="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-70"
           >
             <Save className="w-4 h-4" /> {loading ? 'Saving...' : 'Save'}
           </button>

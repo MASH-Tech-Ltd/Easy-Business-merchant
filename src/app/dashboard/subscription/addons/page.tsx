@@ -467,7 +467,8 @@ export default function AddonsPage() {
       {/* Hero Header */}
       <div className="mb-8 text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-[#0284c7] border border-sky-200/80 text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#0ea5e9]" /> Premium Growth Add-ons
+          {/* <Sparkles className="w-3.5 h-3.5 text-[#0ea5e9]" / */}
+          Premium Growth Add-ons 
         </div>
         <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Power Up Your Store</h1>
         <p className="text-slate-500 text-lg">Activate specialized add-ons to boost security, increase sales, and automate your workflow instantly.</p>

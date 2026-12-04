@@ -122,7 +122,7 @@ export default function SmsAlertsPage() {
           ) : (
             <Link
               href="/dashboard/subscription/addons"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors"
             >
               <span>Activate SMS Add-on</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export default function SmsAlertsPage() {
                   ? 'bg-red-500'
                   : pct >= 85
                     ? 'bg-amber-500'
-                    : 'bg-indigo-600'
+                    : 'bg-blue-600'
               }`}
               style={{ width: `${Math.max(2, pct)}%` }}
             />

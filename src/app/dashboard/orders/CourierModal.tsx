@@ -50,7 +50,7 @@ export function CourierModal({ orderId, configuredProviders = [], providerDetail
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
         <div className="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur z-10">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center text-[#5022C3]">
+            <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center text-blue-600">
               <Truck className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-gray-900">Forward to Courier</h3>
@@ -83,7 +83,7 @@ export function CourierModal({ orderId, configuredProviders = [], providerDetail
                   className={`flex items-center gap-3 p-3 border rounded-xl transition-colors ${
                     p.isActive === false ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-200' :
                     !isConfiguredAndActive ? 'opacity-50 cursor-not-allowed bg-gray-50 border-gray-200' :
-                    selectedProvider === p.id ? 'border-[#5022C3] bg-purple-50 cursor-pointer' : 'border-gray-200 hover:border-gray-300 cursor-pointer'
+                    selectedProvider === p.id ? 'border-blue-600 bg-purple-50 cursor-pointer' : 'border-gray-200 hover:border-gray-300 cursor-pointer'
                   }`}
                 >
                   <input 
@@ -93,7 +93,7 @@ export function CourierModal({ orderId, configuredProviders = [], providerDetail
                     disabled={isDisabled}
                     checked={selectedProvider === p.id}
                     onChange={() => !isDisabled && setSelectedProvider(p.id)}
-                    className={`w-4 h-4 text-[#5022C3] focus:ring-[#5022C3] border-gray-300 ${isDisabled ? 'cursor-not-allowed' : ''}`}
+                    className={`w-4 h-4 text-blue-600 focus:ring-blue-600 border-gray-300 ${isDisabled ? 'cursor-not-allowed' : ''}`}
                   />
                   <div className="w-10 h-10 bg-white rounded-lg border border-gray-100 flex items-center justify-center p-1.5 flex-shrink-0">
                     {p.icon ? (
@@ -160,7 +160,7 @@ export function CourierModal({ orderId, configuredProviders = [], providerDetail
           <button 
             onClick={handleForward}
             disabled={loading}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#5022C3] rounded-lg hover:bg-purple-700 transition-colors flex items-center justify-center min-w-[120px]"
+            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center min-w-[120px]"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Forward Order'}
           </button>

@@ -308,6 +308,12 @@ function ProfileContent() {
       setError(msg);
       return;
     }
+    if (formData.details.trim().length > 80) {
+      const msg = `About Store must be 80 characters or less (currently ${formData.details.trim().length} characters).`;
+      toast.error(msg);
+      setError(msg);
+      return;
+    }
 
     setLoading(true);
 
@@ -761,15 +767,37 @@ function ProfileContent() {
                   placeholder="Complete business address"
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Textarea
-                    label="About Store"
-                    name="details"
-                    value={formData.details}
-                    onChange={handleChange}
-                    placeholder="Short description for customers..."
-                    rows={2}
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                  <div>
+                    <Textarea
+                      label="About Store"
+                      name="details"
+                      value={formData.details}
+                      onChange={handleChange}
+                      placeholder="Short description for customers..."
+                      error={
+                        formData.details.trim().length > 80
+                          ? `About Store cannot exceed 80 characters (${formData.details.trim().length}/80).`
+                          : undefined
+                      }
+                      spellCheck={false}
+                      rows={2}
+                    />
+                    <div className="flex items-center justify-between gap-2 mt-1 px-0.5 text-[11px]">
+                      <span className="text-gray-500">
+                        Max 80 characters (70–80 recommended)
+                      </span>
+                      <span
+                        className={`font-semibold tabular-nums ${
+                          formData.details.trim().length > 80
+                            ? "text-red-500"
+                            : "text-gray-400"
+                        }`}
+                      >
+                        {formData.details.trim().length}/80
+                      </span>
+                    </div>
+                  </div>
                   <Textarea
                     label="Checkout Note (Optional)"
                     name="checkoutNote"
@@ -786,10 +814,10 @@ function ProfileContent() {
           {/* Right Column: Customer Support, Policies & Store Setup */}
           <div className="space-y-4">
             {/* Store Setup & Aesthetic Checklist Card */}
-            <Card id="store-setup-section" className="border border-purple-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
+            <Card id="store-setup-section" className="border border-blue-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
               <div className="border-b border-purple-100 bg-gradient-to-r from-purple-50/70 via-indigo-50/50 to-white px-3.5 py-3 flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-[#5022C3]/10 text-[#5022C3] flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0">
                     <Sparkles className="w-3.5 h-3.5" />
                   </div>
                   <div className="min-w-0">
@@ -801,7 +829,7 @@ function ProfileContent() {
                             storeSetup.score === 100
                               ? "bg-emerald-100 text-emerald-800"
                               : storeSetup.score >= 70
-                              ? "bg-purple-100 text-[#5022C3]"
+                              ? "bg-purple-100 text-blue-600"
                               : "bg-amber-100 text-amber-800"
                           }`}
                         >
@@ -822,7 +850,7 @@ function ProfileContent() {
                   <button
                     type="button"
                     onClick={() => setIsSetupCardExpanded(!isSetupCardExpanded)}
-                    className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 text-[#5022C3] transition-all flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-blue-200 bg-purple-50 hover:bg-purple-100 text-blue-600 transition-all flex items-center gap-1 cursor-pointer"
                     title={isSetupCardExpanded ? "Collapse checklist steps" : "Expand checklist steps"}
                   >
                     <span>{isSetupCardExpanded ? "Collapse" : "Expand"}</span>
@@ -839,7 +867,7 @@ function ProfileContent() {
                     onClick={handleToggleDashboardSetupCard}
                     className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
                       isSetupDismissedOnDashboard
-                        ? "bg-[#5022C3] text-white border-[#5022C3] hover:bg-[#431ca7] shadow-xs"
+                        ? "bg-blue-600 text-white border-blue-600 hover:bg-[#431ca7] shadow-xs"
                         : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
                     }`}
                     title={isSetupDismissedOnDashboard ? "Display this card on your main dashboard" : "Hide this card from your main dashboard"}
@@ -865,7 +893,7 @@ function ProfileContent() {
                   <div>
                     <div className="flex justify-between items-center text-[11px] mb-1">
                       <span className="font-semibold text-gray-700">Setup Progress</span>
-                      <span className="font-bold text-[#5022C3]">
+                      <span className="font-bold text-blue-600">
                         {storeSetup.requiredCompletedCount ?? storeSetup.completedCount} of {storeSetup.requiredTotalCount ?? 7} core tasks
                       </span>
                     </div>
@@ -874,7 +902,7 @@ function ProfileContent() {
                         className={`h-full rounded-full transition-all duration-500 ${
                           storeSetup.score === 100
                             ? "bg-emerald-500"
-                            : "bg-gradient-to-r from-violet-500 to-[#5022C3]"
+                            : "bg-gradient-to-r from-violet-500 to-[#155dfc]"
                         }`}
                         style={{ width: `${storeSetup.score}%` }}
                       />
@@ -905,7 +933,7 @@ function ProfileContent() {
                               className={`flex items-center justify-between p-2 rounded-lg border text-xs transition-all ${
                                 isDone
                                   ? "bg-emerald-50/40 border-emerald-100 text-gray-700 hover:bg-emerald-50"
-                                  : "bg-gray-50 border-gray-100 text-gray-800 hover:bg-purple-50/60 hover:border-purple-200"
+                                  : "bg-gray-50 border-gray-100 text-gray-800 hover:bg-purple-50/60 hover:border-blue-200"
                               }`}
                             >
                               <div className="flex items-center gap-2 min-w-0">
@@ -937,7 +965,7 @@ function ProfileContent() {
                                     Done
                                   </span>
                                 ) : (
-                                  <span className="text-[10px] font-bold text-[#5022C3] flex items-center">
+                                  <span className="text-[10px] font-bold text-blue-600 flex items-center">
                                     Fix <ChevronRight className="w-3 h-3" />
                                   </span>
                                 )}
@@ -1033,7 +1061,7 @@ function ProfileContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-sm disabled:opacity-70 cursor-pointer"
+                className="w-full py-2.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-sm disabled:opacity-70 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 {loading ? "Saving..." : "Save All Settings"}
@@ -1047,7 +1075,7 @@ function ProfileContent() {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-xl transition-all duration-200 flex items-center gap-2 shadow-lg disabled:opacity-70 cursor-pointer border border-white/20"
+            className="px-6 py-2.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all duration-200 flex items-center gap-2 shadow-lg disabled:opacity-70 cursor-pointer border border-white/20"
           >
             <Save className="w-4 h-4" />
             {loading ? "Saving Changes..." : "Save Settings"}

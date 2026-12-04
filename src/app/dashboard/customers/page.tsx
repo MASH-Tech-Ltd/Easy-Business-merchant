@@ -211,7 +211,7 @@ export default function CustomersPage() {
         <button
           type="button"
           onClick={() => handleOpenCustomerDetails(customer)}
-          className="w-full px-3.5 py-2 text-xs font-semibold text-gray-700 hover:bg-purple-50 hover:text-[#5022C3] flex items-center gap-2.5 transition-colors cursor-pointer"
+          className="w-full px-3.5 py-2 text-xs font-semibold text-gray-700 hover:bg-purple-50 hover:text-blue-600 flex items-center gap-2.5 transition-colors cursor-pointer"
         >
           <Eye className="w-3.5 h-3.5" />
           View Details & Orders
@@ -262,14 +262,14 @@ export default function CustomersPage() {
                 setPage(1);
               }}
               onKeyDown={(e) => e.key === 'Enter' && fetchCustomers()}
-              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] w-full bg-white transition-all"
+              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full bg-white transition-all"
             />
           </div>
           <div className="flex items-center gap-3 w-full sm:w-auto mt-1 sm:mt-0">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'newest' | 'orders' | 'spent')}
-              className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 sm:py-2.5 focus:outline-none focus:border-[#5022C3] bg-white text-gray-600 font-medium w-full sm:w-auto cursor-pointer"
+              className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 sm:py-2.5 focus:outline-none focus:border-blue-600 bg-white text-gray-600 font-medium w-full sm:w-auto cursor-pointer"
             >
               <option value="newest">Sort by: Newest</option>
               <option value="orders">Sort by: Most Orders</option>
@@ -283,14 +283,14 @@ export default function CustomersPage() {
           {loading ? (
             <div className="text-center py-10 text-gray-500">
               <div className="flex flex-col items-center justify-center">
-                <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mb-4"></div>
+                <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
                 <p>Loading customers...</p>
               </div>
             </div>
           ) : sortedCustomers.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
               <div className="flex flex-col items-center justify-center">
-                <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4">
+                <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4">
                   <Users className="w-8 h-8" />
                 </div>
                 <p className="text-lg font-medium text-gray-900">No customers found</p>
@@ -303,7 +303,7 @@ export default function CustomersPage() {
               return (
                 <div key={customer._id} className="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 shadow-sm flex flex-col gap-2.5">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-full bg-purple-100 text-[#5022C3] flex items-center justify-center font-bold text-sm shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-purple-100 text-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
                       {customer.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -326,7 +326,7 @@ export default function CustomersPage() {
                           e.stopPropagation();
                           setOpenMenuId(openMenuId === customer._id ? null : customer._id);
                         }}
-                        className="w-8 h-8 rounded-lg bg-gray-50 text-gray-500 hover:text-[#5022C3] hover:bg-purple-50 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                        className="w-8 h-8 rounded-lg bg-gray-50 text-gray-500 hover:text-blue-600 hover:bg-purple-50 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                       >
                         <MoreVertical className="w-4 h-4" />
                       </button>
@@ -383,7 +383,7 @@ export default function CustomersPage() {
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
                     <div className="flex flex-col items-center justify-center">
-                      <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mb-4"></div>
+                      <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
                       <p>Loading customers...</p>
                     </div>
                   </td>
@@ -392,7 +392,7 @@ export default function CustomersPage() {
                 <tr>
                   <td colSpan={6} className="px-6 py-16 text-center text-gray-500">
                     <div className="flex flex-col items-center justify-center">
-                      <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4">
+                      <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4">
                         <Users className="w-8 h-8" />
                       </div>
                       <p className="text-lg font-medium text-gray-900">No customers found</p>
@@ -407,7 +407,7 @@ export default function CustomersPage() {
                     <tr key={customer._id} className="hover:bg-gray-50 transition-colors group">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-purple-100 text-[#5022C3] flex items-center justify-center font-bold text-sm">
+                          <div className="w-9 h-9 rounded-full bg-purple-100 text-blue-600 flex items-center justify-center font-bold text-sm">
                             {customer.name.charAt(0).toUpperCase()}
                           </div>
                           <div className="flex items-center gap-2">
@@ -457,7 +457,7 @@ export default function CustomersPage() {
                               e.stopPropagation();
                               setOpenMenuId(openMenuId === customer._id ? null : customer._id);
                             }}
-                            className="w-8 h-8 rounded-lg bg-gray-50 text-gray-500 hover:text-[#5022C3] hover:bg-purple-50 flex items-center justify-center transition-colors cursor-pointer"
+                            className="w-8 h-8 rounded-lg bg-gray-50 text-gray-500 hover:text-blue-600 hover:bg-purple-50 flex items-center justify-center transition-colors cursor-pointer"
                           >
                             <MoreVertical className="w-4 h-4" />
                           </button>
@@ -494,7 +494,7 @@ export default function CustomersPage() {
                   onClick={() => setPage(i + 1)}
                   className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors shrink-0 ${
                     page === i + 1
-                      ? 'bg-[#5022C3] text-white border border-[#5022C3]'
+                      ? 'bg-blue-600 text-white border border-blue-600'
                       : 'border border-gray-200 text-gray-600 hover:bg-gray-50 bg-white'
                   }`}
                 >
@@ -524,7 +524,7 @@ export default function CustomersPage() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#5022C3] to-[#6D38EB] px-6 py-5 text-white flex items-start justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#155dfc] to-[#6D38EB] px-6 py-5 text-white flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center font-bold text-lg shrink-0">
                   {selectedCustomer.name.charAt(0).toUpperCase()}
@@ -581,7 +581,7 @@ export default function CustomersPage() {
                 </div>
                 <div className="bg-gray-50 border border-gray-100 rounded-xl p-3.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Avg Order</div>
-                  <div className="text-xl font-bold text-[#5022C3] mt-1 flex items-center gap-1">
+                  <div className="text-xl font-bold text-blue-600 mt-1 flex items-center gap-1">
                     <TrendingUp className="w-4 h-4" />
                     ৳
                     {selectedCustomer.totalOrders > 0
@@ -601,7 +601,7 @@ export default function CustomersPage() {
                       setSelectedCustomer(null);
                       router.push('/dashboard/orders');
                     }}
-                    className="text-xs font-semibold text-[#5022C3] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-blue-600 hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     Open Orders Page <ExternalLink className="w-3 h-3" />
                   </button>

@@ -149,7 +149,7 @@ const ORDER_SOURCES = [
     id: "Walk-in",
     label: "Walk-in",
     icon: Store,
-    iconBg: "bg-purple-100 text-[#5022C3]",
+    iconBg: "bg-purple-100 text-blue-600",
   },
   {
     id: "Other",
@@ -778,7 +778,7 @@ export default function ManualOrderPage() {
               href="/dashboard/orders"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
             >
-              <ShoppingBag className="w-4 h-4 text-[#5022C3]" />
+              <ShoppingBag className="w-4 h-4 text-blue-600" />
               <span>View All Orders</span>
             </Link>
           </div>
@@ -792,7 +792,7 @@ export default function ManualOrderPage() {
             <div className="bg-white rounded-2xl border border-gray-200/80 shadow-2xs overflow-hidden">
               <div className="p-3.5 sm:p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fcfcfc]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-purple-100 text-[#5022C3] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-purple-100 text-blue-600 flex items-center justify-center shrink-0">
                     <Package className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
@@ -812,7 +812,7 @@ export default function ManualOrderPage() {
                     placeholder="Search products by name..."
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
-                    className="pl-9 pr-8 py-2 border border-gray-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] w-full bg-white"
+                    className="pl-9 pr-8 py-2 border border-gray-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full bg-white"
                   />
                   {productSearch && (
                     <button
@@ -829,7 +829,7 @@ export default function ManualOrderPage() {
               <div className="p-3.5 sm:p-4 max-h-[450px] overflow-y-auto custom-scrollbar">
                 {loadingProducts ? (
                   <div className="py-12 text-center text-gray-500 text-sm">
-                    <div className="w-7 h-7 border-3 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-3"></div>
+                    <div className="w-7 h-7 border-3 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-3"></div>
                     Loading store products...
                   </div>
                 ) : products.length === 0 ? (
@@ -860,8 +860,8 @@ export default function ManualOrderPage() {
                             isOut
                               ? "bg-gray-50/70 border-gray-200 opacity-60 cursor-not-allowed"
                               : inOrderQty > 0
-                                ? "bg-purple-50/60 border-[#5022C3] ring-1 ring-[#5022C3]/20 cursor-pointer shadow-xs"
-                                : "bg-white border-gray-200/90 hover:border-[#5022C3] hover:bg-purple-50/15 hover:shadow-sm cursor-pointer"
+                                ? "bg-purple-50/60 border-blue-600 ring-1 ring-blue-600/20 cursor-pointer shadow-xs"
+                                : "bg-white border-gray-200/90 hover:border-blue-600 hover:bg-purple-50/15 hover:shadow-sm cursor-pointer"
                           }`}
                         >
                           <div className="w-20 h-20 rounded-xl border border-gray-200/80 bg-gray-50 p-1 shrink-0 overflow-hidden shadow-2xs">
@@ -883,7 +883,7 @@ export default function ManualOrderPage() {
 
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-2">
-                              <h3 className="text-xs sm:text-sm font-bold text-gray-900 line-clamp-2 leading-snug group-hover:text-[#5022C3] transition-colors">
+                              <h3 className="text-xs sm:text-sm font-bold text-gray-900 line-clamp-2 leading-snug group-hover:text-blue-600 transition-colors">
                                 {product.title}
                               </h3>
                               <button
@@ -893,8 +893,8 @@ export default function ManualOrderPage() {
                                   isOut
                                     ? "bg-gray-200 text-gray-400"
                                     : inOrderQty > 0
-                                      ? "bg-[#5022C3] text-white"
-                                      : "bg-purple-100 text-[#5022C3] group-hover:bg-[#5022C3] group-hover:text-white"
+                                      ? "bg-blue-600 text-white"
+                                      : "bg-purple-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white"
                                 }`}
                               >
                                 <Plus className="w-4 h-4" />
@@ -902,7 +902,7 @@ export default function ManualOrderPage() {
                             </div>
 
                             <div className="flex items-baseline gap-2 mt-1.5 flex-wrap">
-                              <span className="text-sm sm:text-base font-extrabold text-[#5022C3]">
+                              <span className="text-sm sm:text-base font-extrabold text-blue-600">
                                 ৳{sellingPrice.toLocaleString()}
                               </span>
                               {product.originalPrice > sellingPrice && (
@@ -948,7 +948,7 @@ export default function ManualOrderPage() {
                                 )}
 
                               {inOrderQty > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#5022C3] text-white shadow-2xs">
+                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-600 text-white shadow-2xs">
                                   <Check className="w-2.5 h-2.5" />
                                   Added ({inOrderQty})
                                 </span>
@@ -980,7 +980,7 @@ export default function ManualOrderPage() {
                   </div>
                 </div>
                 {selectedItems.length > 0 && (
-                  <span className="text-xs font-bold text-[#5022C3] bg-purple-50 px-2.5 py-1 rounded-full border border-purple-200">
+                  <span className="text-xs font-bold text-blue-600 bg-purple-50 px-2.5 py-1 rounded-full border border-blue-200">
                     {totalItemsQty} Unit{totalItemsQty !== 1 ? "s" : ""}
                   </span>
                 )}
@@ -1026,7 +1026,7 @@ export default function ManualOrderPage() {
                             {(item.color || item.size) && (
                               <div className="flex flex-wrap gap-1.5 mt-1">
                                 {item.color && (
-                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-50 text-purple-700 border border-blue-200">
                                     Color: {item.color}
                                   </span>
                                 )}
@@ -1118,21 +1118,21 @@ export default function ManualOrderPage() {
                       onClick={() => setOrderSource(src.id)}
                       className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                         active
-                          ? "border-[#5022C3] bg-purple-50 text-[#5022C3] shadow-2xs ring-1 ring-[#5022C3]"
+                          ? "border-blue-600 bg-purple-50 text-blue-600 shadow-2xs ring-1 ring-blue-600"
                           : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-300"
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
                           className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                            active ? "bg-[#5022C3] text-white" : src.iconBg
+                            active ? "bg-blue-600 text-white" : src.iconBg
                           }`}
                         >
                           <IconComp className="w-3.5 h-3.5" />
                         </span>
                         <span className="truncate">{src.label}</span>
                       </div>
-                      {active && <Check className="w-4 h-4 text-[#5022C3] shrink-0" />}
+                      {active && <Check className="w-4 h-4 text-blue-600 shrink-0" />}
                     </button>
                   );
                 })}
@@ -1186,7 +1186,7 @@ export default function ManualOrderPage() {
                       placeholder="e.g. 01712345678"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3]"
+                      className="w-full pl-10 pr-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                     />
                   </div>
                   {matchedCustomer && (
@@ -1198,7 +1198,7 @@ export default function ManualOrderPage() {
                         <button
                           type="button"
                           onClick={() => applyCustomerSavedAddress(matchedCustomer.address!)}
-                          className="shrink-0 text-xs font-medium text-[#5022C3] hover:underline cursor-pointer"
+                          className="shrink-0 text-xs font-medium text-blue-600 hover:underline cursor-pointer"
                         >
                           Re-apply address
                         </button>
@@ -1221,7 +1221,7 @@ export default function ManualOrderPage() {
                         placeholder="Full Name"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3]"
+                        className="w-full pl-10 pr-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
                   </div>
@@ -1236,7 +1236,7 @@ export default function ManualOrderPage() {
                         placeholder="customer@email.com"
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3]"
+                        className="w-full pl-10 pr-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
                   </div>
@@ -1251,7 +1251,7 @@ export default function ManualOrderPage() {
                     <select
                       value={division}
                       onChange={(e) => setDivision(e.target.value)}
-                      className="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-xs sm:text-sm bg-white focus:outline-none focus:border-[#5022C3]"
+                      className="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-xs sm:text-sm bg-white focus:outline-none focus:border-blue-600"
                     >
                       {divisionsList.map((div) => (
                         <option key={div} value={div}>
@@ -1268,7 +1268,7 @@ export default function ManualOrderPage() {
                     <select
                       value={district}
                       onChange={(e) => setDistrict(e.target.value)}
-                      className="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-xs sm:text-sm bg-white focus:outline-none focus:border-[#5022C3]"
+                      className="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-xs sm:text-sm bg-white focus:outline-none focus:border-blue-600"
                     >
                       {districtsList.map((d) => (
                         <option key={d.district} value={d.district}>
@@ -1285,7 +1285,7 @@ export default function ManualOrderPage() {
                     <select
                       value={upazila}
                       onChange={(e) => setUpazila(e.target.value)}
-                      className="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-xs sm:text-sm bg-white focus:outline-none focus:border-[#5022C3]"
+                      className="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-xs sm:text-sm bg-white focus:outline-none focus:border-blue-600"
                     >
                       {upazilasList.map((u) => (
                         <option key={u} value={u}>
@@ -1308,7 +1308,7 @@ export default function ManualOrderPage() {
                     placeholder="e.g. House 12, Road 5, Block C..."
                     value={streetAddress}
                     onChange={(e) => setStreetAddress(e.target.value)}
-                    className="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                   />
                 </div>
 
@@ -1325,7 +1325,7 @@ export default function ManualOrderPage() {
                       placeholder="e.g. Call before delivery, deliver after 5 PM..."
                       value={orderNote}
                       onChange={(e) => setOrderNote(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3]"
+                      className="w-full pl-10 pr-3.5 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                     />
                   </div>
                 </div>
@@ -1377,7 +1377,7 @@ export default function ManualOrderPage() {
                           setIsCustomShipping(true);
                           setCustomShippingCharge(e.target.value);
                         }}
-                        className="w-full pl-10 pr-3.5 py-2 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:border-[#5022C3]"
+                        className="w-full pl-10 pr-3.5 py-2 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:border-blue-600"
                       />
                     </div>
                   </div>
@@ -1395,7 +1395,7 @@ export default function ManualOrderPage() {
                         max={subTotal}
                         value={discountInput}
                         onChange={(e) => setDiscountInput(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:border-[#5022C3]"
+                        className="w-full pl-10 pr-3.5 py-2 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:border-blue-600"
                       />
                     </div>
                   </div>
@@ -1410,7 +1410,7 @@ export default function ManualOrderPage() {
                     <select
                       value={paymentStatus}
                       onChange={(e) => setPaymentStatus(e.target.value as "unpaid" | "paid")}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white font-semibold text-gray-700 focus:outline-none focus:border-[#5022C3]"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white font-semibold text-gray-700 focus:outline-none focus:border-blue-600"
                     >
                       <option value="unpaid">Unpaid (Cash on Delivery)</option>
                       <option value="paid">Paid in Full</option>
@@ -1423,7 +1423,7 @@ export default function ManualOrderPage() {
                         type="checkbox"
                         checked={isDeliveryChargePaid}
                         onChange={(e) => setIsDeliveryChargePaid(e.target.checked)}
-                        className="w-4 h-4 text-[#5022C3] rounded focus:ring-[#5022C3]"
+                        className="w-4 h-4 text-blue-600 rounded focus:ring-blue-600"
                       />
                       <span className="text-xs font-bold text-gray-700">
                         Delivery Charge Paid in Advance
@@ -1476,7 +1476,7 @@ export default function ManualOrderPage() {
                     <span className="text-sm sm:text-base font-extrabold text-gray-900">
                       Final Total {paymentStatus === "unpaid" ? "(COD)" : "(Paid)"}
                     </span>
-                    <span className="text-lg sm:text-xl font-black text-[#5022C3]">
+                    <span className="text-lg sm:text-xl font-black text-blue-600">
                       {finalTotal.toLocaleString()} BDT
                     </span>
                   </div>
@@ -1497,7 +1497,7 @@ export default function ManualOrderPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || selectedItems.length === 0}
-                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base bg-[#5022C3] hover:bg-[#401a9c] text-white shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ClipboardPlus className="w-5 h-5" />
                   <span>
@@ -1516,7 +1516,7 @@ export default function ManualOrderPage() {
           <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
             <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gray-50">
               <h3 className="font-bold text-gray-900 text-sm sm:text-base flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#5022C3]" />
+                <Layers className="w-4 h-4 text-blue-600" />
                 Select Product Variant
               </h3>
               <button
@@ -1548,7 +1548,7 @@ export default function ManualOrderPage() {
                   <h4 className="font-bold text-gray-900 text-sm">
                     {variantModalProduct.title}
                   </h4>
-                  <p className="text-sm font-extrabold text-[#5022C3] mt-0.5">
+                  <p className="text-sm font-extrabold text-blue-600 mt-0.5">
                     ৳
                     {(
                       variantModalProduct.discountedPrice ??
@@ -1588,7 +1588,7 @@ export default function ManualOrderPage() {
                           out
                             ? "bg-gray-50 border-gray-200 opacity-50 cursor-not-allowed"
                             : isSelected
-                              ? "border-[#5022C3] bg-purple-50 text-[#5022C3]"
+                              ? "border-blue-600 bg-purple-50 text-blue-600"
                               : "border-gray-200 hover:border-gray-300"
                         }`}
                       >
@@ -1647,7 +1647,7 @@ export default function ManualOrderPage() {
               <button
                 type="button"
                 onClick={handleConfirmVariantSelection}
-                className="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#5022C3] text-white hover:bg-[#401a9c] cursor-pointer"
+                className="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
               >
                 Add to Order
               </button>
@@ -1664,7 +1664,7 @@ export default function ManualOrderPage() {
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-[#5022C3] border border-purple-200">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-blue-600 border border-blue-200">
                 <ActiveSourceIcon className="w-3 h-3" />
                 Manual Order • {createdOrder.orderSource || orderSource}
               </span>
@@ -1682,7 +1682,7 @@ export default function ManualOrderPage() {
               <div className="mt-5 bg-gray-50 rounded-xl p-4 border border-gray-100 text-left space-y-2 text-xs sm:text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-500">Order ID</span>
-                  <span className="font-mono font-bold text-[#5022C3]">
+                  <span className="font-mono font-bold text-blue-600">
                     #{createdOrder.orderId}
                   </span>
                 </div>
@@ -1733,7 +1733,7 @@ export default function ManualOrderPage() {
                 <button
                   type="button"
                   onClick={() => router.push("/dashboard/orders")}
-                  className="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#5022C3] text-white hover:bg-[#401a9c] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Go to Orders List</span>

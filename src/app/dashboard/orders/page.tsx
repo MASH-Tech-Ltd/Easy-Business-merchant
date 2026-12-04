@@ -443,7 +443,7 @@ export default function OrdersPage() {
     if (isManual) {
       return (
         <div className="flex flex-wrap items-center gap-1 mt-1">
-          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-[#5022C3] border border-purple-200">
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-blue-600 border border-blue-200">
             Manual Order
           </span>
           {order.orderSource && (
@@ -478,7 +478,7 @@ export default function OrdersPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] w-full bg-white transition-all"
+              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full bg-white transition-all"
             />
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full lg:w-auto">
@@ -488,7 +488,7 @@ export default function OrdersPage() {
                 setSourceTypeFilter(e.target.value);
                 setPage(1);
               }}
-              className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 bg-white focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] flex-1 sm:flex-none font-medium text-gray-700"
+              className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 flex-1 sm:flex-none font-medium text-gray-700"
             >
               <option value="all">All Order Types</option>
               <option value="storefront">Storefront Orders</option>
@@ -500,7 +500,7 @@ export default function OrdersPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 bg-white focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] flex-1 sm:flex-none font-medium text-gray-700"
+              className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 flex-1 sm:flex-none font-medium text-gray-700"
             >
               <option value="all">All Statuses</option>
               <option value="pending">Pending</option>
@@ -511,7 +511,7 @@ export default function OrdersPage() {
             </select>
             <Link
               href="/dashboard/manual-orders"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#5022C3] hover:bg-[#401a9c] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors shadow-sm whitespace-nowrap w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-lg transition-colors shadow-sm whitespace-nowrap w-full sm:w-auto"
             >
               <ClipboardPlus className="w-4 h-4" />
               <span>+ Manual Order</span>
@@ -523,12 +523,12 @@ export default function OrdersPage() {
         <div className="md:hidden flex-1 p-3 sm:p-4 space-y-3 bg-gray-50/50 overflow-y-auto">
           {loading ? (
             <div className="text-center py-10 text-gray-500">
-              <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+              <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
               Loading orders...
             </div>
           ) : orders.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
-              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4 mx-auto">
+              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">
@@ -546,7 +546,7 @@ export default function OrdersPage() {
               >
                 <div className="flex justify-between items-start gap-2 mb-1">
                   <div>
-                    <span className="font-mono text-xs font-bold text-[#5022C3] bg-purple-50 px-2 py-1 rounded">
+                    <span className="font-mono text-xs font-bold text-blue-600 bg-purple-50 px-2 py-1 rounded">
                       #
                       {order.orderId ||
                         order._id
@@ -700,14 +700,14 @@ export default function OrdersPage() {
               {loading ? (
                 <tr>
                   <td colSpan={7} className="text-center py-20 text-gray-500">
-                    <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+                    <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
                     Loading orders...
                   </td>
                 </tr>
               ) : orders.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="text-center py-20">
-                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4 mx-auto">
+                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                       <ShoppingBag className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-1">
@@ -725,7 +725,7 @@ export default function OrdersPage() {
                     className="hover:bg-gray-50/80 transition-colors group"
                   >
                     <td className="px-6 py-4">
-                      <span className="font-mono text-xs font-medium text-[#5022C3] bg-purple-50 px-2 py-1 rounded">
+                      <span className="font-mono text-xs font-medium text-blue-600 bg-purple-50 px-2 py-1 rounded">
                         #
                         {order.orderId ||
                           order._id
@@ -945,7 +945,7 @@ export default function OrdersPage() {
                     onClick={() => setPage(i + 1)}
                     className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-lg border text-sm font-semibold transition-colors ${
                       page === i + 1
-                        ? "bg-[#5022C3] border-[#5022C3] text-white shadow-sm"
+                        ? "bg-blue-600 border-blue-600 text-white shadow-sm"
                         : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
                     }`}
                   >
@@ -1004,7 +1004,7 @@ export default function OrdersPage() {
                     Order Details
                   </h2>
                   {viewOrder.orderSourceType === "manual" ? (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-[#5022C3] border border-purple-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-blue-600 border border-blue-200">
                       Manual Order{viewOrder.orderSource ? ` • ${viewOrder.orderSource}` : ""}
                     </span>
                   ) : (
@@ -1013,7 +1013,7 @@ export default function OrdersPage() {
                     </span>
                   )}
                 </div>
-                <div className="text-sm font-mono text-[#5022C3] mt-1 bg-purple-50 inline-block px-2 py-0.5 rounded">
+                <div className="text-sm font-mono text-blue-600 mt-1 bg-purple-50 inline-block px-2 py-0.5 rounded">
                   #
                   {viewOrder.orderId ||
                     viewOrder._id
@@ -1024,7 +1024,7 @@ export default function OrdersPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="p-2.5 text-[#5022C3] bg-purple-50 hover:bg-purple-100 rounded-full transition-colors flex items-center gap-2 sm:px-4 font-semibold text-sm"
+                  className="p-2.5 text-blue-600 bg-purple-50 hover:bg-purple-100 rounded-full transition-colors flex items-center gap-2 sm:px-4 font-semibold text-sm"
                   aria-label="Print Slip"
                 >
                   <Printer className="w-4 h-4" />{" "}
@@ -1168,7 +1168,7 @@ export default function OrdersPage() {
                                 {(item.color || item.size) && (
                                   <div className="flex flex-wrap gap-1.5 mt-1">
                                     {item.color && (
-                                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 text-purple-700 border border-blue-200">
                                         Color: {item.color}
                                       </span>
                                     )}
@@ -1276,7 +1276,7 @@ export default function OrdersPage() {
                   </div>
                   <div className="flex justify-between items-center gap-2 text-lg sm:text-xl font-black text-gray-900 border-t border-gray-200 pt-3">
                     <span>Total Amount</span>
-                    <span className="text-[#5022C3] print:text-gray-900">
+                    <span className="text-blue-600 print:text-gray-900">
                       {viewOrder.totalPrice.toLocaleString()} BDT
                     </span>
                   </div>
@@ -1425,7 +1425,7 @@ export default function OrdersPage() {
                     handleFraudCheck(fraudResultModal.orderId, true);
                     setFraudResultModal(null);
                   }}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#5022C3] hover:bg-[#4319a3] text-white text-sm font-semibold transition-colors"
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-[#4319a3] text-white text-sm font-semibold transition-colors"
                 >
                   Check Again
                 </button>
@@ -1462,7 +1462,7 @@ export default function OrdersPage() {
                   setFraudErrorModal(null);
                   router.push("/dashboard/subscription/addons");
                 }}
-                className="flex-1 py-3 text-sm font-bold bg-[#5022C3] text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md"
+                className="flex-1 py-3 text-sm font-bold bg-blue-600 text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md"
               >
                 Purchase Add-on
               </button>
@@ -1544,7 +1544,7 @@ export default function OrdersPage() {
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
                     Consignment ID
                   </span>
-                  <span className="text-sm font-mono text-[#5022C3] bg-purple-50 px-2 py-0.5 rounded font-semibold">
+                  <span className="text-sm font-mono text-blue-600 bg-purple-50 px-2 py-0.5 rounded font-semibold">
                     {forwardedInfoModal.order.consignmentId}
                   </span>
                 </div>
@@ -1581,7 +1581,7 @@ export default function OrdersPage() {
 
                   window.open(url, "_blank", "noopener,noreferrer");
                 }}
-                className="flex-1 py-3 text-sm font-bold bg-[#5022C3] text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
+                className="flex-1 py-3 text-sm font-bold bg-blue-600 text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
               >
                 Track Order
                 <ExternalLink className="w-4 h-4" />
@@ -1597,7 +1597,7 @@ export default function OrdersPage() {
           <div className="bg-white sm:rounded-2xl w-full h-full sm:h-[90vh] sm:max-w-5xl flex flex-col overflow-hidden shadow-2xl relative">
             <div className="p-4 border-b flex justify-between items-center bg-gray-50 shrink-0">
               <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
-                <Truck className="w-5 h-5 text-[#5022C3]" />
+                <Truck className="w-5 h-5 text-blue-600" />
                 Live Tracking
               </h2>
               <div className="flex items-center gap-2">
@@ -1605,7 +1605,7 @@ export default function OrdersPage() {
                   href={trackingIframeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-[#5022C3] hover:bg-purple-50 px-3 py-1.5 rounded-lg border border-[#5022C3]/20 flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-blue-600 hover:bg-purple-50 px-3 py-1.5 rounded-lg border border-blue-600/20 flex items-center gap-1.5 transition-colors"
                 >
                   <span>Open in new tab</span>
                   <ExternalLink className="w-3.5 h-3.5" />

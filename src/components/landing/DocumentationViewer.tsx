@@ -505,7 +505,7 @@ export default function DocumentationViewer() {
                 </div>
                 <Link
                   href="/dashboard/domain"
-                  className="px-3.5 py-1.5 bg-[#0284c7] hover:bg-[#401a9c] text-white rounded-lg text-xs font-bold transition-all shadow-xs"
+                  className="px-3.5 py-1.5 bg-[#0284c7] hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all shadow-xs"
                 >
                   {lang === 'bn' ? 'ডোমেন পেইজে যান' : 'Go to Domain Settings'} &rarr;
                 </Link>

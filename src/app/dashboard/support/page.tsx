@@ -98,7 +98,7 @@ export default function SupportPage() {
       <div className="flex justify-end mb-6">
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-[#5022C3] text-white px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 hover:bg-purple-700 transition-colors font-medium text-sm shadow-sm shadow-purple-200 w-full sm:w-auto"
+          className="bg-blue-600 text-white px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors font-medium text-sm shadow-sm shadow-blue-200 w-full sm:w-auto"
         >
           <Plus className="w-4 h-4" />
           Open New Ticket
@@ -134,7 +134,7 @@ export default function SupportPage() {
                       ID: {ticket.ticketId}
                     </span>
                   </div>
-                  <h3 className="text-[15px] font-bold text-gray-900 group-hover:text-[#5022C3] transition-colors truncate">
+                  <h3 className="text-[15px] font-bold text-gray-900 group-hover:text-blue-600 transition-colors truncate">
                     {ticket.subject}
                   </h3>
                   <div className="text-xs text-gray-500 mt-1 flex items-center gap-2">
@@ -143,7 +143,7 @@ export default function SupportPage() {
                     <span>{ticket.messages?.length || 0} messages</span>
                   </div>
                 </div>
-                <div className="flex items-center text-gray-400 group-hover:text-[#5022C3] transition-colors">
+                <div className="flex items-center text-gray-400 group-hover:text-blue-600 transition-colors">
                   <span className="text-sm font-medium mr-2 hidden sm:block">View Details</span>
                   <ChevronRight className="w-5 h-5" />
                 </div>
@@ -224,7 +224,7 @@ export default function SupportPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 bg-[#5022C3] hover:bg-purple-700 text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2"
                 >
                   {submitting ? 'Submitting...' : 'Submit Ticket'}
                 </button>

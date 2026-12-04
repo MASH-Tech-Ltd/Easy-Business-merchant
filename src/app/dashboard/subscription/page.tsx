@@ -338,7 +338,7 @@ export default function SubscriptionPage() {
     <div className="p-3 sm:p-6 w-full max-w-[1800px] mx-auto min-h-[calc(100vh-64px)] bg-[#f8f9fc]">
       <div className="text-center mb-8 sm:mb-12 relative z-10 pt-4 sm:pt-8">
         <div className="inline-flex items-center justify-center p-2.5 sm:p-3 bg-purple-100 rounded-full mb-4 sm:mb-6">
-          <Crown className="w-6 h-6 sm:w-8 sm:h-8 text-[#5022C3]" />
+          <Crown className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600" />
         </div>
         <h1 className="text-xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600 mb-3 sm:mb-6 tracking-tight px-2">
           Choose the right plan for your business
@@ -353,7 +353,7 @@ export default function SubscriptionPage() {
             <button
               onClick={() => setBillingCycle('monthly')}
               className={`px-3.5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 ${
-                billingCycle === 'monthly' ? 'bg-[#5022C3] text-white shadow-md shadow-purple-500/20' : 'text-gray-600 hover:text-gray-900'
+                billingCycle === 'monthly' ? 'bg-blue-600 text-white shadow-md shadow-purple-500/20' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               Monthly billing
@@ -361,7 +361,7 @@ export default function SubscriptionPage() {
             <button
               onClick={() => setBillingCycle('yearly')}
               className={`px-3.5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 ${
-                billingCycle === 'yearly' ? 'bg-[#5022C3] text-white shadow-md shadow-purple-500/20' : 'text-gray-600 hover:text-gray-900'
+                billingCycle === 'yearly' ? 'bg-blue-600 text-white shadow-md shadow-purple-500/20' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               Yearly billing
@@ -474,10 +474,10 @@ export default function SubscriptionPage() {
       {/* Active Paid Subscription Banner */}
       {!loading && subscription && !subscription.isTrial && subscription.status === 'active' && !subscription.isUpcomingOnly && (
         <div className="max-w-6xl mx-auto px-4 mb-8">
-          <div className="bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border border-purple-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border border-blue-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#5022C3]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                <Crown className="w-6 h-6 text-[#5022C3]" />
+              <div className="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <Crown className="w-6 h-6 text-blue-600" />
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
@@ -488,7 +488,7 @@ export default function SubscriptionPage() {
                     <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Active
                   </span>
                   {subscription.isRenewed && (
-                    <span className="inline-flex items-center gap-1 bg-purple-100 text-[#5022C3] text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-purple-200">
+                    <span className="inline-flex items-center gap-1 bg-purple-100 text-blue-600 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-blue-200">
                       <Check className="w-3 h-3" strokeWidth={3} /> Plan Renewed
                     </span>
                   )}
@@ -582,7 +582,7 @@ export default function SubscriptionPage() {
 
       {loading ? (
         <div className="flex items-center justify-center min-h-[400px]">
-          <div className="w-12 h-12 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin"></div>
+          <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
         </div>
       ) : displayedPackages.length === 0 ? (
         <div className="p-12 text-center text-gray-500 bg-white rounded-3xl shadow-sm border border-gray-100">
@@ -623,18 +623,18 @@ export default function SubscriptionPage() {
                 key={pkg._id} 
                 className={`relative bg-white rounded-3xl border transition-all duration-500 flex flex-col overflow-hidden group ${
                   isPopular 
-                    ? 'border-[#5022C3] ring-2 ring-[#5022C3] shadow-xl lg:-mt-4 lg:h-[calc(100%+1rem)] z-10' 
+                    ? 'border-blue-600 ring-2 ring-blue-600 shadow-xl lg:-mt-4 lg:h-[calc(100%+1rem)] z-10' 
                     : 'border-gray-200 hover:border-gray-300 hover:shadow-lg shadow-md lg:mt-0 h-full'
                 }`}
               >
                 {/* Background Gradient for Popular */}
                 {isPopular && (
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#5022C3]/5 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#155dfc]/5 to-transparent pointer-events-none" />
                 )}
 
                 <div className="flex flex-col w-full">
                   {isPopular && (
-                    <div className="bg-[#5022C3] text-white text-[10px] font-bold uppercase tracking-widest py-1.5 text-center flex items-center justify-center gap-1.5">
+                    <div className="bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest py-1.5 text-center flex items-center justify-center gap-1.5">
                       <Star className="w-3 h-3 fill-current" /> Most Popular
                     </div>
                   )}
@@ -652,7 +652,7 @@ export default function SubscriptionPage() {
                           <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Active
                         </span>
                         {subscription?.isRenewed && (
-                          <span className="bg-purple-100 text-[#5022C3] text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full flex items-center gap-1 border border-purple-200 shadow-xs">
+                          <span className="bg-purple-100 text-blue-600 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full flex items-center gap-1 border border-blue-200 shadow-xs">
                             <Check className="w-3 h-3" strokeWidth={3} /> Renewed
                           </span>
                         )}
@@ -696,7 +696,7 @@ export default function SubscriptionPage() {
                               <span className="text-sm sm:text-base font-bold text-gray-400 line-through decoration-red-400 decoration-1">
                                 ৳{regularAnnualPrice.toLocaleString()}
                               </span>
-                              <span className="px-2 py-0.5 rounded-full bg-purple-100 text-[#5022C3] text-[10px] font-extrabold uppercase tracking-wider border border-purple-200">
+                              <span className="px-2 py-0.5 rounded-full bg-purple-100 text-blue-600 text-[10px] font-extrabold uppercase tracking-wider border border-blue-200">
                                 20% Platform Saver
                               </span>
                               {hasDiscount && (
@@ -737,9 +737,9 @@ export default function SubscriptionPage() {
                             </div>
                           )}
                           {isYearly && !hasDiscount && (
-                            <div className="mt-2 text-[11px] leading-tight text-purple-800 font-medium bg-purple-50 border border-purple-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1">
+                            <div className="mt-2 text-[11px] leading-tight text-purple-800 font-medium bg-purple-50 border border-blue-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1">
                               <span>Annual Saver (2 Months Free)</span>
-                              <span className="font-extrabold text-[#5022C3] whitespace-nowrap">Save ৳{(regularAnnualPrice - pkg.price).toLocaleString()}</span>
+                              <span className="font-extrabold text-blue-600 whitespace-nowrap">Save ৳{(regularAnnualPrice - pkg.price).toLocaleString()}</span>
                             </div>
                           )}
                           {!isYearly && hasDiscount && monthlySaved > 0 && (
@@ -837,7 +837,7 @@ export default function SubscriptionPage() {
                     ) : subscription?.isRenewed ? (
                       <button 
                         disabled
-                        className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-purple-50 text-[#5022C3] border border-purple-200 flex items-center justify-center gap-1.5 cursor-default shadow-xs"
+                        className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-purple-50 text-blue-600 border border-blue-200 flex items-center justify-center gap-1.5 cursor-default shadow-xs"
                       >
                         <Check className="w-4 h-4" strokeWidth={3} /> Plan Renewed (Next Cycle Confirmed)
                       </button>
@@ -864,7 +864,7 @@ export default function SubscriptionPage() {
                       className={`w-full py-2.5 px-4 rounded-xl font-bold text-sm transition-all duration-300 ${
                         isPending ? 'bg-gray-100 text-gray-400 cursor-not-allowed' :
                         isPopular 
-                          ? 'bg-[#5022C3] hover:bg-[#401a9c] text-white shadow-md shadow-purple-500/20' 
+                          ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-purple-500/20' 
                           : 'bg-white border border-gray-300 text-gray-900 hover:bg-gray-50'
                       }`}
                     >
@@ -929,7 +929,7 @@ export default function SubscriptionPage() {
                 </button>
               </div>
               <div className="w-20 h-20 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Crown className="w-10 h-10 text-[#5022C3]" />
+                <Crown className="w-10 h-10 text-blue-600" />
               </div>
               <h2 className="text-2xl font-black text-gray-900 mb-2">Confirm {confirmModal.isRenewal ? 'Renewal' : 'Upgrade'}</h2>
               {(() => {
@@ -1005,7 +1005,7 @@ export default function SubscriptionPage() {
                         onClick={() => setActivationType('immediate')}
                         className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-all ${
                           activationType === 'immediate'
-                            ? 'border-[#5022C3] bg-purple-50/60 shadow-sm'
+                            ? 'border-blue-600 bg-purple-50/60 shadow-sm'
                             : 'border-gray-200 bg-white hover:bg-gray-50'
                         }`}
                       >
@@ -1015,14 +1015,14 @@ export default function SubscriptionPage() {
                           value="immediate"
                           checked={activationType === 'immediate'}
                           onChange={() => setActivationType('immediate')}
-                          className="mt-1 text-[#5022C3] focus:ring-[#5022C3]"
+                          className="mt-1 text-blue-600 focus:ring-blue-600"
                         />
                         <div className="ml-3">
                           <div className="flex items-center gap-2">
                             <span className="text-sm font-bold text-gray-900">
                               Instant Upgrade
                             </span>
-                            <span className="text-[10px] font-bold bg-purple-100 text-[#5022C3] px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] font-bold bg-purple-100 text-blue-600 px-2 py-0.5 rounded-full">
                               Recommended
                             </span>
                           </div>
@@ -1036,7 +1036,7 @@ export default function SubscriptionPage() {
                         onClick={() => setActivationType('queue')}
                         className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-all ${
                           activationType === 'queue'
-                            ? 'border-[#5022C3] bg-purple-50/60 shadow-sm'
+                            ? 'border-blue-600 bg-purple-50/60 shadow-sm'
                             : 'border-gray-200 bg-white hover:bg-gray-50'
                         }`}
                       >
@@ -1046,7 +1046,7 @@ export default function SubscriptionPage() {
                           value="queue"
                           checked={activationType === 'queue'}
                           onChange={() => setActivationType('queue')}
-                          className="mt-1 text-[#5022C3] focus:ring-[#5022C3]"
+                          className="mt-1 text-blue-600 focus:ring-blue-600"
                         />
                         <div className="ml-3">
                           <span className="text-sm font-bold text-gray-900">
@@ -1091,7 +1091,7 @@ export default function SubscriptionPage() {
                 <button 
                   onClick={handleSubscribe}
                   disabled={submitting}
-                  className="flex-1 py-3.5 text-sm font-bold bg-[#5022C3] text-white hover:bg-[#401a9c] rounded-xl transition-colors shadow-lg shadow-purple-500/30 flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-1 py-3.5 text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 rounded-xl transition-colors shadow-lg shadow-purple-500/30 flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {submitting ? (
                     <>

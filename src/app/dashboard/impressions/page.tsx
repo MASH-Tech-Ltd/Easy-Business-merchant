@@ -268,7 +268,7 @@ export default function ImpressionsPage() {
               fetchProductsTable();
             }}
             disabled={loading || tableLoading}
-            className="px-3.5 py-2 bg-[#5022C3] hover:bg-[#401a9c] text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${loading || tableLoading ? 'animate-spin' : ''}`} />
             Refresh Data
@@ -291,7 +291,7 @@ export default function ImpressionsPage() {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedRange === r.value
-                  ? 'bg-[#5022C3] text-white shadow-xs'
+                  ? 'bg-blue-600 text-white shadow-xs'
                   : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
               }`}
             >
@@ -306,7 +306,7 @@ export default function ImpressionsPage() {
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs focus:outline-none focus:border-[#5022C3] bg-white text-gray-800"
+              className="px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs focus:outline-none focus:border-blue-600 bg-white text-gray-800"
               required
             />
             <span className="text-xs text-gray-400">to</span>
@@ -314,12 +314,12 @@ export default function ImpressionsPage() {
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs focus:outline-none focus:border-[#5022C3] bg-white text-gray-800"
+              className="px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs focus:outline-none focus:border-blue-600 bg-white text-gray-800"
               required
             />
             <button
               type="submit"
-              className="px-3.5 py-1.5 bg-[#5022C3] hover:bg-[#401a9c] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
             >
               Apply Filter
             </button>
@@ -332,10 +332,10 @@ export default function ImpressionsPage() {
         {/* Total Impressions */}
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-[#5022C3] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-purple-50 text-blue-600 flex items-center justify-center">
               <Eye className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#5022C3] bg-purple-50 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-purple-50 px-2 py-0.5 rounded-md">
               Views
             </span>
           </div>
@@ -438,8 +438,8 @@ export default function ImpressionsPage() {
             </p>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold">
-            <span className="flex items-center gap-1.5 text-[#5022C3]">
-              <span className="w-3 h-3 rounded-full bg-[#5022C3]" /> Product Impressions
+            <span className="flex items-center gap-1.5 text-blue-600">
+              <span className="w-3 h-3 rounded-full bg-blue-600" /> Product Impressions
             </span>
             <span className="flex items-center gap-1.5 text-blue-600">
               <span className="w-3 h-3 rounded-full bg-blue-600" /> Product Clicks
@@ -452,7 +452,7 @@ export default function ImpressionsPage() {
 
         {loading ? (
           <div className="h-72 flex items-center justify-center text-gray-400">
-            <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mr-3" />
+            <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mr-3" />
             Loading trajectory...
           </div>
         ) : !Array.isArray(timelineData) || timelineData.length === 0 ? (
@@ -466,8 +466,8 @@ export default function ImpressionsPage() {
               <AreaChart data={Array.isArray(timelineData) ? timelineData : []} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="impGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#5022C3" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#5022C3" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#155dfc" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="#155dfc" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="clickGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#2563EB" stopOpacity={0.25} />
@@ -482,7 +482,7 @@ export default function ImpressionsPage() {
                 <XAxis dataKey="date" stroke="#94A3B8" fontSize={11} tickLine={false} />
                 <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip content={<CustomChartTooltip />} />
-                <Area type="monotone" dataKey="impressions" name="Impressions" stroke="#5022C3" strokeWidth={2.5} fillOpacity={1} fill="url(#impGradient)" />
+                <Area type="monotone" dataKey="impressions" name="Impressions" stroke="#155dfc" strokeWidth={2.5} fillOpacity={1} fill="url(#impGradient)" />
                 <Area type="monotone" dataKey="clicks" name="Clicks" stroke="#2563EB" strokeWidth={2} fillOpacity={1} fill="url(#clickGradient)" />
                 <Area type="monotone" dataKey="visits" name="Store Visits" stroke="#0D9488" strokeWidth={2} fillOpacity={1} fill="url(#visitGradient)" />
               </AreaChart>
@@ -500,7 +500,7 @@ export default function ImpressionsPage() {
               <h3 className="text-base font-bold text-gray-900">Top 10 Most-Impressed Products</h3>
               <p className="text-xs text-gray-500">Products with the highest customer visibility</p>
             </div>
-            <span className="text-xs font-bold text-[#5022C3] bg-purple-50 px-2.5 py-1 rounded-lg">
+            <span className="text-xs font-bold text-blue-600 bg-purple-50 px-2.5 py-1 rounded-lg">
               Impressions
             </span>
           </div>
@@ -517,7 +517,7 @@ export default function ImpressionsPage() {
                 return (
                   <div
                     key={item.productId || item._id || `top-imp-${idx}`}
-                    className="p-2.5 rounded-xl border border-gray-100 hover:border-purple-200 hover:bg-purple-50/20 transition-all flex items-center gap-3"
+                    className="p-2.5 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-purple-50/20 transition-all flex items-center gap-3"
                   >
                     <span className="text-xs font-black text-gray-400 w-5 text-center">
                       #{idx + 1}
@@ -535,7 +535,7 @@ export default function ImpressionsPage() {
                       </div>
                       <div className="w-full bg-gray-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
                         <div
-                          className="bg-[#5022C3] h-full rounded-full transition-all duration-500"
+                          className="bg-blue-600 h-full rounded-full transition-all duration-500"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -638,7 +638,7 @@ export default function ImpressionsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && fetchProductsTable()}
-                className="pl-9 pr-3 py-1.5 border border-gray-300 rounded-lg text-xs sm:text-sm w-full bg-white focus:outline-none focus:border-[#5022C3]"
+                className="pl-9 pr-3 py-1.5 border border-gray-300 rounded-lg text-xs sm:text-sm w-full bg-white focus:outline-none focus:border-blue-600"
               />
             </div>
 
@@ -650,7 +650,7 @@ export default function ImpressionsPage() {
                 setSortOrder(order);
                 setPage(1);
               }}
-              className="border border-gray-300 rounded-lg text-xs px-2.5 py-1.5 bg-white font-medium text-gray-700 focus:outline-none focus:border-[#5022C3]"
+              className="border border-gray-300 rounded-lg text-xs px-2.5 py-1.5 bg-white font-medium text-gray-700 focus:outline-none focus:border-blue-600"
             >
               <option value="impressions-desc">Sort: Impressions (High to Low)</option>
               <option value="impressions-asc">Sort: Impressions (Low to High)</option>
@@ -667,7 +667,7 @@ export default function ImpressionsPage() {
         <div className="md:hidden divide-y divide-gray-100">
           {tableLoading ? (
             <div className="py-12 text-center text-gray-500">
-              <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-3" />
+              <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-3" />
               Loading product telemetry...
             </div>
           ) : products.length === 0 ? (
@@ -755,7 +755,7 @@ export default function ImpressionsPage() {
               {tableLoading ? (
                 <tr>
                   <td colSpan={7} className="py-16 text-center text-gray-500">
-                    <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-3" />
+                    <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-3" />
                     Loading product telemetry...
                   </td>
                 </tr>
@@ -813,7 +813,7 @@ export default function ImpressionsPage() {
                     <td className="px-6 py-3.5 text-right">
                       <Link
                         href={`/dashboard/products/${prod.productId || prod._id}/edit`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#5022C3] transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors"
                       >
                         <Edit className="w-3.5 h-3.5" />
                         Edit

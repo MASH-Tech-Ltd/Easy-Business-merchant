@@ -51,7 +51,7 @@ const availableThemes = [
     name: "Design 01 (Classic)",
     color: "#ffffff",
     textColor: "#171717",
-    accent: "#5022C3",
+    accent: "#155dfc",
   },
   {
     id: "design-02",
@@ -355,7 +355,7 @@ function ThemesContent() {
     globalThemeCache?.savedTheme || "design-01",
   );
   const [primaryColor, setPrimaryColor] = useState(
-    globalThemeCache?.primaryColor || "#5022C3",
+    globalThemeCache?.primaryColor || "#155dfc",
   );
   const [buttonColors, setButtonColors] = useState(
     globalThemeCache?.buttonColors || { addToCart: "", buyNow: "" },
@@ -799,7 +799,7 @@ function ThemesContent() {
         globalThemeCache = {
           activeTheme: dbTheme,
           savedTheme: dbTheme,
-          primaryColor: themeData.primaryColor || "#5022C3",
+          primaryColor: themeData.primaryColor || "#155dfc",
           buttonColors: {
             addToCart: themeData.buttonColors?.addToCart || "",
             buyNow: themeData.buttonColors?.buyNow || "",
@@ -1119,7 +1119,7 @@ function ThemesContent() {
                       }`}
                     >
                       {savedTheme === theme.id && (
-                        <div className="absolute top-0 left-0 bg-indigo-600 text-white text-[10px] uppercase tracking-wide font-bold px-2.5 py-1 rounded-br-lg rounded-tl-xl z-20 shadow-sm border-r border-b border-indigo-700">
+                        <div className="absolute top-0 left-0 bg-blue-600 text-white text-[10px] uppercase tracking-wide font-bold px-2.5 py-1 rounded-br-lg rounded-tl-xl z-20 shadow-sm border-r border-b border-indigo-700">
                           Live
                         </div>
                       )}
@@ -1349,7 +1349,7 @@ function ThemesContent() {
                   <div className="hidden">
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <label className="flex items-center gap-2 text-sm font-bold text-gray-700 truncate">
-                        <Type className="w-4 h-4 text-[#5022C3] shrink-0" /> Heading Font
+                        <Type className="w-4 h-4 text-blue-600 shrink-0" /> Heading Font
                       </label>
                       {/* Compact live text preview badge right beside label */}
                       <span className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 bg-white border border-gray-200/80 px-2 py-0.5 rounded-md shadow-2xs shrink-0">
@@ -1370,7 +1370,7 @@ function ThemesContent() {
                         onClick={() => setHeadingFontPickerOpen(!headingFontPickerOpen)}
                         className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-sm transition-all focus:outline-none border cursor-pointer ${
                           headingFontPickerOpen
-                            ? "bg-white border-[#5022C3] ring-2 ring-[#5022C3]/20 shadow-sm"
+                            ? "bg-white border-blue-600 ring-2 ring-blue-600/20 shadow-sm"
                             : "bg-white/90 hover:bg-white border-gray-200 hover:border-gray-300 shadow-2xs"
                         }`}
                       >
@@ -1411,7 +1411,7 @@ function ThemesContent() {
                               value={headingFontSearch}
                               onChange={(e) => setHeadingFontSearch(e.target.value)}
                               placeholder={`Search ${STORE_TITLE_FONTS.length}+ heading fonts...`}
-                              className="w-full pl-9 pr-8 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5022C3]/20 focus:border-[#5022C3] text-gray-900 placeholder:text-gray-400"
+                              className="w-full pl-9 pr-8 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-gray-900 placeholder:text-gray-400"
                               autoFocus
                             />
                             {headingFontSearch && (
@@ -1434,7 +1434,7 @@ function ThemesContent() {
                                 onClick={() => setHeadingFontTab(tab)}
                                 className={`px-2.5 py-1 rounded-md transition-colors shrink-0 cursor-pointer ${
                                   headingFontTab === tab
-                                    ? "bg-[#5022C3] text-white font-semibold shadow-2xs"
+                                    ? "bg-blue-600 text-white font-semibold shadow-2xs"
                                     : "bg-gray-100 hover:bg-gray-200 text-gray-700"
                                 }`}
                               >
@@ -1464,7 +1464,7 @@ function ThemesContent() {
                                     }}
                                     className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-all cursor-pointer group ${
                                       isSelected
-                                        ? "bg-purple-50/80 border border-purple-200 text-purple-900"
+                                        ? "bg-purple-50/80 border border-blue-200 text-purple-900"
                                         : "hover:bg-gray-50 border border-transparent text-gray-800"
                                     }`}
                                   >
@@ -1475,7 +1475,7 @@ function ThemesContent() {
                                           {font.label}
                                         </span>
                                         {isSelected && (
-                                          <Check className="w-3.5 h-3.5 text-[#5022C3] shrink-0" />
+                                          <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                                         )}
                                       </div>
                                       <span className="text-[10px] text-gray-400 font-medium">
@@ -1512,7 +1512,7 @@ function ThemesContent() {
 
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <label className="flex items-center gap-2 text-sm font-bold text-gray-700 truncate">
-                        <Sparkles className="w-4 h-4 text-[#5022C3] shrink-0" /> Store Title / Brand Font
+                        <Sparkles className="w-4 h-4 text-blue-600 shrink-0" /> Store Title / Brand Font
                       </label>
                       {/* Compact live text preview badge right beside label */}
                       <span className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 bg-white border border-gray-200/80 px-2 py-0.5 rounded-md shadow-2xs shrink-0">
@@ -1533,7 +1533,7 @@ function ThemesContent() {
                         onClick={() => setFontPickerOpen(!fontPickerOpen)}
                         className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-sm transition-all focus:outline-none border cursor-pointer ${
                           fontPickerOpen
-                            ? "bg-white border-[#5022C3] ring-2 ring-[#5022C3]/20 shadow-sm"
+                            ? "bg-white border-blue-600 ring-2 ring-blue-600/20 shadow-sm"
                             : "bg-white/90 hover:bg-white border-gray-200 hover:border-gray-300 shadow-2xs"
                         }`}
                       >
@@ -1574,7 +1574,7 @@ function ThemesContent() {
                               value={fontPickerSearch}
                               onChange={(e) => setFontPickerSearch(e.target.value)}
                               placeholder={`Search ${STORE_TITLE_FONTS.length}+ luxury, sans, script, mono & bengali fonts...`}
-                              className="w-full pl-9 pr-8 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5022C3]/20 focus:border-[#5022C3] text-gray-900 placeholder:text-gray-400"
+                              className="w-full pl-9 pr-8 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-gray-900 placeholder:text-gray-400"
                               autoFocus
                             />
                             {fontPickerSearch && (
@@ -1597,7 +1597,7 @@ function ThemesContent() {
                                 onClick={() => setFontPickerTab(tab)}
                                 className={`px-2.5 py-1 rounded-md transition-colors shrink-0 cursor-pointer ${
                                   fontPickerTab === tab
-                                    ? "bg-[#5022C3] text-white font-semibold shadow-2xs"
+                                    ? "bg-blue-600 text-white font-semibold shadow-2xs"
                                     : "bg-gray-100 hover:bg-gray-200 text-gray-700"
                                 }`}
                               >
@@ -1628,7 +1628,7 @@ function ThemesContent() {
                                     }}
                                     className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-all cursor-pointer group ${
                                       isSelected
-                                        ? "bg-purple-50/80 border border-purple-200 text-purple-900"
+                                        ? "bg-purple-50/80 border border-blue-200 text-purple-900"
                                         : "hover:bg-gray-50 border border-transparent text-gray-800"
                                     }`}
                                   >
@@ -1639,7 +1639,7 @@ function ThemesContent() {
                                           {font.label}
                                         </span>
                                         {isSelected && (
-                                          <Check className="w-3.5 h-3.5 text-[#5022C3] shrink-0" />
+                                          <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                                         )}
                                       </div>
                                       <span className="text-[10px] text-gray-400 font-medium">
@@ -1707,7 +1707,7 @@ function ThemesContent() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                       <div>
                         <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-[#5022C3]" />
+                          <Sparkles className="w-4 h-4 text-blue-600" />
                           Instant Color & Button Live Storefront Preview
                         </h3>
                         <p className="text-xs text-gray-500">
@@ -1734,7 +1734,7 @@ function ThemesContent() {
                         {/* Floating Discount Badge with primaryColor */}
                         <span
                           style={{
-                            backgroundColor: primaryColor || "#5022C3",
+                            backgroundColor: primaryColor || "#155dfc",
                             color: "#ffffff",
                           }}
                           className="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md shadow-sm tracking-wider"
@@ -1783,7 +1783,7 @@ function ThemesContent() {
                       {/* Price display with primaryColor */}
                       <div className="flex items-baseline gap-2 pt-0.5">
                         <span
-                          style={{ color: primaryColor || "#5022C3" }}
+                          style={{ color: primaryColor || "#155dfc" }}
                           className="text-xl sm:text-2xl font-black tracking-tight"
                         >
                           {currencySymbol || "৳"} 12,500
@@ -1793,8 +1793,8 @@ function ThemesContent() {
                         </span>
                         <span
                           style={{
-                            backgroundColor: `${primaryColor || "#5022C3"}15`,
-                            color: primaryColor || "#5022C3",
+                            backgroundColor: `${primaryColor || "#155dfc"}15`,
+                            color: primaryColor || "#155dfc",
                           }}
                           className="text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-auto"
                         >
@@ -1847,7 +1847,7 @@ function ThemesContent() {
                           <span className="flex items-center gap-1 text-[10px]">
                             <span
                               className="w-2.5 h-2.5 rounded-full inline-block shadow-2xs border border-black/10"
-                              style={{ backgroundColor: primaryColor || "#5022C3" }}
+                              style={{ backgroundColor: primaryColor || "#155dfc" }}
                             />
                             Primary
                           </span>
@@ -1968,7 +1968,7 @@ function ThemesContent() {
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <h4 className="font-bold text-gray-900 text-sm flex items-center gap-2">
-                            <Megaphone className="w-4 h-4 text-[#5022C3]" /> Top
+                            <Megaphone className="w-4 h-4 text-blue-600" /> Top
                             Announcement Bar
                           </h4>
                           <p className="text-xs text-gray-500 mt-0.5">
@@ -1990,7 +1990,7 @@ function ThemesContent() {
                               }))
                             }
                           />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5022C3]"></div>
+                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                         </label>
                       </div>
 
@@ -2029,7 +2029,7 @@ function ThemesContent() {
                               }
                               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
                                 banner.isSliding
-                                  ? "bg-[#5022C3] text-white shadow-sm ring-2 ring-purple-300"
+                                  ? "bg-blue-600 text-white shadow-sm ring-2 ring-purple-300"
                                   : "bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200"
                               }`}
                             >
@@ -2071,7 +2071,7 @@ function ThemesContent() {
                                       announcementBgColor: e.target.value,
                                     }))
                                   }
-                                  className="w-full text-xs font-mono uppercase bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#5022C3]"
+                                  className="w-full text-xs font-mono uppercase bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-600"
                                 />
                               </div>
                               {/* Color Swatches */}
@@ -2079,7 +2079,7 @@ function ThemesContent() {
                                 {[
                                   "#0f172a",
                                   "#dc2626",
-                                  "#5022C3",
+                                  "#155dfc",
                                   "#059669",
                                   "#18181b",
                                   "#1e3a8a",
@@ -2131,7 +2131,7 @@ function ThemesContent() {
                                       announcementTextColor: e.target.value,
                                     }))
                                   }
-                                  className="w-full text-xs font-mono uppercase bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#5022C3]"
+                                  className="w-full text-xs font-mono uppercase bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-600"
                                 />
                               </div>
                               {/* Color Swatches */}
@@ -2231,7 +2231,7 @@ function ThemesContent() {
                           }}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                       </label>
                     </div>
 
@@ -3156,7 +3156,7 @@ function ThemesContent() {
                             }))
                           }
                         />
-                        <div className="relative w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 shrink-0" />
+                        <div className="relative w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 shrink-0" />
                       </label>
                     </div>
                   </div>
@@ -3176,7 +3176,7 @@ function ThemesContent() {
           <button
             onClick={handleSaveTheme}
             disabled={saving}
-            className="px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 w-full sm:w-auto whitespace-nowrap cursor-pointer"
+            className="px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 shadow-md shadow-blue-500/25 hover:shadow-blue-500/40 w-full sm:w-auto whitespace-nowrap cursor-pointer"
           >
             <Save className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
             <span>{saving ? "Saving Changes..." : "Save Theme Settings"}</span>

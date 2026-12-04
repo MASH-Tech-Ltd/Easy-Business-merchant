@@ -480,7 +480,7 @@ export default function TrackingSettingsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <RefreshCw className="w-8 h-8 animate-spin text-[#5022C3]" />
+        <RefreshCw className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     );
   }
@@ -515,7 +515,7 @@ export default function TrackingSettingsPage() {
       {/* Action Header Card */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-3.5 sm:p-6 rounded-2xl border border-gray-200/80 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-[#5022C3] flex-shrink-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-blue-600 flex-shrink-0">
             <Activity className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div>
@@ -537,7 +537,7 @@ export default function TrackingSettingsPage() {
           <button
             onClick={handleSave}
             disabled={isSaving}
-            className="px-3.5 sm:px-5 py-2 bg-[#5022C3] hover:bg-[#401ab0] text-white font-medium rounded-xl text-xs sm:text-sm transition-colors flex items-center gap-1.5 sm:gap-2 shadow-sm disabled:opacity-50 cursor-pointer"
+            className="px-3.5 sm:px-5 py-2 bg-blue-600 hover:bg-[#401ab0] text-white font-medium rounded-xl text-xs sm:text-sm transition-colors flex items-center gap-1.5 sm:gap-2 shadow-sm disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <Save className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
             Save Changes
@@ -595,7 +595,7 @@ export default function TrackingSettingsPage() {
                     });
                   }}
                 />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5022C3]"></div>
+                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
               </label>
             </div>
           </div>
@@ -721,7 +721,7 @@ export default function TrackingSettingsPage() {
                     });
                   }}
                 />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5022C3]"></div>
+                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
               </label>
             </div>
           </div>
@@ -885,7 +885,7 @@ export default function TrackingSettingsPage() {
                       });
                     }}
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5022C3]"></div>
+                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                 </label>
               </div>
             </div>
@@ -1020,7 +1020,7 @@ export default function TrackingSettingsPage() {
                       key={evt.key}
                       className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${
                         checked
-                          ? 'bg-purple-50/80 border-purple-200 text-[#5022C3] font-medium'
+                          ? 'bg-purple-50/80 border-blue-200 text-blue-600 font-medium'
                           : 'bg-white border-gray-200 text-gray-500 hover:border-gray-300'
                       }`}
                     >
@@ -1039,7 +1039,7 @@ export default function TrackingSettingsPage() {
                             },
                           })
                         }
-                        className="rounded border-gray-300 text-[#5022C3] focus:ring-purple-500 w-3.5 h-3.5"
+                        className="rounded border-gray-300 text-blue-600 focus:ring-purple-500 w-3.5 h-3.5"
                       />
                       <span>{evt.label}</span>
                     </label>
@@ -1183,7 +1183,7 @@ export default function TrackingSettingsPage() {
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="font-bold text-gray-900 text-sm sm:text-base">Google Tag Manager (GTM)</h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-[#5022C3] border border-purple-200">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-blue-600 border border-blue-200">
                     Premium Exclusive
                   </span>
                   <button
@@ -1215,7 +1215,7 @@ export default function TrackingSettingsPage() {
                     });
                   }}
                 />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5022C3]"></div>
+                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
               </label>
             </div>
           </div>
@@ -1280,7 +1280,7 @@ export default function TrackingSettingsPage() {
 
       {/* Security & Isolation Guarantee Banner */}
       <div className="p-4 bg-purple-50/50 border border-purple-100 rounded-2xl flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#5022C3] shrink-0 mt-0.5" />
+        <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
         <div className="text-xs text-gray-600 space-y-1">
           <p className="font-semibold text-gray-900">Tenant Isolation & Zero Leakage Guarantee</p>
           <p>
@@ -1302,7 +1302,7 @@ export default function TrackingSettingsPage() {
             {/* Modal Header */}
             <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between bg-slate-50/70">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-[#5022C3] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 text-blue-600 flex items-center justify-center shrink-0">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
@@ -1336,7 +1336,7 @@ export default function TrackingSettingsPage() {
                   onClick={() => setTrackingDocModal(tab.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     trackingDocModal === tab.id
-                      ? 'bg-[#5022C3] text-white shadow-xs'
+                      ? 'bg-blue-600 text-white shadow-xs'
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
@@ -1379,9 +1379,9 @@ export default function TrackingSettingsPage() {
               )}
 
               {(trackingDocModal === 'all' || trackingDocModal === 'capi_token') && (
-                <div className="p-4 rounded-xl border border-purple-200 bg-purple-50/40 space-y-2">
+                <div className="p-4 rounded-xl border border-blue-200 bg-purple-50/40 space-y-2">
                   <div className="flex items-center gap-2 text-purple-900 font-bold text-sm">
-                    <Lock className="w-4 h-4 text-[#5022C3]" />
+                    <Lock className="w-4 h-4 text-blue-600" />
                     <h4>How to Generate Meta Conversions API (CAPI) Access Token</h4>
                   </div>
                   <ol className="list-decimal list-inside space-y-1.5 text-gray-700">
@@ -1509,7 +1509,7 @@ export default function TrackingSettingsPage() {
               </ul>
               <div className="pt-2.5 mt-2.5 border-t border-slate-200 flex items-center justify-between text-xs">
                 <span className="text-slate-500 font-medium">Unlocked on:</span>
-                <span className="font-bold text-[#5022C3] bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-200">
+                <span className="font-bold text-blue-600 bg-purple-50 px-2.5 py-1 rounded-lg border border-blue-200">
                   {ineligibleModal.requiredPlan}
                 </span>
               </div>
@@ -1526,7 +1526,7 @@ export default function TrackingSettingsPage() {
               </button>
               <Link
                 href="/dashboard/subscription"
-                className="flex-1 py-3 px-5 text-sm font-bold bg-[#5022C3] text-white hover:bg-[#401a9c] rounded-xl transition-colors shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-5 text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 rounded-xl transition-colors shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 cursor-pointer"
               >
                 Upgrade Plan
                 <ArrowUpRight className="w-4 h-4" />

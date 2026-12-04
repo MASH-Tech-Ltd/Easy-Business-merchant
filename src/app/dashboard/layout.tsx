@@ -70,7 +70,7 @@ const Badge = ({
           ? "bg-emerald-200 text-emerald-900"
           : type === "COUNT" || type === "OPEN"
             ? "bg-red-500 text-white min-w-[20px] text-center"
-            : "bg-[#5022C3] text-white"
+            : "bg-blue-600 text-white"
     }`}
   >
     {children}
@@ -636,7 +636,7 @@ export default function DashboardLayout({
   if (!isAuthenticated || !isSettingsLoaded) {
     return (
       <div className="h-screen flex items-center justify-center bg-gray-50">
-        <div className="w-10 h-10 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -835,84 +835,99 @@ export default function DashboardLayout({
       Math.ceil((effectiveEnd.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)),
     );
 
+    const renderSubscriptionBanner = (
+      variant: "red" | "amber" | "orange",
+      message: React.ReactNode,
+      ctaLabel: string,
+    ) => {
+      const styles = {
+        red: {
+          wrapper: "bg-red-50/95 text-red-700 border-red-200/80",
+          icon: "text-red-500",
+          cta: "bg-red-600 text-white hover:bg-red-700",
+        },
+        amber: {
+          wrapper: "bg-amber-50/95 text-amber-800 border-amber-200/80",
+          icon: "text-amber-500",
+          cta: "bg-amber-600 text-white hover:bg-amber-700",
+        },
+        orange: {
+          wrapper: "bg-orange-50/95 text-orange-800 border-orange-200/80",
+          icon: "text-orange-500",
+          cta: "bg-orange-600 text-white hover:bg-orange-700",
+        },
+      }[variant];
+
+      return (
+        <div
+          className={`${styles.wrapper} px-3 py-2.5 sm:px-4 sm:py-2 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 border-b text-xs sm:text-sm font-medium z-30`}
+        >
+          <div className="flex items-start sm:items-center justify-center gap-1.5 sm:gap-2 text-center sm:text-left leading-relaxed sm:leading-normal">
+            <AlertTriangle
+              className={`w-4 h-4 flex-shrink-0 mt-0.5 sm:mt-0 ${styles.icon}`}
+            />
+            <span>{message}</span>
+          </div>
+          <Link
+            href="/dashboard/subscription"
+            className={`${styles.cta} inline-flex items-center justify-center px-3.5 py-1 rounded-full text-xs font-semibold shadow-xs transition-colors whitespace-nowrap flex-shrink-0`}
+          >
+            {ctaLabel}
+          </Link>
+        </div>
+      );
+    };
+
     if (
       !isCurrentlyCovered ||
       fullSubscription.status === "expired" ||
       fullSubscription.status === "cancelled"
     ) {
-      banner = (
-        <div className="bg-red-50 text-red-600 px-4 py-2 flex items-center justify-center gap-2 border-b border-red-100 text-sm font-medium z-50">
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-          <span>
-            {fullSubscription.isTrial
-              ? "⏱️ Your free trial has ended."
-              : "🔴 Your subscription has expired."}{" "}
-            Your store is currently <strong>offline</strong>.
-          </span>
-          <Link
-            href="/dashboard/subscription"
-            className="underline font-bold ml-2 hover:text-red-700 whitespace-nowrap"
-          >
-            {fullSubscription.isTrial ? "Upgrade Now" : "Subscribe Now"}
-          </Link>
-        </div>
+      banner = renderSubscriptionBanner(
+        "red",
+        <>
+          {fullSubscription.isTrial
+            ? "Your free trial has ended."
+            : "Your subscription has expired."}{" "}
+          Your store is currently <strong>offline</strong>.
+        </>,
+        fullSubscription.isTrial ? "Upgrade Now" : "Subscribe Now",
       );
     } else if (!isRenewedOrExtended && daysLeft <= 5 && fullSubscription.isTrial) {
-      banner = (
-        <div className="bg-amber-50 text-amber-700 px-4 py-2 flex items-center justify-center gap-2 border-b border-amber-100 text-sm font-medium z-50">
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-          <span>
-            ⏱️ Your free trial expires in{" "}
-            <strong>
-              {daysLeft} {daysLeft === 1 ? "day" : "days"}
-            </strong>
-            . Upgrade now to keep your store live after the trial.
-          </span>
-          <Link
-            href="/dashboard/subscription"
-            className="underline font-bold ml-2 hover:text-amber-800 whitespace-nowrap"
-          >
-            View Plans
-          </Link>
-        </div>
+      banner = renderSubscriptionBanner(
+        "amber",
+        <>
+          Your free trial expires in{" "}
+          <strong>
+            {daysLeft} {daysLeft === 1 ? "day" : "days"}
+          </strong>
+          . Upgrade now to keep your store live after the trial.
+        </>,
+        "View Plans",
       );
     } else if (!isRenewedOrExtended && daysLeft <= 5 && !fullSubscription.isTrial) {
-      banner = (
-        <div className="bg-orange-50 text-orange-700 px-4 py-2 flex items-center justify-center gap-2 border-b border-orange-100 text-sm font-medium z-50">
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-          <span>
-            ⚠️ Your subscription expires in{" "}
-            <strong>
-              {daysLeft} {daysLeft === 1 ? "day" : "days"}
-            </strong>
-            . Renew now to avoid any downtime.
-          </span>
-          <Link
-            href="/dashboard/subscription"
-            className="underline font-bold ml-2 hover:text-orange-800 whitespace-nowrap"
-          >
-            Renew Now
-          </Link>
-        </div>
+      banner = renderSubscriptionBanner(
+        "orange",
+        <>
+          Your subscription expires in{" "}
+          <strong>
+            {daysLeft} {daysLeft === 1 ? "day" : "days"}
+          </strong>
+          . Renew now to avoid any downtime.
+        </>,
+        "Renew Now",
       );
     } else if (isRenewedOrExtended && daysLeft <= 5 && !fullSubscription.isTrial) {
-      banner = (
-        <div className="bg-orange-50 text-orange-700 px-4 py-2 flex items-center justify-center gap-2 border-b border-orange-100 text-sm font-medium z-50">
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-          <span>
-            ⚠️ Your extended subscription period ends in{" "}
-            <strong>
-              {daysLeft} {daysLeft === 1 ? "day" : "days"}
-            </strong>
-            . Renew now to avoid any downtime.
-          </span>
-          <Link
-            href="/dashboard/subscription"
-            className="underline font-bold ml-2 hover:text-orange-800 whitespace-nowrap"
-          >
-            Renew Now
-          </Link>
-        </div>
+      banner = renderSubscriptionBanner(
+        "orange",
+        <>
+          Your extended subscription period ends in{" "}
+          <strong>
+            {daysLeft} {daysLeft === 1 ? "day" : "days"}
+          </strong>
+          . Renew now to avoid any downtime.
+        </>,
+        "Renew Now",
       );
     }
   }
@@ -1025,7 +1040,7 @@ export default function DashboardLayout({
                   </p>
                   <Link
                     href="/dashboard/subscription"
-                    className="w-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium py-2 rounded-lg transition-colors flex items-center justify-center"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium py-2 rounded-lg transition-colors flex items-center justify-center"
                   >
                     Upgrade Plan
                   </Link>
@@ -1039,7 +1054,7 @@ export default function DashboardLayout({
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden bg-white">
         {banner}
         {storeStatus === "suspended" && (
-          <div className="px-5 py-3 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white flex flex-wrap items-center justify-between gap-3 shadow-md shrink-0 z-40">
+          <div className="px-5 py-3 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white flex flex-wrap items-center justify-between gap-3 shadow-md shrink-0 z-30">
             <div className="flex items-center gap-3">
               <div className="p-1.5 bg-white/20 rounded-lg backdrop-blur-xs shrink-0">
                 <AlertTriangle className="w-5 h-5 text-white" />
@@ -1305,7 +1320,7 @@ export default function DashboardLayout({
                     {merchantUser.email}
                   </div>
                 </div>
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-purple-100 text-[#5022C3] flex items-center justify-center font-bold overflow-hidden border border-purple-200 shrink-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-purple-100 text-blue-600 flex items-center justify-center font-bold overflow-hidden border border-blue-200 shrink-0">
                   {merchantUser.avatar?.secure_url ? (
                     <img
                       src={getOptimizedImageUrl(merchantUser.avatar.secure_url, 100)}

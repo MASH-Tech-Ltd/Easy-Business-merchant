@@ -111,16 +111,16 @@ export default function CategoriesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && fetchCategories()}
-              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#5022C3] focus:ring-1 focus:ring-[#5022C3] w-full bg-white transition-all"
+              className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full bg-white transition-all"
             />
           </div>
           <div className="flex items-center gap-2.5 w-full sm:w-auto mt-1 sm:mt-0">
-            <select className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 sm:py-2.5 focus:outline-none focus:border-[#5022C3] bg-white text-gray-600 font-medium flex-1 sm:flex-none min-w-0">
+            <select className="border border-gray-300 rounded-lg text-xs sm:text-sm px-3 py-2 sm:py-2.5 focus:outline-none focus:border-blue-600 bg-white text-gray-600 font-medium flex-1 sm:flex-none min-w-0">
               <option>Sort by: Newest</option>
             </select>
             <Link
               href="/dashboard/categories/new"
-              className="bg-[#5022C3] hover:bg-[#401a9c] text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap flex-1 sm:flex-none"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap flex-1 sm:flex-none"
             >
               <Plus className="w-4 h-4 sm:w-5 sm:h-5" /> Add Category
             </Link>
@@ -131,12 +131,12 @@ export default function CategoriesPage() {
         <div className="md:hidden flex-1 p-3 sm:p-4 space-y-3 bg-gray-50/50 overflow-y-auto">
           {loading ? (
             <div className="text-center py-10 text-gray-500">
-              <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+              <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
               Loading categories...
             </div>
           ) : categories.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
-              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4 mx-auto">
+              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                 <ListTree className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">
@@ -148,7 +148,7 @@ export default function CategoriesPage() {
               {!search && (
                 <Link
                   href="/dashboard/categories/new"
-                  className="text-[#5022C3] font-bold text-sm hover:underline"
+                  className="text-blue-600 font-bold text-sm hover:underline"
                 >
                   Create your first category
                 </Link>
@@ -252,14 +252,14 @@ export default function CategoriesPage() {
               {loading ? (
                 <tr>
                   <td colSpan={6} className="text-center py-20 text-gray-500">
-                    <div className="w-8 h-8 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin mx-auto mb-4"></div>
+                    <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
                     Loading categories...
                   </td>
                 </tr>
               ) : categories.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="text-center py-20">
-                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-[#5022C3] mb-4 mx-auto">
+                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                       <ListTree className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-1">
@@ -272,7 +272,7 @@ export default function CategoriesPage() {
                     {!search && (
                       <Link
                         href="/dashboard/categories/new"
-                        className="text-[#5022C3] font-bold text-sm hover:underline"
+                        className="text-blue-600 font-bold text-sm hover:underline"
                       >
                         Create your first category
                       </Link>
@@ -406,7 +406,7 @@ export default function CategoriesPage() {
                     onClick={() => setPage(i + 1)}
                     className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-lg border text-sm font-semibold transition-colors ${
                       page === i + 1
-                        ? "bg-[#5022C3] border-[#5022C3] text-white shadow-sm"
+                        ? "bg-blue-600 border-blue-600 text-white shadow-sm"
                         : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
                     }`}
                   >

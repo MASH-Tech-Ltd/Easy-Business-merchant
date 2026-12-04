@@ -34,7 +34,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           className={`w-full px-4 py-2.5 border rounded-lg text-sm transition-all focus:outline-none focus:ring-2 bg-gray-50/50 hover:bg-gray-50 text-gray-900 appearance-none ${
             error
               ? "border-red-500 bg-red-50/40 focus:ring-red-500/20 focus:border-red-500"
-              : "border-gray-200 focus:ring-[#5022C3]/20 focus:border-[#5022C3]"
+              : "border-gray-200 focus:ring-blue-600/20 focus:border-blue-600"
           } ${className}`}
           style={{
             backgroundImage:

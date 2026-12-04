@@ -75,7 +75,7 @@ export default function NotificationBell({ userId }: { userId?: string }) {
             <div className="flex border-l border-gray-200">
               <button
                 onClick={() => toast.dismiss(t.id)}
-                className="w-full border border-transparent rounded-none rounded-r-xl p-4 flex items-center justify-center text-sm font-medium text-[#5022C3] hover:text-[#401ba0] focus:outline-none"
+                className="w-full border border-transparent rounded-none rounded-r-xl p-4 flex items-center justify-center text-sm font-medium text-blue-600 hover:text-[#401ba0] focus:outline-none"
               >
                 Close
               </button>
@@ -170,7 +170,7 @@ export default function NotificationBell({ userId }: { userId?: string }) {
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="text-[11px] font-medium text-[#5022C3] hover:underline flex items-center gap-1"
+                className="text-[11px] font-medium text-blue-600 hover:underline flex items-center gap-1"
               >
                 <Check className="w-3 h-3" />
                 Mark all read
@@ -200,7 +200,7 @@ export default function NotificationBell({ userId }: { userId?: string }) {
                         {notification.title}
                       </span>
                       {!notification.read && (
-                        <span className="w-1.5 h-1.5 bg-[#5022C3] rounded-full mt-1.5 shrink-0"></span>
+                        <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-1.5 shrink-0"></span>
                       )}
                     </div>
                     <p className="text-xs text-gray-500 line-clamp-2 mb-1">
@@ -220,7 +220,7 @@ export default function NotificationBell({ userId }: { userId?: string }) {
                 setIsOpen(false);
                 router.push("/dashboard/notifications");
               }}
-              className="w-full text-center text-sm font-medium text-[#5022C3] hover:text-[#401ba0] hover:underline p-1"
+              className="w-full text-center text-sm font-medium text-blue-600 hover:text-[#401ba0] hover:underline p-1"
             >
               View all notifications
             </button>

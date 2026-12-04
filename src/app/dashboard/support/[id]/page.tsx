@@ -174,7 +174,7 @@ export default function SupportDetailsPage() {
     return (
       <div className="p-8 text-center">
         <h2 className="text-xl font-bold text-gray-900 mb-2">Ticket Not Found</h2>
-        <button onClick={() => router.push('/dashboard/support')} className="text-[#5022C3] hover:underline">
+        <button onClick={() => router.push('/dashboard/support')} className="text-blue-600 hover:underline">
           Return to Support
         </button>
       </div>
@@ -218,7 +218,7 @@ export default function SupportDetailsPage() {
               <div key={idx} className={`flex ${isMerchant ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-5 py-3.5 shadow-sm ${
                   isMerchant 
-                    ? 'bg-[#5022C3] text-white rounded-br-sm' 
+                    ? 'bg-blue-600 text-white rounded-br-sm' 
                     : 'bg-white border border-gray-100 text-gray-800 rounded-bl-sm'
                 }`}>
                   <div className="text-[11px] font-medium opacity-70 mb-1.5 flex items-center gap-1.5">
@@ -292,7 +292,7 @@ export default function SupportDetailsPage() {
               <button 
                 type="submit"
                 disabled={sending || !replyMessage.trim()}
-                className="bg-[#5022C3] hover:bg-purple-700 text-white p-3.5 rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center shrink-0 shadow-sm shadow-purple-200 h-[60px] w-[60px]"
+                className="bg-blue-600 hover:bg-blue-700 text-white p-3.5 rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center shrink-0 shadow-sm shadow-blue-200 h-[60px] w-[60px]"
               >
                 <Send className="w-5 h-5" />
               </button>

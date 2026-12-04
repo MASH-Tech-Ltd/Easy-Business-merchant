@@ -294,7 +294,7 @@ function ConnectNoticeModal({
           <X className="w-4 h-4" />
         </button>
 
-        <div className="bg-gradient-to-br from-[#5022C3] to-indigo-700 px-6 pt-8 pb-6 flex flex-col items-center gap-3">
+        <div className="bg-gradient-to-br from-[#155dfc] to-indigo-700 px-6 pt-8 pb-6 flex flex-col items-center gap-3">
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center ring-4 ring-white/25">
             <Clock className="w-8 h-8 text-white animate-pulse" />
           </div>
@@ -306,8 +306,8 @@ function ConnectNoticeModal({
 
         <div className="px-6 py-6 text-center">
           <div className="flex items-center justify-center gap-2 px-4 py-2 bg-purple-50 border border-purple-100 rounded-xl mb-4 w-fit mx-auto max-w-full">
-            <Globe className="w-4 h-4 text-[#5022C3] flex-shrink-0" />
-            <span className="text-sm font-bold text-[#5022C3] break-all">{domain}</span>
+            <Globe className="w-4 h-4 text-blue-600 flex-shrink-0" />
+            <span className="text-sm font-bold text-blue-600 break-all">{domain}</span>
           </div>
 
           <p className="text-sm text-gray-700 leading-relaxed mb-3">
@@ -322,7 +322,7 @@ function ConnectNoticeModal({
         {/* 3-second countdown bar */}
         <div className="h-1.5 w-full bg-gray-100 overflow-hidden">
           <div
-            className="h-full bg-[#5022C3] transition-all duration-75 ease-linear"
+            className="h-full bg-blue-600 transition-all duration-75 ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -430,7 +430,7 @@ function DomainContent() {
 
   if (pageLoading) return (
     <div className="flex items-center justify-center min-h-[400px]">
-      <div className="w-10 h-10 border-4 border-purple-200 border-t-[#5022C3] rounded-full animate-spin" />
+      <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
     </div>
   );
 
@@ -490,7 +490,7 @@ function DomainContent() {
                         placeholder="mystore.com  or  www.mystore.com"
                         value={customDomain}
                         onChange={(e) => setCustomDomain(e.target.value)}
-                        className={`w-full pl-11 pr-4 py-3 bg-gray-50 border rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3] focus:border-transparent transition-all ${
+                        className={`w-full pl-11 pr-4 py-3 bg-gray-50 border rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all ${
                           inputHasError ? 'border-red-400' : 'border-gray-200'
                         }`}
                       />
@@ -501,7 +501,7 @@ function DomainContent() {
                         disabled={!canSubmit}
                         className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap w-full sm:w-auto ${
                           canSubmit
-                            ? 'bg-[#5022C3] hover:bg-[#401a9c] text-white shadow-md shadow-purple-500/20 cursor-pointer'
+                            ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-purple-500/20 cursor-pointer'
                             : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                         }`}
                       >
@@ -543,7 +543,7 @@ function DomainContent() {
                               type="text"
                               value={newSlug}
                               onChange={(e) => { setNewSlug(e.target.value); setErrorSlug(''); }}
-                              className={`w-full px-3 py-1.5 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5022C3] ${errorSlug ? 'border-red-500' : 'border-gray-300'}`}
+                              className={`w-full px-3 py-1.5 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 ${errorSlug ? 'border-red-500' : 'border-gray-300'}`}
                               placeholder="my-store-name"
                             />
                             <span className="text-gray-500 font-medium text-sm">.{process.env.NEXT_PUBLIC_BASE_DOMAIN || 'localhost:3000'}</span>
@@ -563,7 +563,7 @@ function DomainContent() {
                       {isEditingSlug ? (
                         <>
                           <button onClick={() => setIsEditingSlug(false)} disabled={savingSlug} className="px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 cursor-pointer disabled:opacity-50">Cancel</button>
-                          <button onClick={handleSaveSlug} disabled={savingSlug || !newSlug} className="px-4 py-1.5 bg-[#5022C3] hover:bg-[#401a9c] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer disabled:opacity-70">{savingSlug ? 'Saving…' : 'Save'}</button>
+                          <button onClick={handleSaveSlug} disabled={savingSlug || !newSlug} className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer disabled:opacity-70">{savingSlug ? 'Saving…' : 'Save'}</button>
                         </>
                       ) : (
                         <>
@@ -659,7 +659,7 @@ function DomainContent() {
                     </div>
                   ))}
                 </div>
-                <button className="w-full mt-6 flex items-center justify-center gap-2 text-sm font-bold text-[#5022C3] hover:text-[#401a9c] transition-colors cursor-pointer">
+                <button className="w-full mt-6 flex items-center justify-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer">
                   Read Detailed Guide <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

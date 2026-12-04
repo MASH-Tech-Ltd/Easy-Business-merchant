@@ -108,7 +108,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               )}
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+              <span className="text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-blue-200">
                 Visual Editor
               </span>
               {maxLength && (
@@ -209,7 +209,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               onClick={() => setIsCodeView(!isCodeView)}
               className={`text-[11px] font-medium px-2 py-1 rounded flex items-center gap-1 transition-colors ${
                 isCodeView
-                  ? "bg-purple-100 text-[#5022C3] font-bold"
+                  ? "bg-purple-100 text-blue-600 font-bold"
                   : "hover:bg-gray-200 text-gray-500"
               }`}
               title={
@@ -247,7 +247,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                 props.placeholder || "Write product description here..."
               }
               style={{ lineHeight: "1.9" }}
-              className={`visual-editor w-full px-4 py-3 border border-t-0 rounded-b-lg text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#5022C3]/20 focus:border-[#5022C3] bg-white text-gray-900 min-h-[140px] max-h-[480px] overflow-y-auto leading-[1.9] empty:before:content-[attr(data-placeholder)] empty:before:text-gray-400 empty:before:pointer-events-none [&_ul]:!list-disc [&_ul]:!pl-7 [&_ul]:!my-2 [&_ol]:!list-decimal [&_ol]:!pl-7 [&_ol]:!my-2 [&_li]:!list-item [&_li]:!mb-1 [&>p]:mb-2.5 ${
+              className={`visual-editor w-full px-4 py-3 border border-t-0 rounded-b-lg text-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 bg-white text-gray-900 min-h-[140px] max-h-[480px] overflow-y-auto leading-[1.9] empty:before:content-[attr(data-placeholder)] empty:before:text-gray-400 empty:before:pointer-events-none [&_ul]:!list-disc [&_ul]:!pl-7 [&_ul]:!my-2 [&_ol]:!list-decimal [&_ol]:!pl-7 [&_ol]:!my-2 [&_li]:!list-item [&_li]:!mb-1 [&>p]:mb-2.5 ${
                 error ? "border-red-300 bg-red-50/20" : "border-gray-200"
               } ${className}`}
             />
@@ -257,7 +257,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               maxLength={maxLength}
               value={currentValue}
               onChange={props.onChange}
-              className={`w-full px-4 py-3 font-mono text-xs border border-t-0 rounded-b-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#5022C3]/20 focus:border-[#5022C3] bg-gray-900 text-green-400 placeholder:text-gray-500 min-h-[140px] resize-y ${
+              className={`w-full px-4 py-3 font-mono text-xs border border-t-0 rounded-b-lg transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 bg-gray-900 text-green-400 placeholder:text-gray-500 min-h-[140px] resize-y ${
                 error ? "border-red-300" : "border-gray-200"
               } ${className}`}
               placeholder="HTML source code..."
@@ -294,7 +294,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         <textarea
           ref={setRefs}
           maxLength={maxLength}
-          className={`w-full px-4 py-3 border rounded-lg text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#5022C3]/20 focus:border-[#5022C3] bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[100px] resize-y ${
+          className={`w-full px-4 py-3 border rounded-lg text-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[100px] resize-y ${
             error ? "border-red-300 bg-red-50/30" : "border-gray-200"
           } ${className}`}
           {...props}

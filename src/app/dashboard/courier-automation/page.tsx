@@ -165,7 +165,7 @@ export default function CourierAutomation() {
       <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start justify-between">
         <div>
           <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-            <Truck className="w-6 h-6 text-[#5022C3]" /> Courier Automation
+            <Truck className="w-6 h-6 text-blue-600" /> Courier Automation
           </h2>
           <p className="text-gray-500 mt-1 text-sm">
             Configure automated order forwarding to your preferred delivery
@@ -173,7 +173,7 @@ export default function CourierAutomation() {
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <button className="bg-[#5022C3] hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2">
+          <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2">
             <Play className="w-4 h-4" /> Start Automation
           </button>
         </div>
@@ -183,7 +183,7 @@ export default function CourierAutomation() {
         <div className="lg:col-span-1 space-y-3">
           {globalCouriers === null ? (
             <div className="flex justify-center py-10">
-              <RefreshCw className="w-6 h-6 text-[#5022C3] animate-spin" />
+              <RefreshCw className="w-6 h-6 text-blue-600 animate-spin" />
             </div>
           ) : providers.map((provider) => (
             <button
@@ -200,7 +200,7 @@ export default function CourierAutomation() {
                 provider.isActive === false
                   ? "border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed"
                   : activeProvider === provider.id
-                  ? "border-[#5022C3] bg-purple-50"
+                  ? "border-blue-600 bg-purple-50"
                   : "border-gray-200 bg-white hover:border-gray-300"
               }`}
             >
@@ -216,7 +216,7 @@ export default function CourierAutomation() {
               <div className="flex-1 flex flex-col justify-center text-left min-w-0">
                 <div className="flex items-center gap-2">
                   <span
-                    className={`font-bold text-sm truncate ${activeProvider === provider.id ? "text-[#5022C3]" : "text-gray-900"}`}
+                    className={`font-bold text-sm truncate ${activeProvider === provider.id ? "text-blue-600" : "text-gray-900"}`}
                   >
                     {provider.name}
                   </span>
@@ -258,7 +258,7 @@ export default function CourierAutomation() {
               </div>
               {activeProvider === provider.id && (
                 <div className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2">
-                  <CheckCircle2 className="w-5 h-5 text-[#5022C3]" />
+                  <CheckCircle2 className="w-5 h-5 text-blue-600" />
                 </div>
               )}
             </button>
@@ -296,7 +296,7 @@ export default function CourierAutomation() {
                       onChange={(e) => setIsActive(e.target.checked)}
                     />
                     <div
-                      className={`block w-10 h-6 rounded-full transition-colors ${isActive ? "bg-[#5022C3]" : "bg-gray-300"}`}
+                      className={`block w-10 h-6 rounded-full transition-colors ${isActive ? "bg-blue-600" : "bg-gray-300"}`}
                     ></div>
                     <div
                       className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${isActive ? "transform translate-x-4" : ""}`}
@@ -321,7 +321,7 @@ export default function CourierAutomation() {
                     type="text"
                     value={clientId}
                     onChange={(e) => setClientId(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5022C3] focus:outline-none"
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none"
                     placeholder={
                       activeProvider === "steadfast"
                         ? "Enter API key"
@@ -344,7 +344,7 @@ export default function CourierAutomation() {
                       type="text"
                       value={apiSecret}
                       onChange={(e) => setApiSecret(e.target.value)}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5022C3] focus:outline-none"
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none"
                       placeholder={
                         activeProvider === "redx"
                           ? "Enter your REDX API Access Token"
@@ -370,7 +370,7 @@ export default function CourierAutomation() {
                           type="text"
                           value={username}
                           onChange={(e) => setUsername(e.target.value)}
-                          className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5022C3] focus:outline-none bg-white"
+                          className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none bg-white"
                           placeholder="yo••••••@email.com"
                         />
                       </div>
@@ -384,7 +384,7 @@ export default function CourierAutomation() {
                           type="text"
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
-                          className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5022C3] focus:outline-none bg-white"
+                          className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none bg-white"
                           placeholder="••••••••••••shme"
                         />
                       </div>
@@ -398,7 +398,7 @@ export default function CourierAutomation() {
                       type="checkbox"
                       checked={autoForward}
                       onChange={(e) => setAutoForward(e.target.checked)}
-                      className="w-5 h-5 rounded border-gray-300 text-[#5022C3] focus:ring-[#5022C3]"
+                      className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-600"
                     />
                     <span className="text-sm font-medium text-gray-700">
                       Auto-forward orders on confirmation

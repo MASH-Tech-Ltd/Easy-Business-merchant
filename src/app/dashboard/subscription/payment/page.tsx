@@ -251,7 +251,7 @@ function PlatformPaymentContent() {
   if (loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#5022C3]" />
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     );
   }
@@ -261,8 +261,9 @@ function PlatformPaymentContent() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 pb-4 sm:pb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-[#5022C3] text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" /> Platform Billing & Payments
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-blue-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2">
+            {/* <Sparkles className="w-3.5 h-3.5" />  */}
+            Platform Billing & Payments
           </div>
           <h1 className="text-xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Payment Verification Center</h1>
           <p className="text-gray-500 text-xs sm:text-sm mt-1">Track payment history, submit new payment proofs, or view online gateways.</p>
@@ -273,7 +274,7 @@ function PlatformPaymentContent() {
           <button
             onClick={() => setActiveTab('history')}
             className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
-              activeTab === 'history' ? 'bg-white text-[#5022C3] shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              activeTab === 'history' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             <FileText className="w-4 h-4" /> Payment History {pendingCount > 0 && <span className="w-2 h-2 rounded-full bg-amber-500"></span>}
@@ -282,7 +283,7 @@ function PlatformPaymentContent() {
           <button
             onClick={() => setActiveTab('manual')}
             className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
-              activeTab === 'manual' ? 'bg-white text-[#5022C3] shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              activeTab === 'manual' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             <Smartphone className="w-4 h-4" /> Make Payment & Transfer
@@ -291,10 +292,10 @@ function PlatformPaymentContent() {
           <button
             onClick={() => setActiveTab('gateways')}
             className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
-              activeTab === 'gateways' ? 'bg-white text-[#5022C3] shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              activeTab === 'gateways' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
-            <Globe className="w-4 h-4 text-[#5022C3]" /> Online Gateways
+            <Globe className="w-4 h-4 text-blue-600" /> Online Gateways
           </button>
         </div>
       </div>
@@ -335,7 +336,7 @@ function PlatformPaymentContent() {
                 placeholder="Search purpose, TrxID, sender number..."
                 value={historySearch}
                 onChange={(e) => setHistorySearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
 
@@ -345,7 +346,7 @@ function PlatformPaymentContent() {
                 <select
                   value={historyFilterStatus}
                   onChange={(e) => setHistoryFilterStatus(e.target.value as any)}
-                  className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                  className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 >
                   <option value="all">All Statuses ({totalCount})</option>
                   <option value="pending">Pending ({pendingCount})</option>
@@ -356,7 +357,7 @@ function PlatformPaymentContent() {
 
               <button
                 onClick={() => setActiveTab('manual')}
-                className="px-4 py-2 rounded-xl bg-[#5022C3] hover:bg-[#401a9b] text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap"
+                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-[#401a9b] text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap"
               >
                 <PlusCircle className="w-3.5 h-3.5" /> Submit New Payment
               </button>
@@ -487,7 +488,7 @@ function PlatformPaymentContent() {
                       <span className="font-extrabold text-slate-900 text-lg tracking-wider font-sans">{acc.accountNumber}</span>
                       <button
                         onClick={() => handleCopy(acc.accountNumber, acc.id)}
-                        className="p-1.5 rounded-lg text-gray-500 hover:text-[#5022C3] hover:bg-purple-50 transition-colors"
+                        className="p-1.5 rounded-lg text-gray-500 hover:text-blue-600 hover:bg-purple-50 transition-colors"
                         title="Copy Number"
                       >
                         {copiedId === acc.id ? <CheckCircle2 className="w-5 h-5 text-emerald-600" /> : <Copy className="w-5 h-5" />}
@@ -522,7 +523,7 @@ function PlatformPaymentContent() {
             <div className="border-b border-gray-100 pb-4 flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                  <Send className="w-5 h-5 text-[#5022C3]" /> {editingId ? 'Edit Pending Payment Proof' : 'Submit Payment Verification (TrxID)'}
+                  <Send className="w-5 h-5 text-blue-600" /> {editingId ? 'Edit Pending Payment Proof' : 'Submit Payment Verification (TrxID)'}
                 </h2>
                 <p className="text-xs text-gray-500 mt-0.5">
                   {editingId ? 'Update your sender number or transaction ID before admin review.' : 'Submit your payment details for instant admin verification & activation.'}
@@ -557,7 +558,7 @@ function PlatformPaymentContent() {
                       const title = e.target.value === 'addon' ? 'Add-on Purchase' : e.target.value === 'package' ? 'Plan Upgrade' : 'Renewal';
                       setForm({ ...form, purpose: e.target.value, purposeTitle: title });
                     }}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   >
                     <option value="addon">Add-on Purchase</option>
                     <option value="package">Plan Upgrade / Subscription</option>
@@ -571,7 +572,7 @@ function PlatformPaymentContent() {
                   <select
                     value={form.provider}
                     onChange={(e) => setForm({ ...form, provider: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   >
                     <option value="bKash">bKash</option>
                     <option value="Nagad">Nagad</option>
@@ -591,7 +592,7 @@ function PlatformPaymentContent() {
                     placeholder="e.g. 50"
                     value={form.amount}
                     onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
               </div>
@@ -605,7 +606,7 @@ function PlatformPaymentContent() {
                     placeholder="e.g. 01712345678"
                     value={form.senderNumber}
                     onChange={(e) => setForm({ ...form, senderNumber: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
 
@@ -619,7 +620,7 @@ function PlatformPaymentContent() {
                     placeholder="e.g. TRX9B87A65C"
                     value={form.transactionId}
                     onChange={(e) => setForm({ ...form, transactionId: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                   <p className="text-[11px] text-gray-400 mt-1 font-medium">
                     💡 Enter full TrxID (e.g. TRX98234).
@@ -634,7 +635,7 @@ function PlatformPaymentContent() {
                   placeholder="e.g. Paid for Courier Automation Add-on"
                   value={form.note}
                   onChange={(e) => setForm({ ...form, note: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5022C3]"
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
@@ -651,7 +652,7 @@ function PlatformPaymentContent() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="py-3 px-8 rounded-xl bg-[#5022C3] hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="py-3 px-8 rounded-xl bg-blue-600 hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {editingId ? 'Update Payment Proof' : 'Submit Payment Verification'}
@@ -757,7 +758,7 @@ export default function PlatformPaymentPage() {
   return (
     <Suspense fallback={
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#5022C3]" />
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     }>
       <PlatformPaymentContent />
