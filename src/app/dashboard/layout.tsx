@@ -681,6 +681,7 @@ export default function DashboardLayout({
         },
         { name: "Products", path: "/dashboard/products", icon: Package },
         { name: "Categories", path: "/dashboard/categories", icon: ListTree },
+        { name: "Discount & Coupons", path: "/dashboard/coupons", icon: Tag },
         { name: "Customers", path: "/dashboard/customers", icon: Users },
         {
           name: "Courier",
