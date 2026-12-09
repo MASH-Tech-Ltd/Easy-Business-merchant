@@ -379,7 +379,7 @@ export function AiAutofillModal({
               </h2>
               {usage && (
                 <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-gray-100 text-gray-600 tabular-nums">
-                  {usage.remaining}/{usage.limit} left today
+                  {usage.remaining}/{usage.limit} left
                 </span>
               )}
             </div>
@@ -402,7 +402,7 @@ export function AiAutofillModal({
         <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
           {usage && (
             <div className="sm:hidden flex items-center justify-between text-xs text-gray-600 bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
-              <span className="font-medium">Daily AI Quota</span>
+              <span className="font-medium">AI Autofill Quota</span>
               <span className="font-semibold text-gray-900 tabular-nums">
                 {usage.remaining} / {usage.limit} remaining
               </span>
