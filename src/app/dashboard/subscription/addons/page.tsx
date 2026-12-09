@@ -694,19 +694,28 @@ export default function AddonsPage() {
                       <span>Includes <strong>{getAddonLimitText(addon)}</strong></span>
                     </div>
 
-                    {isPurchased && purchasedAddon && (
+                    {isPurchased && purchasedAddon && (() => {
+                      const effectiveLimit =
+                        addon.slug === 'ai_product_autofill'
+                          ? Math.max(purchasedAddon.limit || 0, addon.defaultLimit || 0)
+                          : purchasedAddon.limit;
+                      const isAiLimitReached =
+                        addon.slug === 'ai_product_autofill'
+                          ? effectiveLimit > 0 && purchasedAddon.used >= effectiveLimit
+                          : limitReached;
+                      return (
                       <div className="border-t border-slate-200 pt-2.5 space-y-2 text-xs text-slate-600">
                         <div className="flex items-center justify-between font-medium">
                           <span>Total Usage:</span>
-                          <span className={`font-bold ${limitReached ? 'text-red-500' : 'text-[#0284c7]'}`}>
-                            {purchasedAddon.used} / {purchasedAddon.limit}
+                          <span className={`font-bold ${isAiLimitReached ? 'text-red-500' : 'text-[#0284c7]'}`}>
+                            {purchasedAddon.used} / {effectiveLimit}
                           </span>
                         </div>
 
                         <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                           <div 
-                            className={`h-2 rounded-full transition-all duration-500 ${limitReached ? 'bg-red-500' : 'bg-gradient-to-r from-[#0ea5e9] to-[#0284c7]'}`} 
-                            style={{ width: `${Math.min((purchasedAddon.used / (purchasedAddon.limit || 1)) * 100, 100)}%` }}
+                            className={`h-2 rounded-full transition-all duration-500 ${isAiLimitReached ? 'bg-red-500' : 'bg-gradient-to-r from-[#0ea5e9] to-[#0284c7]'}`} 
+                            style={{ width: `${Math.min((purchasedAddon.used / (effectiveLimit || 1)) * 100, 100)}%` }}
                           ></div>
                         </div>
 
