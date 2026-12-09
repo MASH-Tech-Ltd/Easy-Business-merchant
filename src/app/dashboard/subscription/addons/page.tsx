@@ -742,8 +742,9 @@ export default function AddonsPage() {
                             <span className="font-semibold text-slate-700">{new Date(subscriptionEndDate).toLocaleDateString()}</span>
                           </div>
                         )}
-                      </div>
-                    )}
+                       </div>
+                       );
+                    })()}
 
                     {isPending && (
                       <div className="text-xs text-yellow-700 font-medium border-t border-yellow-200 pt-2 flex items-center justify-between">
