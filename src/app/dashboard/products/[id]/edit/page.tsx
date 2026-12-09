@@ -3,6 +3,7 @@
 import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { Save, X, ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import { FaWandMagicSparkles } from 'react-icons/fa6';
 import Link from 'next/link';
 import { api } from '@/utils/api';
 import toast from 'react-hot-toast';
@@ -11,6 +12,8 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
 import { MultipleImageUpload } from '@/components/ui/MultipleImageUpload';
+import { AiAutofillModal, AiAutofillData } from '@/components/products/AiAutofillModal';
+import { mergeAiAutofillIntoForm } from '@/components/products/applyAiAutofill';
 
 const FEATURE_PLACEHOLDERS = [
   'যেমন: ৪০ ঘণ্টা দীর্ঘস্থায়ী ব্যাটারি লাইফ ও ফাস্ট চার্জিং',
@@ -129,6 +132,8 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
   const [initialFetchDone, setInitialFetchDone] = useState(false);
   const [initialImages, setInitialImages] = useState<any[]>([]);
   const [isCustomUnit, setIsCustomUnit] = useState(false);
+  const [showAiAutofillModal, setShowAiAutofillModal] = useState(false);
+  const [aiAutofillEnabled, setAiAutofillEnabled] = useState(false);
 
   // Form State
   const [imageFiles, setImageFiles] = useState<File[]>([]);
@@ -173,6 +178,14 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
   useEffect(() => {
     fetchCategories();
     fetchProduct();
+    api
+      .get('/products/ai-autofill/usage')
+      .then((res) => {
+        setAiAutofillEnabled(Boolean(res.data?.data?.enabled));
+      })
+      .catch(() => {
+        setAiAutofillEnabled(false);
+      });
   }, [resolvedParams.id]);
 
   const fetchCategories = async () => {
@@ -619,6 +632,18 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
           <h1 className="text-base sm:text-xl font-bold text-gray-900 truncate">Edit Product</h1>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {aiAutofillEnabled && (
+            <button
+              type="button"
+              onClick={() => setShowAiAutofillModal(true)}
+              className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-sky-700 bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 border border-sky-200 rounded-lg transition-all shadow-2xs flex items-center gap-2"
+            >
+              <span className="p-0.5 rounded bg-sky-500/15 text-sky-600">
+                <FaWandMagicSparkles className="w-3.5 h-3.5" />
+              </span>
+              <span className="hidden xs:inline sm:inline">AI Autofill</span>
+            </button>
+          )}
           <Link 
             href="/dashboard/products"
             className="px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors flex items-center gap-1.5"
@@ -1125,6 +1150,34 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
           </div>
         </div>
       </div>
+
+      <AiAutofillModal
+        isOpen={showAiAutofillModal}
+        onClose={() => setShowAiAutofillModal(false)}
+        categories={categories}
+        hasExistingContent={Boolean(
+          formData.title.trim() ||
+          formData.shortDescription.trim() ||
+          formData.description.trim() ||
+          formData.brand.trim() ||
+          features.some((f) => f.trim() !== '') ||
+          specifications.length > 0
+        )}
+        onApply={(aiData: AiAutofillData, { overwriteExisting, quickInputs }) => {
+          const { nextFormData, nextFeatures, nextSpecifications } = mergeAiAutofillIntoForm({
+            aiData,
+            quickInputs,
+            overwriteExisting,
+            currentFormData: formData,
+            currentFeatures: features,
+            currentSpecifications: specifications,
+          });
+          setFormData(nextFormData);
+          setFeatures(nextFeatures);
+          setSpecifications(nextSpecifications);
+          toast.success('AI product details applied! Please review before saving.');
+        }}
+      />
     </form>
   );
 }

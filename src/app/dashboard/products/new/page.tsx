@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Save, X, ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import { FaWandMagicSparkles } from 'react-icons/fa6';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { Card } from '@/components/ui/Card';
@@ -12,6 +13,8 @@ import { Select } from '@/components/ui/Select';
 import { MultipleImageUpload } from '@/components/ui/MultipleImageUpload';
 import { api } from '@/utils/api';
 import { saveDraftImages, loadDraftImages, clearDraftImages } from '@/utils/draftStorage';
+import { AiAutofillModal, AiAutofillData } from '@/components/products/AiAutofillModal';
+import { mergeAiAutofillIntoForm } from '@/components/products/applyAiAutofill';
 
 const FEATURE_PLACEHOLDERS = [
   'যেমন: ৪০ ঘণ্টা দীর্ঘস্থায়ী ব্যাটারি লাইফ ও ফাস্ট চার্জিং',
@@ -127,6 +130,8 @@ export default function AddProductPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [categories, setCategories] = useState<any[]>([]);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [showAiAutofillModal, setShowAiAutofillModal] = useState(false);
+  const [aiAutofillEnabled, setAiAutofillEnabled] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [isCustomUnit, setIsCustomUnit] = useState(false);
 
@@ -173,6 +178,14 @@ export default function AddProductPage() {
   useEffect(() => {
     setIsClient(true);
     fetchCategories();
+    api
+      .get('/products/ai-autofill/usage')
+      .then((res) => {
+        setAiAutofillEnabled(Boolean(res.data?.data?.enabled));
+      })
+      .catch(() => {
+        setAiAutofillEnabled(false);
+      });
     // Load text draft from local storage
     const saved = localStorage.getItem('draftProduct');
     if (saved) {
@@ -423,10 +436,19 @@ export default function AddProductPage() {
       }
     }
 
-    if (formData.stock && formData.stock.toString().trim() !== '') {
-      const stockNum = parseFloat(formData.stock);
-      if (isNaN(stockNum) || stockNum < 0) {
-        errors.stock = 'Stock quantity cannot be negative';
+    if (!hasVariants) {
+      if (!formData.stock || formData.stock.toString().trim() === '') {
+        errors.stock = 'Stock quantity is required and must be greater than 0';
+      } else {
+        const stockNum = parseFloat(formData.stock);
+        if (isNaN(stockNum) || stockNum <= 0) {
+          errors.stock = 'Stock quantity must be greater than 0';
+        }
+      }
+    } else {
+      const totalVariantStock = variants.reduce((sum, v) => sum + (Number(v.stock) || 0), 0);
+      if (totalVariantStock <= 0) {
+        errors.stock = 'Total variant stock must be greater than 0';
       }
     }
 
@@ -583,6 +605,18 @@ export default function AddProductPage() {
           <h1 className="text-base sm:text-xl font-bold text-gray-900 truncate">Add Product</h1>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {aiAutofillEnabled && (
+            <button
+              type="button"
+              onClick={() => setShowAiAutofillModal(true)}
+              className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-sky-700 bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 border border-sky-200 rounded-lg transition-all shadow-2xs flex items-center gap-2"
+            >
+              <span className="p-0.5 rounded bg-sky-500/15 text-sky-600">
+                <FaWandMagicSparkles className="w-3.5 h-3.5" />
+              </span>
+              <span className="hidden xs:inline sm:inline">AI Autofill</span>
+            </button>
+          )}
           <Link 
             href="/dashboard/products"
             onClick={handleDiscard}
@@ -845,14 +879,15 @@ export default function AddProductPage() {
                     <div id="field-stock">
                       <Input 
                         label="Stock Quantity" 
-                        hint="বর্তমানে কয়টি ইউনিট মজুদ আছে"
+                        hint="বর্তমানে কয়টি ইউনিট মজুদ আছে (কমপক্ষে ১টি)"
                         name="stock"
                         type="number"
-                        min="0"
+                        min="1"
                         value={formData.stock}
                         onChange={handleChange}
                         placeholder="E.g. 100"
                         error={fieldErrors.stock}
+                        required
                       />
                     </div>
                   )}
@@ -1128,6 +1163,34 @@ export default function AddProductPage() {
           </div>
         </div>
       )}
+
+      <AiAutofillModal
+        isOpen={showAiAutofillModal}
+        onClose={() => setShowAiAutofillModal(false)}
+        categories={categories}
+        hasExistingContent={Boolean(
+          formData.title.trim() ||
+          formData.shortDescription.trim() ||
+          formData.description.trim() ||
+          formData.brand.trim() ||
+          features.some((f) => f.trim() !== '') ||
+          specifications.length > 0
+        )}
+        onApply={(aiData: AiAutofillData, { overwriteExisting, quickInputs }) => {
+          const { nextFormData, nextFeatures, nextSpecifications } = mergeAiAutofillIntoForm({
+            aiData,
+            quickInputs,
+            overwriteExisting,
+            currentFormData: formData,
+            currentFeatures: features,
+            currentSpecifications: specifications,
+          });
+          setFormData(nextFormData);
+          setFeatures(nextFeatures);
+          setSpecifications(nextSpecifications);
+          toast.success('AI product details applied! Please review before saving.');
+        }}
+      />
     </form>
   );
 }
