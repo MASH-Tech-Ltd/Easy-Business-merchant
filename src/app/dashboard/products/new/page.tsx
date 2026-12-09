@@ -132,6 +132,7 @@ export default function AddProductPage() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [showAiAutofillModal, setShowAiAutofillModal] = useState(false);
   const [aiAutofillEnabled, setAiAutofillEnabled] = useState(false);
+  const [aiShowBetaBadge, setAiShowBetaBadge] = useState(true);
   const [isClient, setIsClient] = useState(false);
   const [isCustomUnit, setIsCustomUnit] = useState(false);
 
@@ -182,6 +183,7 @@ export default function AddProductPage() {
       .get('/products/ai-autofill/usage')
       .then((res) => {
         setAiAutofillEnabled(Boolean(res.data?.data?.enabled));
+        setAiShowBetaBadge(res.data?.data?.showBetaBadge !== false);
       })
       .catch(() => {
         setAiAutofillEnabled(false);
@@ -609,12 +611,16 @@ export default function AddProductPage() {
             <button
               type="button"
               onClick={() => setShowAiAutofillModal(true)}
-              className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-sky-700 bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 border border-sky-200 rounded-lg transition-all shadow-2xs flex items-center gap-2"
+              className="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
-              <span className="p-0.5 rounded bg-sky-500/15 text-sky-600">
-                <FaWandMagicSparkles className="w-3.5 h-3.5" />
-              </span>
-              <span className="hidden xs:inline sm:inline">AI Autofill</span>
+              <FaWandMagicSparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span className="sm:hidden">AI Fill</span>
+              <span className="hidden sm:inline">AI Autofill</span>
+              {aiShowBetaBadge && (
+                <span className="hidden sm:inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 leading-none">
+                  BETA
+                </span>
+              )}
             </button>
           )}
           <Link 

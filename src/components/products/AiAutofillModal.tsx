@@ -1,20 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
-  HiSparkles,
   HiOutlineXMark,
   HiOutlineArrowPath,
   HiOutlineExclamationCircle,
   HiOutlineCheck,
-  HiOutlineTrash,
-  HiOutlineLanguage,
   HiOutlineCheckCircle,
-  HiOutlineBanknotes,
-  HiOutlineCube,
-  HiOutlineQrCode,
-  HiOutlineFolderOpen,
-  HiOutlineScale,
   HiOutlineChatBubbleLeftRight,
 } from 'react-icons/hi2';
 import { FaWandMagicSparkles } from 'react-icons/fa6';
@@ -58,10 +51,65 @@ interface AiAutofillModalProps {
   ) => void;
   hasExistingContent: boolean;
   categories: Array<{ _id: string; name: string }>;
+  isEditMode?: boolean;
+  initialProductContext?: {
+    title: string;
+    shortDescription: string;
+    description: string;
+    brand: string;
+    condition: string;
+    features: string[];
+    specifications: Array<{ group: string; entries: Array<{ name: string; value: string }> }>;
+    discountedPrice: string;
+    originalPrice: string;
+    stock: string;
+    sku: string;
+    categoryId: string;
+    weight: string;
+  };
 }
 
+const stripHtml = (html: string): string =>
+  html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const buildRawTextFromExisting = (
+  ctx: NonNullable<AiAutofillModalProps['initialProductContext']>
+): string => {
+  const lines: string[] = [];
+  if (ctx.title.trim()) lines.push(`Product Name: ${ctx.title.trim()}`);
+  if (ctx.brand.trim()) lines.push(`Brand: ${ctx.brand.trim()}`);
+  if (ctx.condition.trim()) lines.push(`Condition: ${ctx.condition.trim()}`);
+
+  const cleanShort = stripHtml(ctx.shortDescription);
+  if (cleanShort && cleanShort.length > 3) lines.push(`Summary: ${cleanShort}`);
+
+  const cleanDesc = stripHtml(ctx.description);
+  if (cleanDesc && cleanDesc.length > 3) lines.push(`Details: ${cleanDesc}`);
+
+  const validFeatures = ctx.features.map((f) => f.trim()).filter(Boolean);
+  if (validFeatures.length > 0) {
+    lines.push(`Features:\n- ${validFeatures.join('\n- ')}`);
+  }
+
+  for (const grp of ctx.specifications) {
+    const validEntries = grp.entries.filter((e) => e.name.trim() && e.value.trim());
+    if (validEntries.length > 0) {
+      lines.push(
+        `${grp.group || 'Specifications'}:\n${validEntries
+          .map((e) => `${e.name.trim()}: ${e.value.trim()}`)
+          .join('\n')}`
+      );
+    }
+  }
+
+  return lines.join('\n').slice(0, 4000);
+};
+
 const MAX_INPUT_CHARS = 4000;
-const MIN_INPUT_CHARS = 10;
+const MIN_INPUT_CHARS = 400;
 
 const generateSuggestedSku = (title: string): string => {
   const words = title
@@ -88,8 +136,12 @@ export function AiAutofillModal({
   onApply,
   hasExistingContent,
   categories,
+  isEditMode = false,
+  initialProductContext,
 }: AiAutofillModalProps) {
-  const [rawText, setRawText] = useState('');
+  const [rawText, setRawText] = useState(() =>
+    isEditMode && initialProductContext ? buildRawTextFromExisting(initialProductContext) : ''
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [supportSending, setSupportSending] = useState(false);
@@ -97,16 +149,27 @@ export function AiAutofillModal({
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof MerchantQuickInputs, string>>>({});
   const [preview, setPreview] = useState<AiAutofillData | null>(null);
   const [usage, setUsage] = useState<UsageInfo | null>(null);
-  const [overwriteExisting, setOverwriteExisting] = useState(false);
+  const [overwriteExisting, setOverwriteExisting] = useState(() => Boolean(isEditMode));
   const [outputLanguage, setOutputLanguage] = useState<'auto' | 'en' | 'bn' | 'bilingual'>('auto');
-  const [quickInputs, setQuickInputs] = useState<MerchantQuickInputs>({
-    discountedPrice: '',
-    originalPrice: '',
-    stock: '1',
-    sku: '',
-    categoryId: '',
-    weight: '',
-  });
+  const [quickInputs, setQuickInputs] = useState<MerchantQuickInputs>(() =>
+    isEditMode && initialProductContext
+      ? {
+          discountedPrice: initialProductContext.discountedPrice || '',
+          originalPrice: initialProductContext.originalPrice || '',
+          stock: initialProductContext.stock || '1',
+          sku: initialProductContext.sku || '',
+          categoryId: initialProductContext.categoryId || '',
+          weight: initialProductContext.weight || '',
+        }
+      : {
+          discountedPrice: '',
+          originalPrice: '',
+          stock: '1',
+          sku: '',
+          categoryId: '',
+          weight: '',
+        }
+  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -267,11 +330,13 @@ export function AiAutofillModal({
         }`,
       });
       setSupportSent(true);
-    } catch {
-      // Fallback: open support page if ticket creation fails
-      if (typeof window !== 'undefined') {
-        window.open('/dashboard/support', '_blank', 'noopener,noreferrer');
-      }
+    } catch (err: unknown) {
+      const apiErr = err as { response?: { data?: { message?: string } }; message?: string };
+      setError(
+        apiErr?.response?.data?.message ||
+          apiErr?.message ||
+          'Could not send support message. Please try from the Support page.'
+      );
     } finally {
       setSupportSending(false);
     }
@@ -292,77 +357,79 @@ export function AiAutofillModal({
     ? preview.specifications.reduce((sum, g) => sum + g.entries.length, 0)
     : 0;
 
+  const inputClass = (hasError?: string) =>
+    `w-full px-3 py-2 text-sm text-gray-900 bg-white border rounded-lg transition-colors placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 ${
+      hasError ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15' : 'border-gray-300'
+    }`;
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-3 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ai-autofill-title"
     >
-      <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl border border-sky-100 overflow-hidden">
+      <div className="bg-white rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-xl border border-gray-200 overflow-hidden">
         {/* Header */}
-        <div className="px-4 sm:px-6 py-4 border-b border-sky-100 flex items-center justify-between gap-3 bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/50">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-sky-200">
-              <FaWandMagicSparkles className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <h2 id="ai-autofill-title" className="text-base sm:text-lg font-bold text-slate-900 truncate">
+        <div className="px-5 sm:px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-3 bg-white">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h2 id="ai-autofill-title" className="text-base font-semibold text-gray-900 truncate">
                 AI Product Autofill
               </h2>
-              <p className="text-xs text-slate-500 truncate">
-                Paste product specs or supplier notes to populate form fields
-              </p>
+              {usage && (
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-gray-100 text-gray-600 tabular-nums">
+                  {usage.remaining}/{usage.limit} left today
+                </span>
+              )}
             </div>
+            <p className="text-xs text-gray-500 mt-0.5 truncate">
+              Paste product specs or supplier notes to populate form fields
+            </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            {usage && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white border border-sky-200 text-sky-700 shadow-2xs">
-                <HiSparkles className="w-3.5 h-3.5 text-sky-500" />
-                {usage.remaining}/{usage.limit} left today
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={handleModalClose}
-              disabled={loading}
-              className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-white rounded-lg transition-colors disabled:opacity-50"
-              aria-label="Close AI Autofill"
-            >
-              <HiOutlineXMark className="w-5 h-5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleModalClose}
+            disabled={loading}
+            className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50 shrink-0"
+            aria-label="Close AI Autofill"
+          >
+            <HiOutlineXMark className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
           {usage && (
-            <div className="sm:hidden flex items-center justify-between text-xs text-sky-800 bg-sky-50 px-3 py-2 rounded-xl border border-sky-200">
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <HiSparkles className="w-3.5 h-3.5 text-sky-500" /> Daily AI Quota
-              </span>
-              <span className="font-semibold">
+            <div className="sm:hidden flex items-center justify-between text-xs text-gray-600 bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
+              <span className="font-medium">Daily AI Quota</span>
+              <span className="font-semibold text-gray-900 tabular-nums">
                 {usage.remaining} / {usage.limit} remaining
               </span>
             </div>
           )}
 
+          {/* Product Input */}
           <div>
-            <div className="flex items-center justify-between gap-2 mb-1.5">
-              <label htmlFor="ai-autofill-input" className="block text-xs font-semibold text-slate-700 uppercase tracking-wide">
-                Product Information (Bangla / English)
+            <div className="flex items-baseline justify-between gap-2 mb-1.5">
+              <label htmlFor="ai-autofill-input" className="text-sm font-medium text-gray-800">
+                Product Information <span className="text-gray-400 font-normal">(Bangla / English)</span>
               </label>
               <span
-                className={`text-xs ${
-                  trimmedLength > MAX_INPUT_CHARS ? 'text-red-600 font-semibold' : 'text-slate-400'
+                className={`text-xs font-medium tabular-nums ${
+                  trimmedLength > MAX_INPUT_CHARS || (trimmedLength > 0 && trimmedLength < MIN_INPUT_CHARS)
+                    ? 'text-amber-600'
+                    : trimmedLength >= MIN_INPUT_CHARS
+                      ? 'text-emerald-600'
+                      : 'text-gray-400'
                 }`}
               >
-                {trimmedLength} / {MAX_INPUT_CHARS}
+                {trimmedLength.toLocaleString()} / {MAX_INPUT_CHARS.toLocaleString()} (min {MIN_INPUT_CHARS})
               </span>
             </div>
             <textarea
               id="ai-autofill-input"
-              rows={6}
+              rows={5}
               value={rawText}
               onChange={(e) => {
                 setRawText(e.target.value);
@@ -370,29 +437,24 @@ export function AiAutofillModal({
               }}
               disabled={loading}
               placeholder={`Paste product details here, e.g.:\nProduct Name: 1S Brushless Motor Controller & Fan Driver Board\nInput Voltage: 3V–5V\nOutput Current: Approx. 3A Max\nMaximum Power: 15W\nCharging Port: USB Type-C`}
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 disabled:bg-slate-50"
+              className="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 disabled:bg-gray-50 resize-y"
             />
-            <p className="text-[11px] text-slate-500 mt-1.5">
-              AI only extracts provided facts and never invents prices or stock. Enter your pricing, stock, and category before applying.
+            <p className="text-xs text-gray-500 mt-1.5">
+              Only extracts provided facts — never invents prices or stock.
             </p>
           </div>
 
           {/* Language Selection */}
-          <div className="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div className="flex items-start gap-2.5">
-              <div className="p-1.5 rounded-lg bg-white border border-sky-200 text-sky-600 shrink-0 mt-0.5">
-                <HiOutlineLanguage className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="block text-xs font-semibold text-slate-800">
-                  Output Language
-                </span>
-                <span className="text-[11px] text-slate-500">
-                  Choose Bangla, English, or both for generated descriptions &amp; features
-                </span>
-              </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+            <div>
+              <span className="block text-sm font-medium text-gray-800">Output Language</span>
+              <span className="text-xs text-gray-500">Language for generated descriptions &amp; features</span>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Output Language">
+            <div
+              className="inline-flex flex-wrap sm:flex-nowrap items-center bg-gray-100 p-1 rounded-lg border border-gray-200 self-start sm:self-auto"
+              role="group"
+              aria-label="Output Language"
+            >
               {(
                 [
                   { value: 'auto', label: 'Auto' },
@@ -408,10 +470,10 @@ export function AiAutofillModal({
                     type="button"
                     disabled={loading}
                     onClick={() => setOutputLanguage(opt.value)}
-                    className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all ${
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-sky-300 hover:bg-sky-50/50'
+                        ? 'bg-white text-gray-900 shadow-xs border border-gray-200'
+                        : 'text-gray-600 hover:text-gray-900 border border-transparent'
                     } disabled:opacity-50`}
                   >
                     {opt.label}
@@ -422,24 +484,24 @@ export function AiAutofillModal({
           </div>
 
           {hasExistingContent && (
-            <label className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+            <label className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-gray-50 border border-gray-200 cursor-pointer hover:bg-gray-100/70 transition-colors">
               <input
                 type="checkbox"
                 checked={overwriteExisting}
                 onChange={(e) => setOverwriteExisting(e.target.checked)}
-                className="mt-0.5 w-4 h-4 text-sky-600 rounded focus:ring-sky-500"
+                className="mt-0.5 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-600"
               />
-              <span className="text-xs text-amber-900 leading-relaxed">
-                <strong>Overwrite existing fields</strong> — Leave unchecked to preserve fields you already filled in manually and only populate empty fields.
+              <span className="text-xs text-gray-700 leading-relaxed">
+                <strong className="font-medium text-gray-900">Overwrite existing fields</strong> — Leave unchecked to preserve fields you already filled in manually.
               </span>
             </label>
           )}
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-sm text-red-700">
+            <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 flex items-start gap-2.5 text-sm text-red-700">
               <HiOutlineExclamationCircle className="w-4 h-4 mt-0.5 shrink-0" />
               <div className="flex-1">
-                <p>{error}</p>
+                <p className="text-xs sm:text-sm">{error}</p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-3">
                   {!preview && (
                     <button
@@ -456,7 +518,7 @@ export function AiAutofillModal({
                     type="button"
                     onClick={handleSendSupportMessage}
                     disabled={supportSending || supportSent}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-red-200 text-sky-700 hover:bg-sky-50 hover:border-sky-300 transition-colors disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-red-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-60"
                   >
                     <HiOutlineChatBubbleLeftRight className="w-3.5 h-3.5" />
                     {supportSending
@@ -466,14 +528,12 @@ export function AiAutofillModal({
                         : 'Send Support Message'}
                   </button>
                   {supportSent && (
-                    <a
+                    <Link
                       href="/dashboard/support"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-medium text-sky-700 hover:underline"
+                      className="text-xs font-medium text-blue-600 hover:underline"
                     >
                       View Support Ticket →
-                    </a>
+                    </Link>
                   )}
                 </div>
               </div>
@@ -481,66 +541,69 @@ export function AiAutofillModal({
           )}
 
           {preview && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
-                    <HiOutlineCheckCircle className="w-4 h-4 text-sky-600" /> Generated Preview
+            <div className="space-y-5 pt-2 border-t border-gray-200">
+              {/* Generated Preview */}
+              <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-gray-900 flex items-center gap-1.5">
+                    <HiOutlineCheckCircle className="w-4 h-4 text-emerald-600" />
+                    Generated Preview
                   </span>
                   <button
                     type="button"
                     onClick={() => setPreview(null)}
-                    className="text-xs text-slate-500 hover:text-red-600 inline-flex items-center gap-1"
+                    className="text-xs font-medium text-gray-500 hover:text-red-600 transition-colors"
                   >
-                    <HiOutlineTrash className="w-3.5 h-3.5" /> Clear Preview
+                    Clear Preview
                   </button>
                 </div>
-                <div className="text-xs text-slate-700 space-y-1.5">
-                  <p><strong>Title:</strong> {preview.title}</p>
+
+                <div className="text-xs text-gray-700 space-y-1">
+                  <p className="text-sm font-medium text-gray-900">{preview.title}</p>
                   {preview.shortDescription && (
-                    <p className="line-clamp-2"><strong>Short Description:</strong> {preview.shortDescription}</p>
+                    <p className="line-clamp-2 text-gray-600">{preview.shortDescription}</p>
                   )}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {matchedCategoryName && (
-                      <span className="px-2.5 py-0.5 rounded-md bg-white border border-sky-200 text-sky-800 font-medium">
-                        Category: {matchedCategoryName}
-                      </span>
-                    )}
-                    {preview.brand && (
-                      <span className="px-2.5 py-0.5 rounded-md bg-white border border-sky-200 text-sky-800 font-medium">
-                        Brand: {preview.brand}
-                      </span>
-                    )}
-                    {preview.condition && (
-                      <span className="px-2.5 py-0.5 rounded-md bg-white border border-sky-200 text-sky-800 font-medium">
-                        Condition: {preview.condition}
-                      </span>
-                    )}
-                    <span className="px-2.5 py-0.5 rounded-md bg-white border border-sky-200 text-sky-800 font-medium">
-                      {preview.features.length} Features
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs text-gray-600">
+                  {matchedCategoryName && (
+                    <span className="px-2 py-0.5 rounded bg-white border border-gray-200">
+                      Category: <strong className="font-medium text-gray-900">{matchedCategoryName}</strong>
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-white border border-sky-200 text-sky-800 font-medium">
-                      {totalSpecEntries} Specs ({preview.specifications.length} Groups)
+                  )}
+                  {preview.brand && (
+                    <span className="px-2 py-0.5 rounded bg-white border border-gray-200">
+                      Brand: <strong className="font-medium text-gray-900">{preview.brand}</strong>
                     </span>
-                  </div>
+                  )}
+                  {preview.condition && (
+                    <span className="px-2 py-0.5 rounded bg-white border border-gray-200">
+                      Condition: <strong className="font-medium text-gray-900">{preview.condition}</strong>
+                    </span>
+                  )}
+                  <span className="px-2 py-0.5 rounded bg-white border border-gray-200">
+                    {preview.features.length} Features
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-white border border-gray-200">
+                    {totalSpecEntries} Specs ({preview.specifications.length} Groups)
+                  </span>
                 </div>
               </div>
 
               {/* Merchant Pricing, Inventory & Required Info */}
-              <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3">
+              <div className="space-y-3">
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  <h3 className="text-sm font-semibold text-gray-900">
                     Pricing, Inventory &amp; Required Info
                   </h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    Price, stock (&gt; 0), SKU, and category are required before applying to the form.
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    Price, stock (&gt; 0), SKU, and category are required before applying.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
                   <div>
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1">
-                      <HiOutlineBanknotes className="w-3.5 h-3.5 text-sky-600" />
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
                       Sell / Current Price <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -550,17 +613,14 @@ export function AiAutofillModal({
                       placeholder="e.g. 250"
                       value={quickInputs.discountedPrice}
                       onChange={(e) => updateQuickInput('discountedPrice', e.target.value)}
-                      className={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 ${
-                        fieldErrors.discountedPrice ? 'border-red-400' : 'border-slate-300'
-                      }`}
+                      className={inputClass(fieldErrors.discountedPrice)}
                     />
                     {fieldErrors.discountedPrice && (
-                      <p className="text-[11px] text-red-600 mt-1">{fieldErrors.discountedPrice}</p>
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.discountedPrice}</p>
                     )}
                   </div>
                   <div>
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1">
-                      <HiOutlineBanknotes className="w-3.5 h-3.5 text-slate-500" />
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
                       Regular / Old Price <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -570,17 +630,14 @@ export function AiAutofillModal({
                       placeholder="e.g. 320"
                       value={quickInputs.originalPrice}
                       onChange={(e) => updateQuickInput('originalPrice', e.target.value)}
-                      className={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 ${
-                        fieldErrors.originalPrice ? 'border-red-400' : 'border-slate-300'
-                      }`}
+                      className={inputClass(fieldErrors.originalPrice)}
                     />
                     {fieldErrors.originalPrice && (
-                      <p className="text-[11px] text-red-600 mt-1">{fieldErrors.originalPrice}</p>
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.originalPrice}</p>
                     )}
                   </div>
                   <div>
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1">
-                      <HiOutlineCube className="w-3.5 h-3.5 text-sky-600" />
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
                       Stock Quantity <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -589,17 +646,14 @@ export function AiAutofillModal({
                       placeholder="Minimum 1"
                       value={quickInputs.stock}
                       onChange={(e) => updateQuickInput('stock', e.target.value)}
-                      className={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 ${
-                        fieldErrors.stock ? 'border-red-400' : 'border-slate-300'
-                      }`}
+                      className={inputClass(fieldErrors.stock)}
                     />
                     {fieldErrors.stock && (
-                      <p className="text-[11px] text-red-600 mt-1">{fieldErrors.stock}</p>
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.stock}</p>
                     )}
                   </div>
                   <div>
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1">
-                      <HiOutlineQrCode className="w-3.5 h-3.5 text-sky-600" />
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
                       Product Serial / SKU <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -607,25 +661,20 @@ export function AiAutofillModal({
                       placeholder="e.g. PROD-1001"
                       value={quickInputs.sku}
                       onChange={(e) => updateQuickInput('sku', e.target.value)}
-                      className={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 ${
-                        fieldErrors.sku ? 'border-red-400' : 'border-slate-300'
-                      }`}
+                      className={inputClass(fieldErrors.sku)}
                     />
                     {fieldErrors.sku && (
-                      <p className="text-[11px] text-red-600 mt-1">{fieldErrors.sku}</p>
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.sku}</p>
                     )}
                   </div>
                   <div>
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1">
-                      <HiOutlineFolderOpen className="w-3.5 h-3.5 text-sky-600" />
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
                       Category <span className="text-red-500">*</span>
                     </label>
                     <select
                       value={quickInputs.categoryId}
                       onChange={(e) => updateQuickInput('categoryId', e.target.value)}
-                      className={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 ${
-                        fieldErrors.categoryId ? 'border-red-400' : 'border-slate-300'
-                      }`}
+                      className={inputClass(fieldErrors.categoryId)}
                     >
                       <option value="">Select category...</option>
                       {categories.map((cat) => (
@@ -635,12 +684,11 @@ export function AiAutofillModal({
                       ))}
                     </select>
                     {fieldErrors.categoryId && (
-                      <p className="text-[11px] text-red-600 mt-1">{fieldErrors.categoryId}</p>
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.categoryId}</p>
                     )}
                   </div>
                   <div>
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1">
-                      <HiOutlineScale className="w-3.5 h-3.5 text-slate-500" />
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
                       Weight (kg)
                     </label>
                     <input
@@ -650,12 +698,10 @@ export function AiAutofillModal({
                       placeholder="e.g. 0.15"
                       value={quickInputs.weight}
                       onChange={(e) => updateQuickInput('weight', e.target.value)}
-                      className={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 ${
-                        fieldErrors.weight ? 'border-red-400' : 'border-slate-300'
-                      }`}
+                      className={inputClass(fieldErrors.weight)}
                     />
                     {fieldErrors.weight && (
-                      <p className="text-[11px] text-red-600 mt-1">{fieldErrors.weight}</p>
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.weight}</p>
                     )}
                   </div>
                 </div>
@@ -665,12 +711,12 @@ export function AiAutofillModal({
         </div>
 
         {/* Footer */}
-        <div className="px-4 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50/90 flex flex-wrap items-center justify-between gap-2">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-gray-200 bg-gray-50 flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleClear}
             disabled={loading || (!rawText && !preview && !error)}
-            className="px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors disabled:opacity-40"
+            className="px-2.5 py-1.5 text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-900 rounded-lg transition-colors disabled:opacity-40"
           >
             Clear
           </button>
@@ -679,7 +725,7 @@ export function AiAutofillModal({
               type="button"
               onClick={handleModalClose}
               disabled={loading}
-              className="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors disabled:opacity-50"
+              className="px-3.5 py-2 text-xs sm:text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors disabled:opacity-50"
             >
               Cancel
             </button>
@@ -689,7 +735,7 @@ export function AiAutofillModal({
                   type="button"
                   onClick={() => handleGenerate()}
                   disabled={loading || !isInputValid}
-                  className="px-3.5 py-2 text-xs sm:text-sm font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-3.5 py-2 text-xs sm:text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 border border-gray-300 rounded-lg transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {loading ? (
                     <>
@@ -705,7 +751,7 @@ export function AiAutofillModal({
                   type="button"
                   onClick={handleApply}
                   disabled={loading}
-                  className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 rounded-lg transition-all shadow-sm shadow-sky-200 inline-flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-4 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
                 >
                   <HiOutlineCheck className="w-4 h-4" /> Apply to Form
                 </button>
@@ -715,7 +761,7 @@ export function AiAutofillModal({
                 type="button"
                 onClick={() => handleGenerate()}
                 disabled={loading || !isInputValid}
-                className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 rounded-lg transition-all shadow-sm shadow-sky-200 inline-flex items-center gap-1.5 disabled:opacity-50"
+                className="px-4 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
               >
                 {loading ? (
                   <>
