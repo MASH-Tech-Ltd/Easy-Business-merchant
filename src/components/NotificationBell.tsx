@@ -134,6 +134,11 @@ export default function NotificationBell({ userId }: { userId?: string }) {
       notification.relatedEntityId
     ) {
       router.push(`/dashboard/support/${notification.relatedEntityId}`);
+    } else if (
+      notification.type === "LOW_STOCK" &&
+      notification.relatedEntityId
+    ) {
+      router.push(`/dashboard/products/${notification.relatedEntityId}/edit`);
     } else if (notification.type.includes("ORDER") || notification.title.toLowerCase().includes("order")) {
       router.push("/dashboard/orders");
     }

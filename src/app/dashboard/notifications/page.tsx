@@ -75,6 +75,8 @@ export default function NotificationsPage() {
     
     if (notification.type.startsWith('TICKET') && notification.relatedEntityId) {
       router.push(`/dashboard/support/${notification.relatedEntityId}`);
+    } else if (notification.type === 'LOW_STOCK' && notification.relatedEntityId) {
+      router.push(`/dashboard/products/${notification.relatedEntityId}/edit`);
     }
   };
 

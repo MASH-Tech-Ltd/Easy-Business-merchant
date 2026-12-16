@@ -313,8 +313,18 @@ export default function ProductsPage() {
               )}
             </div>
           ) : (
-            products.map((product) => (
-              <div key={product._id} className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-col gap-3">
+            products.map((product) => {
+              const stockCount = product.stock || 0;
+              const isLowStock = stockCount >= 1 && stockCount <= 3;
+              return (
+              <div
+                key={product._id}
+                className={`border rounded-xl p-4 shadow-sm flex flex-col gap-3 ${
+                  isLowStock
+                    ? 'bg-yellow-50 border-yellow-200'
+                    : 'bg-white border-gray-200'
+                }`}
+              >
                 <div className="flex gap-4">
                   <div className="w-20 h-20 rounded-lg border border-gray-200 bg-white p-1 shrink-0 overflow-hidden">
                     <img src={getMerchantProductThumbnailUrl(product.images?.[0]?.secure_url) || '/placeholder.png'} alt={product.title} loading="lazy" decoding="async" className="w-full h-full object-cover mix-blend-multiply" />
@@ -333,9 +343,27 @@ export default function ProductsPage() {
                       </div>
                       <div className="text-right">
                         <div className="text-xs font-bold text-gray-900">{product.salesCount || 0} Sold</div>
-                        <div className={`text-[10px] font-medium ${(product.stock || 0) > 0 ? 'text-green-600' : 'text-red-500'}`}>
-                          {(product.stock || 0) > 0 ? `${product.stock} in stock` : 'Out of stock'}
+                        <div
+                          className={`text-[10px] font-medium ${
+                            isLowStock
+                              ? 'text-amber-700 font-semibold'
+                              : stockCount > 0
+                                ? 'text-green-600'
+                                : 'text-red-500'
+                          }`}
+                        >
+                          {stockCount > 0 ? `${stockCount} in stock` : '0 in stock'}
                         </div>
+                        {isLowStock && (
+                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                            Low Stock Alert
+                          </span>
+                        )}
+                        {stockCount <= 0 && (
+                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-700 border border-red-200">
+                            Out of Stock
+                          </span>
+                        )}
                       </div>
                     </div>
                     <div className="flex items-center gap-2 pt-2 border-t border-gray-100 text-xs">
@@ -388,7 +416,8 @@ export default function ProductsPage() {
                   </div>
                 </div>
               </div>
-            ))
+              );
+            })
           )}
         </div>
 
@@ -433,8 +462,18 @@ export default function ProductsPage() {
                   </td>
                 </tr>
               ) : (
-                products.map((product) => (
-                  <tr key={product._id} className="hover:bg-gray-50/80 transition-colors group">
+                products.map((product) => {
+                  const stockCount = product.stock || 0;
+                  const isLowStock = stockCount >= 1 && stockCount <= 3;
+                  return (
+                  <tr
+                    key={product._id}
+                    className={`transition-colors group ${
+                      isLowStock
+                        ? 'bg-yellow-50 hover:bg-yellow-100/70'
+                        : 'hover:bg-gray-50/80'
+                    }`}
+                  >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-4">
                         <div className="w-12 h-12 rounded-lg border border-gray-200 bg-white p-1 shrink-0 overflow-hidden">
@@ -460,9 +499,27 @@ export default function ProductsPage() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="text-sm font-bold text-gray-900">{product.salesCount || 0} Sold</div>
-                      <div className={`text-xs mt-0.5 font-medium ${(product.stock || 0) > 0 ? 'text-green-600' : 'text-red-500'}`}>
-                        {(product.stock || 0) > 0 ? `${product.stock} in stock` : 'Out of stock'}
+                      <div
+                        className={`text-xs mt-0.5 font-medium ${
+                          isLowStock
+                            ? 'text-amber-700 font-semibold'
+                            : stockCount > 0
+                              ? 'text-green-600'
+                              : 'text-red-500'
+                        }`}
+                      >
+                        {stockCount > 0 ? `${stockCount} in stock` : '0 in stock'}
                       </div>
+                      {isLowStock && (
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                          Low Stock Alert
+                        </span>
+                      )}
+                      {stockCount <= 0 && (
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-700 border border-red-200">
+                          Out of Stock
+                        </span>
+                      )}
                     </td>
                     <td className="px-6 py-4">
                       <div className="font-bold text-gray-900 text-sm">৳{product.discountedPrice?.toFixed(2)}</div>
@@ -514,7 +571,8 @@ export default function ProductsPage() {
                       </div>
                     </td>
                   </tr>
-                ))
+                  );
+                })
               )}
             </tbody>
           </table>
