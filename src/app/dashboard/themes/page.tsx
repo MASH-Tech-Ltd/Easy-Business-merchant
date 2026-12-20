@@ -355,11 +355,29 @@ function ThemesContent() {
     globalThemeCache?.savedTheme || "design-01",
   );
   const [primaryColor, setPrimaryColor] = useState(
-    globalThemeCache?.primaryColor || "#155dfc",
+    globalThemeCache?.primaryColor || "#111827",
+  );
+  const [priceColor, setPriceColor] = useState(
+    globalThemeCache?.priceColor || "",
+  );
+  const [titleColor, setTitleColor] = useState(
+    globalThemeCache?.titleColor || "",
   );
   const [buttonColors, setButtonColors] = useState(
     globalThemeCache?.buttonColors || { addToCart: "", buyNow: "" },
   );
+  const [discountBadgeStyle, setDiscountBadgeStyle] = useState<
+    "save_amount" | "save_percent" | "percent_off" | "sale" | "custom"
+  >(globalThemeCache?.discountBadgeStyle || "save_amount");
+  const [customLabels, setCustomLabels] = useState({
+    save: globalThemeCache?.customLabels?.save || "",
+    discountBadgeText: globalThemeCache?.customLabels?.discountBadgeText || "",
+    addToCart: globalThemeCache?.customLabels?.addToCart || "",
+    buyNow: globalThemeCache?.customLabels?.buyNow || "",
+    topCategories: globalThemeCache?.customLabels?.topCategories || "",
+    seeAllCategories: globalThemeCache?.customLabels?.seeAllCategories || "",
+    collections: globalThemeCache?.customLabels?.collections || "",
+  });
   const [fontFamily, setFontFamily] = useState(
     globalThemeCache?.fontFamily || "Inter",
   );
@@ -679,10 +697,26 @@ function ThemesContent() {
           setSavedTheme(dbTheme);
         }
         if (themeData.primaryColor) setPrimaryColor(themeData.primaryColor);
+        if (themeData.priceColor !== undefined) setPriceColor(themeData.priceColor || "");
+        if (themeData.titleColor !== undefined) setTitleColor(themeData.titleColor || "");
         if (themeData.buttonColors) {
           setButtonColors({
             addToCart: themeData.buttonColors.addToCart || "",
             buyNow: themeData.buttonColors.buyNow || "",
+          });
+        }
+        if (themeData.discountBadgeStyle) {
+          setDiscountBadgeStyle(themeData.discountBadgeStyle);
+        }
+        if (themeData.customLabels) {
+          setCustomLabels({
+            save: themeData.customLabels.save || "",
+            discountBadgeText: themeData.customLabels.discountBadgeText || "",
+            addToCart: themeData.customLabels.addToCart || "",
+            buyNow: themeData.customLabels.buyNow || "",
+            topCategories: themeData.customLabels.topCategories || "",
+            seeAllCategories: themeData.customLabels.seeAllCategories || "",
+            collections: themeData.customLabels.collections || "",
           });
         }
         if (themeData.fontFamily) setFontFamily(themeData.fontFamily);
@@ -799,10 +833,22 @@ function ThemesContent() {
         globalThemeCache = {
           activeTheme: dbTheme,
           savedTheme: dbTheme,
-          primaryColor: themeData.primaryColor || "#155dfc",
+          primaryColor: themeData.primaryColor || "#111827",
+          priceColor: themeData.priceColor || "",
+          titleColor: themeData.titleColor || "",
           buttonColors: {
             addToCart: themeData.buttonColors?.addToCart || "",
             buyNow: themeData.buttonColors?.buyNow || "",
+          },
+          discountBadgeStyle: themeData.discountBadgeStyle || "save_amount",
+          customLabels: {
+            save: themeData.customLabels?.save || "",
+            discountBadgeText: themeData.customLabels?.discountBadgeText || "",
+            addToCart: themeData.customLabels?.addToCart || "",
+            buyNow: themeData.customLabels?.buyNow || "",
+            topCategories: themeData.customLabels?.topCategories || "",
+            seeAllCategories: themeData.customLabels?.seeAllCategories || "",
+            collections: themeData.customLabels?.collections || "",
           },
           fontFamily: themeData.fontFamily || "Inter",
           storeTitleFont: themeData.storeTitleFont || "Inter",
@@ -956,7 +1002,11 @@ function ThemesContent() {
         JSON.stringify({
           themeId: activeTheme,
           primaryColor,
+          priceColor,
+          titleColor,
           buttonColors,
+          discountBadgeStyle,
+          customLabels,
           fontFamily,
           storeTitleFont,
           language,
@@ -1306,6 +1356,56 @@ function ThemesContent() {
                     </div>
                     <p className="text-xs text-gray-500 mt-3 font-medium">
                       Optional. Overrides the primary color.
+                    </p>
+                  </div>
+
+                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
+                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
+                      <Palette className="w-4 h-4 text-gray-500" /> Product Price Color
+                    </label>
+                    <div className="flex items-center gap-4">
+                      <div className="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-gray-200 shadow-sm cursor-pointer group">
+                        <input
+                          type="color"
+                          value={priceColor || primaryColor}
+                          onChange={(e) => setPriceColor(e.target.value)}
+                          className="absolute inset-[-10px] w-20 h-20 cursor-pointer"
+                        />
+                      </div>
+                      <Input
+                        value={priceColor}
+                        onChange={(e) => setPriceColor(e.target.value)}
+                        placeholder={primaryColor}
+                        className="w-32 font-mono uppercase text-center"
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-3 font-medium">
+                      Optional. Defaults to primary accent color.
+                    </p>
+                  </div>
+
+                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
+                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
+                      <Palette className="w-4 h-4 text-gray-500" /> Product Title Color
+                    </label>
+                    <div className="flex items-center gap-4">
+                      <div className="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-gray-200 shadow-sm cursor-pointer group">
+                        <input
+                          type="color"
+                          value={titleColor || "#111827"}
+                          onChange={(e) => setTitleColor(e.target.value)}
+                          className="absolute inset-[-10px] w-20 h-20 cursor-pointer"
+                        />
+                      </div>
+                      <Input
+                        value={titleColor}
+                        onChange={(e) => setTitleColor(e.target.value)}
+                        placeholder="#111827"
+                        className="w-32 font-mono uppercase text-center"
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-3 font-medium">
+                      Optional. Customizes product title text color across all themes.
                     </p>
                   </div>
 
@@ -1702,6 +1802,168 @@ function ThemesContent() {
                     </p>
                   </div>
 
+                  {/* Storefront Badges, Buttons & Section Labels */}
+                  <div className="lg:col-span-2 p-5 border border-gray-200 rounded-xl bg-gray-50/40 space-y-4">
+                    <div>
+                      <label className="text-sm font-semibold text-gray-900 block">
+                        Storefront Badges, Buttons &amp; Section Labels
+                      </label>
+                      <p className="text-xs text-gray-500 mt-0.5">
+                        Customize the discount badge style, button text, and section titles across all storefront themes. Leave blank to use automatic {language === "bn" ? "Bangla" : "English"} defaults.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Discount Badge Format
+                        </label>
+                        <select
+                          value={discountBadgeStyle}
+                          onChange={(e) =>
+                            setDiscountBadgeStyle(
+                              e.target.value as
+                                | "save_amount"
+                                | "save_percent"
+                                | "percent_off"
+                                | "sale"
+                                | "custom",
+                            )
+                          }
+                          className="w-full h-10 px-3 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                        >
+                          <option value="save_amount">
+                            {language === "bn" ? "সাশ্রয় পরিমাণ (সাশ্রয় 3,100 ৳)" : "Save Amount (Save 3,100 ৳)"}
+                          </option>
+                          <option value="save_percent">
+                            {language === "bn" ? "সাশ্রয় শতাংশ (সাশ্রয় 20%)" : "Save Percentage (Save 20%)"}
+                          </option>
+                          <option value="percent_off">
+                            {language === "bn" ? "শতাংশ ছাড় (20% ছাড়)" : "Percentage Off (-20% OFF)"}
+                          </option>
+                          <option value="sale">
+                            {language === "bn" ? "সেল ট্যাগ (সেল)" : "Sale Tag (Sale)"}
+                          </option>
+                          <option value="custom">Custom Text</option>
+                        </select>
+                      </div>
+
+                      {discountBadgeStyle === "custom" ? (
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                            Custom Badge Text
+                          </label>
+                          <Input
+                            value={customLabels.discountBadgeText}
+                            onChange={(e) =>
+                              setCustomLabels((prev) => ({
+                                ...prev,
+                                discountBadgeText: e.target.value,
+                              }))
+                            }
+                            placeholder={language === "bn" ? "যেমন: স্পেশাল অফার" : "e.g. Hot Deal"}
+                          />
+                        </div>
+                      ) : (
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                            Save / Badge Word
+                          </label>
+                          <Input
+                            value={customLabels.save}
+                            onChange={(e) =>
+                              setCustomLabels((prev) => ({
+                                ...prev,
+                                save: e.target.value,
+                              }))
+                            }
+                            placeholder={language === "bn" ? "সাশ্রয়" : "Save"}
+                          />
+                        </div>
+                      )}
+
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Add to Cart Button Label
+                        </label>
+                        <Input
+                          value={customLabels.addToCart}
+                          onChange={(e) =>
+                            setCustomLabels((prev) => ({
+                              ...prev,
+                              addToCart: e.target.value,
+                            }))
+                          }
+                          placeholder={language === "bn" ? "কার্টে যোগ করুন" : "Add to Cart"}
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Buy Now Button Label
+                        </label>
+                        <Input
+                          value={customLabels.buyNow}
+                          onChange={(e) =>
+                            setCustomLabels((prev) => ({
+                              ...prev,
+                              buyNow: e.target.value,
+                            }))
+                          }
+                          placeholder={language === "bn" ? "এখনই কিনুন" : "Buy Now"}
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Top Categories Heading
+                        </label>
+                        <Input
+                          value={customLabels.topCategories}
+                          onChange={(e) =>
+                            setCustomLabels((prev) => ({
+                              ...prev,
+                              topCategories: e.target.value,
+                            }))
+                          }
+                          placeholder={language === "bn" ? "শীর্ষ ক্যাটাগরি" : "Top Categories"}
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          See All Categories Link
+                        </label>
+                        <Input
+                          value={customLabels.seeAllCategories}
+                          onChange={(e) =>
+                            setCustomLabels((prev) => ({
+                              ...prev,
+                              seeAllCategories: e.target.value,
+                            }))
+                          }
+                          placeholder={language === "bn" ? "সব ক্যাটাগরি দেখুন" : "See all categories"}
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Collections Heading
+                        </label>
+                        <Input
+                          value={customLabels.collections}
+                          onChange={(e) =>
+                            setCustomLabels((prev) => ({
+                              ...prev,
+                              collections: e.target.value,
+                            }))
+                          }
+                          placeholder={language === "bn" ? "কালেকশন" : "Collections"}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
                   {/* Instant Color & Button Live Preview Box - Product Card Size */}
                   <div className="lg:col-span-2 pt-6 border-t border-gray-100">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -1723,7 +1985,7 @@ function ThemesContent() {
                     </div>
 
                     {/* Compact Product Card Mockup Container (Product Card Size) */}
-                    <div className="w-full max-w-sm bg-white rounded-2xl border border-gray-200/90 shadow-md p-4 sm:p-5 flex flex-col gap-3.5">
+                    <div className="w-full max-w-sm bg-white rounded-2xl border border-gray-50 shadow-md p-4 sm:p-5 flex flex-col gap-3.5">
                       {/* Product Image & Badges */}
                       <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-gray-50 border border-gray-100 flex items-center justify-center group">
                         <img
@@ -1731,15 +1993,27 @@ function ThemesContent() {
                           alt="Premium Studio Wireless Headphones"
                           className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                         />
-                        {/* Floating Discount Badge with primaryColor */}
+                        {/* Floating Discount Badge with primaryColor & discountBadgeStyle */}
                         <span
                           style={{
-                            backgroundColor: primaryColor || "#155dfc",
+                            backgroundColor: primaryColor || "#111827",
                             color: "#ffffff",
                           }}
                           className="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md shadow-sm tracking-wider"
                         >
-                          -20% OFF
+                          {discountBadgeStyle === "custom" && customLabels.discountBadgeText.trim()
+                            ? customLabels.discountBadgeText.trim()
+                            : discountBadgeStyle === "sale"
+                              ? language === "bn"
+                                ? "সেল"
+                                : "Sale"
+                              : discountBadgeStyle === "percent_off"
+                                ? language === "bn"
+                                  ? "20% ছাড়"
+                                  : "-20% OFF"
+                                : discountBadgeStyle === "save_percent"
+                                  ? `${customLabels.save.trim() || (language === "bn" ? "সাশ্রয়" : "Save")} 20%`
+                                  : `${customLabels.save.trim() || (language === "bn" ? "সাশ্রয়" : "Save")} 3,100 ${currencySymbol || "৳"}`}
                         </span>
 
                         {/* Floating Wishlist Heart */}
@@ -1762,7 +2036,10 @@ function ThemesContent() {
                         </div>
 
                         {/* Product Title */}
-                        <h4 className="text-sm sm:text-base font-bold text-gray-900 leading-snug line-clamp-2">
+                        <h4
+                          style={{ color: titleColor || "#111827" }}
+                          className="text-sm sm:text-base font-bold leading-snug line-clamp-2"
+                        >
                           Wireless Active Noise-Cancelling Headphones Pro
                         </h4>
 
@@ -1780,10 +2057,10 @@ function ThemesContent() {
                         </div>
                       </div>
 
-                      {/* Price display with primaryColor */}
+                      {/* Price display with priceColor / primaryColor */}
                       <div className="flex items-baseline gap-2 pt-0.5">
                         <span
-                          style={{ color: primaryColor || "#155dfc" }}
+                          style={{ color: priceColor || primaryColor || "#111827" }}
                           className="text-xl sm:text-2xl font-black tracking-tight"
                         >
                           {currencySymbol || "৳"} 12,500
@@ -1793,12 +2070,12 @@ function ThemesContent() {
                         </span>
                         <span
                           style={{
-                            backgroundColor: `${primaryColor || "#155dfc"}15`,
-                            color: primaryColor || "#155dfc",
+                            backgroundColor: `${primaryColor || "#111827"}15`,
+                            color: primaryColor || "#111827",
                           }}
                           className="text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-auto"
                         >
-                          SAVE {currencySymbol || "৳"} 3,100
+                          {language === "bn" ? "সাশ্রয়" : "SAVE"} {currencySymbol || "৳"} 3,100
                         </span>
                       </div>
 
@@ -1821,7 +2098,7 @@ function ThemesContent() {
                           className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer text-white"
                         >
                           <ShoppingCart className="w-3.5 h-3.5" />
-                          <span>Add to Cart</span>
+                          <span>{customLabels.addToCart.trim() || (language === "bn" ? "কার্টে যোগ করুন" : "Add to Cart")}</span>
                         </button>
 
                         {/* Buy Now Button */}
@@ -1836,7 +2113,7 @@ function ThemesContent() {
                           className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer text-white"
                         >
                           <Zap className="w-3.5 h-3.5" />
-                          <span>Buy Now</span>
+                          <span>{customLabels.buyNow.trim() || (language === "bn" ? "এখনই কিনুন" : "Buy Now")}</span>
                         </button>
                       </div>
 
@@ -1847,7 +2124,7 @@ function ThemesContent() {
                           <span className="flex items-center gap-1 text-[10px]">
                             <span
                               className="w-2.5 h-2.5 rounded-full inline-block shadow-2xs border border-black/10"
-                              style={{ backgroundColor: primaryColor || "#155dfc" }}
+                              style={{ backgroundColor: primaryColor || "#111827" }}
                             />
                             Primary
                           </span>
