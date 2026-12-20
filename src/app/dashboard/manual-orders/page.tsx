@@ -792,7 +792,7 @@ export default function ManualOrderPage() {
             <div className="bg-white rounded-2xl border border-gray-200/80 shadow-2xs overflow-hidden">
               <div className="p-3.5 sm:p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fcfcfc]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-purple-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center shrink-0">
                     <Package className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
@@ -894,7 +894,7 @@ export default function ManualOrderPage() {
                                     ? "bg-gray-200 text-gray-400"
                                     : inOrderQty > 0
                                       ? "bg-blue-600 text-white"
-                                      : "bg-purple-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white"
+                                      : "bg-gray-100 text-gray-700 group-hover:bg-blue-600 group-hover:text-white"
                                 }`}
                               >
                                 <Plus className="w-4 h-4" />
@@ -902,7 +902,7 @@ export default function ManualOrderPage() {
                             </div>
 
                             <div className="flex items-baseline gap-2 mt-1.5 flex-wrap">
-                              <span className="text-sm sm:text-base font-extrabold text-blue-600">
+                              <span className="text-sm sm:text-base font-bold text-gray-900 tabular-nums">
                                 ৳{sellingPrice.toLocaleString()}
                               </span>
                               {product.originalPrice > sellingPrice && (
@@ -1146,7 +1146,7 @@ export default function ManualOrderPage() {
             <div className="bg-white rounded-2xl border border-gray-200/80 shadow-2xs overflow-hidden">
               <div className="p-3.5 sm:p-5 border-b border-gray-100 bg-[#fcfcfc] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center shrink-0">
                     <User className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
@@ -1336,7 +1336,7 @@ export default function ManualOrderPage() {
             <div className="bg-white rounded-2xl border border-gray-200/80 shadow-2xs overflow-hidden">
               <div className="p-3.5 sm:p-5 border-b border-gray-100 bg-[#fcfcfc] flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center shrink-0">
                     <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
@@ -1473,22 +1473,22 @@ export default function ManualOrderPage() {
                   </div>
 
                   <div className="border-t border-gray-200 pt-2.5 flex justify-between items-center">
-                    <span className="text-sm sm:text-base font-extrabold text-gray-900">
+                    <span className="text-sm sm:text-base font-bold text-gray-900">
                       Final Total {paymentStatus === "unpaid" ? "(COD)" : "(Paid)"}
                     </span>
-                    <span className="text-lg sm:text-xl font-black text-blue-600">
+                    <span className="text-lg sm:text-xl font-bold text-gray-900 tabular-nums">
                       {finalTotal.toLocaleString()} BDT
                     </span>
                   </div>
                 </div>
 
                 {/* Confirmation Workflow Info Banner */}
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-900">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 p-3 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-600">
+                  <AlertCircle className="w-4 h-4 text-gray-500 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold">Two-Step Confirmation Workflow:</span>{" "}
-                    This order will be saved as a <strong>Manual Order</strong> with{" "}
-                    <strong>Pending Confirmation</strong> status. After calling the customer,
+                    <span className="font-semibold text-gray-800">Two-Step Confirmation Workflow:</span>{" "}
+                    This order will be saved as a <strong className="text-gray-800">Manual Order</strong> with{" "}
+                    <strong className="text-gray-800">Pending Confirmation</strong> status. After calling the customer,
                     confirm the order to deduct stock and forward to courier.
                   </div>
                 </div>

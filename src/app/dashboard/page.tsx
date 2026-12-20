@@ -49,26 +49,26 @@ const baseMetrics = [
   {
     title: "Total Revenue",
     icon: DollarSign,
-    color: "text-blue-600",
-    bg: "bg-blue-100",
+    color: "text-gray-600",
+    bg: "bg-gray-50 border border-gray-200",
   },
   {
     title: "Total Orders",
     icon: ShoppingBag,
-    color: "text-purple-600",
-    bg: "bg-purple-100",
+    color: "text-gray-600",
+    bg: "bg-gray-50 border border-gray-200",
   },
   {
     title: "Active Customers",
     icon: Users,
-    color: "text-orange-600",
-    bg: "bg-orange-100",
+    color: "text-gray-600",
+    bg: "bg-gray-50 border border-gray-200",
   },
   {
     title: "Conversion Rate",
     icon: Activity,
-    color: "text-green-600",
-    bg: "bg-green-100",
+    color: "text-gray-600",
+    bg: "bg-gray-50 border border-gray-200",
   },
 ];
 
@@ -394,23 +394,22 @@ export default function DashboardOverview() {
           (!subscription ||
             subscription.isUpcomingOnly ||
             subscription.status !== "active") && (
-            <div className="mb-6 rounded-2xl border border-red-200 bg-gradient-to-r from-red-50 via-rose-50 to-amber-50 p-4 sm:p-5 shadow-sm">
+            <div className="mb-6 rounded-xl border border-red-200 border-l-4 border-l-red-600 bg-white p-4 sm:p-5 shadow-xs">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-red-100 border border-red-200 flex items-center justify-center shrink-0 text-red-600 mt-0.5">
-                    <AlertTriangle className="w-5 h-5 sm:w-6 sm:h-6" />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center shrink-0 text-red-600 mt-0.5">
+                    <AlertTriangle className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className="font-extrabold text-red-950 text-sm sm:text-base flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
-                        Your Store is Currently Offline (Store Down)
+                      <span className="font-semibold text-gray-900 text-sm sm:text-base">
+                        Your Store is Currently Offline
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-100 text-red-700 border border-red-200">
-                        No Active Plan Running Right Now
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-red-50 text-red-700 border border-red-200">
+                        No Active Plan
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-red-800 leading-relaxed font-medium">
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                       {subscription?.isUpcomingOnly ? (
                         <>
                           Your store is currently <strong>offline</strong>{" "}
@@ -448,19 +447,17 @@ export default function DashboardOverview() {
                     <button
                       onClick={handleActivateEarly}
                       disabled={activatingEarly}
-                      className="w-full md:w-auto px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-md flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                      className="w-full md:w-auto px-4 py-2 rounded-lg font-medium text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                     >
-                      <Zap className="w-4 h-4 text-yellow-300" />
                       {activatingEarly
                         ? "Activating..."
-                        : "Activate Plan Now (Go Live Today)"}
+                        : "Activate Plan Now"}
                     </button>
                   ) : (
                     <Link
                       href="/dashboard/subscription"
-                      className="w-full md:w-auto px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-red-600 hover:bg-red-700 text-white shadow-md flex items-center justify-center gap-2 transition-all"
+                      className="w-full md:w-auto px-4 py-2 rounded-lg font-medium text-xs sm:text-sm bg-red-600 hover:bg-red-700 text-white flex items-center justify-center transition-colors"
                     >
-                      <Crown className="w-4 h-4 text-yellow-300" />
                       Subscribe / Renew Plan
                     </Link>
                   )}
@@ -489,10 +486,9 @@ export default function DashboardOverview() {
                   setShowSeedModal(true);
                   setSeedResult(null);
                 }}
-                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl shadow-xs hover:shadow-md hover:from-sky-600 hover:to-blue-700 transition-all whitespace-nowrap cursor-pointer"
+                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg shadow-2xs transition-colors whitespace-nowrap cursor-pointer"
                 title="Seed demo categories and products"
               >
-                {/* <Sparkles className="w-3.5 h-3.5 shrink-0" /> */}
                 <span>Make demo store</span>
               </button>
             )}
@@ -732,29 +728,29 @@ export default function DashboardOverview() {
             : metrics.map((metric, idx) => (
                 <div
                   key={idx}
-                  className="bg-white/80 backdrop-blur-xl rounded-2xl p-4 sm:p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                  className="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs"
                 >
                   <div className="flex justify-between items-start mb-3 sm:mb-4">
-                    <div className={`p-2 sm:p-3 rounded-xl ${metric.bg}`}>
+                    <div className={`p-2 rounded-lg ${metric.bg}`}>
                       <metric.icon
-                        className={`w-4 h-4 sm:w-5 sm:h-5 ${metric.color}`}
+                        className={`w-4 h-4 ${metric.color}`}
                       />
                     </div>
                     <div
-                      className={`flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg ${metric.isPositive ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}
+                      className={`flex items-center gap-0.5 text-[11px] font-medium ${metric.isPositive ? "text-emerald-700" : "text-red-600"}`}
                     >
                       {metric.isPositive ? (
-                        <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                        <ArrowUpRight className="w-3 h-3" />
                       ) : (
-                        <ArrowDownRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                        <ArrowDownRight className="w-3 h-3" />
                       )}
                       {metric.change}
                     </div>
                   </div>
-                  <h3 className="text-gray-500 text-xs sm:text-sm font-medium mb-0.5 sm:mb-1 truncate">
+                  <h3 className="text-gray-500 text-xs sm:text-sm font-medium mb-1 truncate">
                     {metric.title}
                   </h3>
-                  <p className="text-lg sm:text-2xl font-bold text-gray-900 tracking-tight truncate">
+                  <p className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight tabular-nums truncate">
                     {metric.value}
                   </p>
                 </div>
@@ -773,7 +769,7 @@ export default function DashboardOverview() {
                 </h2>
                 <Link
                   href="/dashboard/orders"
-                  className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
+                  className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
                 >
                   View All
                 </Link>
@@ -871,7 +867,7 @@ export default function DashboardOverview() {
                           className="hover:bg-gray-50/50 transition-colors"
                         >
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <span className="font-semibold text-indigo-600 text-sm">
+                            <span className="font-semibold text-blue-600 text-sm tabular-nums">
                               #
                               {order.orderId ||
                                 order._id?.slice(-6).toUpperCase()}
@@ -895,7 +891,7 @@ export default function DashboardOverview() {
                             {getStatusBadge(order.status)}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-right">
-                            <button className="text-gray-400 hover:text-indigo-600 p-1.5 rounded-lg hover:bg-indigo-50 transition-colors">
+                            <button className="text-gray-400 hover:text-blue-600 p-1.5 rounded-lg hover:bg-blue-50 transition-colors">
                               <MoreVertical className="w-4 h-4" />
                             </button>
                           </td>
@@ -908,10 +904,9 @@ export default function DashboardOverview() {
             </div>
 
             {/* Best Selling Products */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]">
-              <h2 className="text-sm font-bold text-gray-900 mb-5 uppercase tracking-wider flex items-center gap-2">
-                <Star className="w-4 h-4 text-yellow-500" /> Best Selling
-                Products
+            <div className="bg-white rounded-xl p-5 sm:p-6 border border-gray-200 shadow-xs">
+              <h2 className="text-xs font-semibold text-gray-500 mb-4 uppercase tracking-wider">
+                Best Selling Products
               </h2>
               <div className="space-y-4">
                 {topProducts.length === 0 ? (
@@ -942,7 +937,7 @@ export default function DashboardOverview() {
                           {product.title}
                         </p>
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100 tabular-nums">
                             {product.salesCount || 0} Sold
                           </span>
                           <span className="text-[11px] font-medium text-gray-500">
@@ -962,198 +957,175 @@ export default function DashboardOverview() {
 
           {/* Current Subscription Plan */}
           <div className="flex flex-col gap-6">
-            <div className="bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#1E1B4B] rounded-2xl p-4 sm:p-6 text-white shadow-xl relative overflow-hidden group">
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 text-white shadow-sm">
 
               {loading ? (
-                <div className="relative z-10 animate-pulse">
-                  <div className="w-8 h-8 sm:w-12 sm:h-12 bg-white/20 rounded-xl mb-3 sm:mb-6"></div>
-                  <div className="h-5 sm:h-6 bg-white/20 rounded w-1/2 mb-3 sm:mb-4"></div>
-                  <div className="h-3 sm:h-4 bg-white/20 rounded w-full mb-2"></div>
-                  <div className="h-3 sm:h-4 bg-white/20 rounded w-3/4 mb-4 sm:mb-6"></div>
+                <div className="animate-pulse">
+                  <div className="h-3 bg-slate-800 rounded w-1/3 mb-2"></div>
+                  <div className="h-6 bg-slate-800 rounded w-1/2 mb-5"></div>
+                  <div className="grid grid-cols-2 gap-2.5 mb-4">
+                    <div className="h-14 bg-slate-800 rounded-lg"></div>
+                    <div className="h-14 bg-slate-800 rounded-lg"></div>
+                  </div>
+                  <div className="h-10 bg-slate-800 rounded-lg"></div>
                 </div>
               ) : subscription ? (
-                <div className="relative z-10">
+                <div>
                   {subscription.isUpcomingOnly ? (
                     <>
-                      <div className="flex justify-between items-start mb-3 sm:mb-2">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20 shadow-lg shrink-0">
-                            <Crown className="w-4 h-4 sm:w-6 sm:h-6 text-yellow-400" />
-                          </div>
-                          <div>
-                            <h3 className="text-lg sm:text-xl font-bold">
-                              {subscription.packageId?.name || "Upcoming Plan"}
-                            </h3>
-                            <span className="text-[11px] text-amber-300 font-semibold block">
-                              Upcoming Plan Queued
-                            </span>
-                          </div>
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400 block mb-0.5">
+                            Upcoming Plan
+                          </span>
+                          <h3 className="text-lg sm:text-xl font-bold text-white">
+                            {subscription.packageId?.name || "Upcoming Plan"}
+                          </h3>
                         </div>
-                        <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-amber-300 animate-pulse" />{" "}
-                          Starts in {subscription.daysUntilStart || 1} Days
+                        <span className="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                          Starts in {subscription.daysUntilStart || 1}d
                         </span>
                       </div>
 
-                      <div className="space-y-2 sm:space-y-3 mt-4 sm:mt-5">
-                        <div className="bg-amber-500/10 border border-amber-400/20 rounded-xl p-3 text-xs text-amber-200">
-                          <div className="font-bold flex items-center gap-1.5 mb-1 text-amber-300">
-                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />{" "}
-                            Current Plan Inactive / Cancelled
-                          </div>
-                          <p className="text-[11px] text-amber-200/80 leading-relaxed">
-                            Your current plan was cancelled or ended. Your next
-                            plan ({subscription.packageId?.name || "Package"})
-                            is scheduled to start on{" "}
-                            {formatDate(subscription.startDate)}.
-                          </p>
-                        </div>
+                      <div className="bg-slate-800/60 border border-slate-700/60 rounded-lg p-3 text-xs text-slate-300 mb-3">
+                        <span className="font-semibold text-amber-300 block mb-0.5">
+                          Current Plan Inactive / Cancelled
+                        </span>
+                        <p className="text-[11px] text-slate-400 leading-relaxed">
+                          Your next plan ({subscription.packageId?.name || "Package"}) starts on{" "}
+                          {formatDate(subscription.startDate)}.
+                        </p>
+                      </div>
 
-                        <div className="flex items-center gap-2 sm:gap-3 text-indigo-100 bg-white/5 p-2 sm:p-3 rounded-xl border border-white/10">
-                          <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-300 shrink-0" />
-                          <div className="flex flex-col">
-                            <span className="text-[9px] sm:text-[10px] text-indigo-300 uppercase tracking-wider font-semibold">
-                              Scheduled Start Date
-                            </span>
-                            <span className="text-xs sm:text-sm font-medium">
-                              {formatDate(subscription.startDate)}
-                            </span>
-                          </div>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div className="bg-slate-800/60 px-3.5 py-2.5 rounded-lg border border-slate-700/60">
+                          <span className="text-[11px] text-slate-400 font-medium block">
+                            Scheduled Start
+                          </span>
+                          <span className="text-xs sm:text-sm font-semibold text-white tabular-nums">
+                            {formatDate(subscription.startDate)}
+                          </span>
                         </div>
-
-                        <div className="flex items-center gap-2 sm:gap-3 text-indigo-100 bg-white/5 p-2 sm:p-3 rounded-xl border border-white/10">
-                          <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-300 shrink-0" />
-                          <div className="flex flex-col">
-                            <span className="text-[9px] sm:text-[10px] text-indigo-300 uppercase tracking-wider font-semibold">
-                              Cycle Ends Date
-                            </span>
-                            <span className="text-xs sm:text-sm font-medium">
-                              {formatDate(subscription.endDate)}
-                            </span>
-                          </div>
+                        <div className="bg-slate-800/60 px-3.5 py-2.5 rounded-lg border border-slate-700/60">
+                          <span className="text-[11px] text-slate-400 font-medium block">
+                            Cycle Ends
+                          </span>
+                          <span className="text-xs sm:text-sm font-semibold text-white tabular-nums">
+                            {formatDate(subscription.endDate)}
+                          </span>
                         </div>
                       </div>
 
                       <button
                         onClick={handleActivateEarly}
                         disabled={activatingEarly}
-                        className="mt-4 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold py-2.5 sm:py-3 text-xs sm:text-sm rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50"
+                        className="mt-4 w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2.5 text-xs sm:text-sm rounded-lg transition-colors disabled:opacity-50"
                       >
-                        <Zap className="w-4 h-4 text-yellow-300" />
-                        {activatingEarly
-                          ? "Activating..."
-                          : "Activate Plan Now (Start Today)"}
+                        {activatingEarly ? "Activating..." : "Activate Plan Now"}
                       </button>
 
                       <a
                         href="/dashboard/subscription"
-                        className="mt-2.5 w-full flex items-center justify-center gap-2 bg-white/10 text-white hover:bg-white/20 font-bold py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl border border-white/20 transition-all duration-300"
+                        className="mt-2.5 w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2 text-xs sm:text-sm rounded-lg border border-slate-700 transition-colors"
                       >
-                        <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4" />{" "}
+                        <CreditCard className="w-4 h-4" />
                         Manage Subscription
                       </a>
                     </>
                   ) : (
                     <>
-                      <div className="flex justify-between items-start mb-3 sm:mb-2">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20 shadow-lg shrink-0">
-                            <Crown className="w-4 h-4 sm:w-6 sm:h-6 text-yellow-400" />
-                          </div>
-                          <h3 className="text-lg sm:text-xl font-bold">
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400 block mb-0.5">
+                            Current Plan
+                          </span>
+                          <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                             {subscription.packageId?.name ||
                               (subscription.isTrial
                                 ? "Free Trial"
                                 : "Unknown Plan")}
                           </h3>
                         </div>
-                        <div className="flex flex-col items-end gap-1 mt-1">
+                        <div className="flex flex-col items-end gap-1">
                           <span
-                            className={`px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full ${
+                            className={`px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide rounded-md border ${
                               subscription.status === "active"
-                                ? "bg-green-500/20 text-green-300 border border-green-500/30"
+                                ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
                                 : subscription.status === "pending"
-                                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                                  ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
                                   : subscription.status === "expired" ||
                                       subscription.status === "cancelled"
-                                    ? "bg-red-500/20 text-red-300 border border-red-500/30"
-                                    : "bg-white/20 text-white border border-white/10"
+                                    ? "bg-red-500/15 text-red-300 border-red-500/30"
+                                    : "bg-slate-800 text-slate-300 border-slate-700"
                             }`}
                           >
                             {subscription.status}
                           </span>
                           {subscription.isRenewed && (
-                            <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-full bg-purple-500/30 text-purple-200 border border-purple-400/30 flex items-center gap-1">
-                              <CheckCircle2 className="w-2.5 h-2.5 text-purple-300" />{" "}
+                            <span className="px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
                               Renewed
                             </span>
                           )}
                         </div>
                       </div>
 
-                      <div className="space-y-2 sm:space-y-4 mt-4 sm:mt-6">
-                        <div className="flex items-center gap-2 sm:gap-3 text-indigo-100 bg-white/5 p-2 sm:p-3 rounded-xl border border-white/10">
-                          <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-300 shrink-0" />
-                          <div className="flex flex-col">
-                            <span className="text-[9px] sm:text-[10px] text-indigo-300 uppercase tracking-wider font-semibold">
-                              Current Cycle Started
-                            </span>
-                            <span className="text-xs sm:text-sm font-medium">
-                              {formatDate(subscription.startDate)}
-                            </span>
-                          </div>
+                      <div className="grid grid-cols-2 gap-2.5 mt-4">
+                        <div className="bg-slate-800/60 px-3.5 py-2.5 rounded-lg border border-slate-700/60">
+                          <span className="text-[11px] text-slate-400 font-medium block mb-0.5">
+                            Cycle Started
+                          </span>
+                          <span className="text-xs sm:text-sm font-semibold text-white tabular-nums">
+                            {formatDate(subscription.startDate)}
+                          </span>
                         </div>
 
-                        <div className="flex items-center gap-2 sm:gap-3 text-indigo-100 bg-white/5 p-2 sm:p-3 rounded-xl border border-white/10">
-                          <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-300 shrink-0" />
-                          <div className="flex flex-col">
-                            <span className="text-[9px] sm:text-[10px] text-indigo-300 uppercase tracking-wider font-semibold">
-                              {subscription.isRenewed
-                                ? "Current Cycle Ends"
-                                : "Expires Date"}
-                            </span>
-                            <span className="text-xs sm:text-sm font-medium">
-                              {formatDate(subscription.endDate)}
-                            </span>
-                            {subscription.isRenewed && (
-                              <span className="text-[11px] text-emerald-300 font-bold mt-1 flex items-center gap-1">
-                                <CheckCircle2 className="w-3 h-3 text-emerald-300 shrink-0" />
-                                Extended through{" "}
-                                {formatDate(
-                                  subscription.extendedEndDate ||
-                                    subscription.renewalEndDate,
-                                )}
-                              </span>
-                            )}
-                          </div>
+                        <div className="bg-slate-800/60 px-3.5 py-2.5 rounded-lg border border-slate-700/60">
+                          <span className="text-[11px] text-slate-400 font-medium block mb-0.5">
+                            {subscription.isRenewed
+                              ? "Cycle Ends"
+                              : "Expires Date"}
+                          </span>
+                          <span className="text-xs sm:text-sm font-semibold text-white tabular-nums">
+                            {formatDate(subscription.endDate)}
+                          </span>
                         </div>
                       </div>
+                      {subscription.isRenewed && (
+                        <div className="mt-2.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300 font-medium">
+                          Extended through{" "}
+                          {formatDate(
+                            subscription.extendedEndDate ||
+                              subscription.renewalEndDate,
+                          )}
+                        </div>
+                      )}
 
                       <a
                         href="/dashboard/subscription"
-                        className="mt-4 sm:mt-6 w-full flex items-center justify-center gap-2 bg-white text-indigo-900 font-bold py-2 sm:py-3 text-sm sm:text-base rounded-xl shadow-lg hover:bg-gray-50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+                        className="mt-4 w-full flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-semibold py-2.5 text-xs sm:text-sm rounded-lg transition-colors"
                       >
-                        <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4" />{" "}
+                        <CreditCard className="w-4 h-4 text-slate-700" />
                         Manage Subscription
                       </a>
                     </>
                   )}
                 </div>
               ) : (
-                <div className="relative z-10">
-                  <div className="w-8 h-8 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center mb-3 sm:mb-6 border border-white/20">
-                    <Store className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <h3 className="text-base sm:text-lg font-semibold text-white">
+                      No Active Plan
+                    </h3>
+                    <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                      Inactive
+                    </span>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold mb-1 sm:mb-2">
-                    No Active Plan
-                  </h3>
-                  <p className="text-indigo-200 text-xs sm:text-sm mb-4 sm:mb-6 leading-relaxed">
+                  <p className="text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
                     You do not currently have an active subscription plan.
                   </p>
                   <a
                     href="/dashboard/subscription"
-                    className="block text-center w-full bg-white text-indigo-900 font-bold py-2 sm:py-3 text-sm sm:text-base rounded-xl shadow-lg hover:bg-gray-50 hover:-translate-y-0.5 transition-all duration-300"
+                    className="block text-center w-full bg-white text-slate-900 font-semibold py-2.5 text-xs sm:text-sm rounded-lg hover:bg-slate-100 transition-colors"
                   >
                     Subscribe Now
                   </a>
@@ -1162,37 +1134,36 @@ export default function DashboardOverview() {
             </div>
 
             {/* Store Overview Data */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]">
-              <h2 className="text-sm font-bold text-gray-900 mb-5 uppercase tracking-wider flex items-center gap-2">
-                <Store className="w-4 h-4 text-indigo-500" /> Store Overview
+            <div className="bg-white rounded-xl p-5 sm:p-6 border border-gray-200 shadow-xs">
+              <h2 className="text-xs font-semibold text-gray-500 mb-4 uppercase tracking-wider">
+                Store Overview
               </h2>
 
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {/* Product Stats */}
                 <div>
-                  <div className="flex justify-between items-center text-sm mb-3">
-                    <span className="text-gray-700 font-bold flex items-center gap-2">
-                      <Package className="w-4 h-4 text-purple-500" /> Total
-                      Products
+                  <div className="flex justify-between items-center text-sm mb-2.5">
+                    <span className="text-gray-700 font-medium">
+                      Total Products
                     </span>
-                    <span className="text-gray-900 font-bold bg-purple-50 px-2 py-0.5 rounded-md">
+                    <span className="text-gray-900 font-semibold tabular-nums">
                       {productStats.total}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-green-50/50 rounded-xl p-3 border border-green-100/50 flex flex-col items-center justify-center">
-                      <span className="text-[10px] uppercase font-bold text-green-600 mb-1">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="bg-gray-50 rounded-lg p-3 border border-gray-200 flex flex-col items-center justify-center">
+                      <span className="text-[11px] font-medium text-gray-500 mb-0.5">
                         Active
                       </span>
-                      <span className="text-lg font-black text-green-700">
+                      <span className="text-lg font-bold text-gray-900 tabular-nums">
                         {productStats.active}
                       </span>
                     </div>
-                    <div className="bg-gray-50/50 rounded-xl p-3 border border-gray-100/50 flex flex-col items-center justify-center">
-                      <span className="text-[10px] uppercase font-bold text-gray-500 mb-1">
+                    <div className="bg-gray-50 rounded-lg p-3 border border-gray-200 flex flex-col items-center justify-center">
+                      <span className="text-[11px] font-medium text-gray-500 mb-0.5">
                         Inactive/Draft
                       </span>
-                      <span className="text-lg font-black text-gray-700">
+                      <span className="text-lg font-bold text-gray-700 tabular-nums">
                         {productStats.inactive}
                       </span>
                     </div>
@@ -1203,28 +1174,28 @@ export default function DashboardOverview() {
 
                 {/* Category Stats */}
                 <div>
-                  <div className="flex justify-between items-center text-sm mb-3">
-                    <span className="text-gray-700 font-bold flex items-center gap-2">
-                      <Tag className="w-4 h-4 text-blue-500" /> Total Categories
+                  <div className="flex justify-between items-center text-sm mb-2.5">
+                    <span className="text-gray-700 font-medium">
+                      Total Categories
                     </span>
-                    <span className="text-gray-900 font-bold bg-blue-50 px-2 py-0.5 rounded-md">
+                    <span className="text-gray-900 font-semibold tabular-nums">
                       {categoryStats.total}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-blue-50/50 rounded-xl p-3 border border-blue-100/50 flex flex-col items-center justify-center">
-                      <span className="text-[10px] uppercase font-bold text-blue-600 mb-1">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="bg-gray-50 rounded-lg p-3 border border-gray-200 flex flex-col items-center justify-center">
+                      <span className="text-[11px] font-medium text-gray-500 mb-0.5">
                         Active
                       </span>
-                      <span className="text-lg font-black text-blue-700">
+                      <span className="text-lg font-bold text-gray-900 tabular-nums">
                         {categoryStats.active}
                       </span>
                     </div>
-                    <div className="bg-gray-50/50 rounded-xl p-3 border border-gray-100/50 flex flex-col items-center justify-center">
-                      <span className="text-[10px] uppercase font-bold text-gray-500 mb-1">
+                    <div className="bg-gray-50 rounded-lg p-3 border border-gray-200 flex flex-col items-center justify-center">
+                      <span className="text-[11px] font-medium text-gray-500 mb-0.5">
                         Inactive
                       </span>
-                      <span className="text-lg font-black text-gray-700">
+                      <span className="text-lg font-bold text-gray-700 tabular-nums">
                         {categoryStats.inactive}
                       </span>
                     </div>

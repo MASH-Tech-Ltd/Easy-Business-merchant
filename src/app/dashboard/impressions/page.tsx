@@ -330,96 +330,96 @@ export default function ImpressionsPage() {
       {/* Overview Metric Cards (6 Metrics) */}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
         {/* Total Impressions */}
-        <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs relative overflow-hidden">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-blue-600 flex items-center justify-center">
-              <Eye className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center">
+              <Eye className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-purple-50 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
               Views
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+          <div className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight tabular-nums">
             {(stats.totalImpressions || 0).toLocaleString()}
           </div>
           <div className="text-xs font-medium text-gray-500 mt-1">Total Impressions</div>
         </div>
 
         {/* Total Clicks */}
-        <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs relative overflow-hidden">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-              <MousePointer className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center">
+              <MousePointer className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
               Engagement
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+          <div className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight tabular-nums">
             {(stats.totalClicks || 0).toLocaleString()}
           </div>
           <div className="text-xs font-medium text-gray-500 mt-1">Total Product Clicks</div>
         </div>
 
         {/* Click-Through Rate (CTR) */}
-        <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs relative overflow-hidden">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <ArrowUpRight className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center">
+              <ArrowUpRight className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
               Ratio
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+          <div className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight tabular-nums">
             {stats.ctr || 0}%
           </div>
           <div className="text-xs font-medium text-gray-500 mt-1">Average CTR</div>
         </div>
 
         {/* Total Store Visits */}
-        <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-gray-200 shadow-xs relative overflow-hidden">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-              <Store className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center">
+              <Store className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
               Store Visits
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+          <div className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight tabular-nums">
             {(stats.totalVisits || 0).toLocaleString()}
           </div>
           <div className="text-xs font-medium text-gray-500 mt-1">Total Storefront Visits</div>
         </div>
 
         {/* Unique Visitors */}
-        <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs relative overflow-hidden">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
-              <Users className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center">
+              <Users className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
               Reach
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+          <div className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight tabular-nums">
             {(stats.uniqueVisitors || 0).toLocaleString()}
           </div>
           <div className="text-xs font-medium text-gray-500 mt-1">Unique Store Visitors</div>
         </div>
 
         {/* Total Active Catalog Products */}
-        <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs relative overflow-hidden">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <Package className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 flex items-center justify-center">
+              <Package className="w-4 h-4" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
               Catalog
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+          <div className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight tabular-nums">
             {(stats.totalProducts || 0).toLocaleString()}
           </div>
           <div className="text-xs font-medium text-gray-500 mt-1">Tracked Products</div>

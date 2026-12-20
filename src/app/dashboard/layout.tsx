@@ -63,14 +63,12 @@ const Badge = ({
   type?: "NEW" | "BETA" | "COUNT" | "OPEN";
 }) => (
   <span
-    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ml-auto ${
-      type === "BETA"
-        ? "bg-purple-200 text-purple-800"
-        : type === "NEW"
-          ? "bg-emerald-200 text-emerald-900"
-          : type === "COUNT" || type === "OPEN"
-            ? "bg-red-500 text-white min-w-[20px] text-center"
-            : "bg-blue-600 text-white"
+    className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ml-auto leading-none ${
+      type === "BETA" || type === "NEW"
+        ? "bg-white/10 text-slate-200 border border-white/15"
+        : type === "COUNT" || type === "OPEN"
+          ? "bg-red-500 text-white min-w-[20px] text-center rounded-full px-2"
+          : "bg-blue-600 text-white"
     }`}
   >
     {children}
@@ -1278,19 +1276,17 @@ export default function DashboardLayout({
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <Link
               href="/dashboard/refer-and-earn"
-              className="flex items-center gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 border border-amber-200/90 hover:border-amber-300 shadow-xs hover:shadow-sm transition-all group shrink-0"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200 transition-colors shrink-0"
               title="Referral Points (1 Point = ৳1). Click to visit Refer & Earn."
             >
-              <div className="w-5 h-5 rounded-full bg-amber-400/20 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Coins className="w-3.5 h-3.5 fill-amber-400" />
-              </div>
-              <span className="font-black text-amber-900 text-xs sm:text-sm">
+              <Coins className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+              <span className="font-semibold text-gray-900 text-xs sm:text-sm tabular-nums">
                 {referralPoints !== null ? referralPoints : 0}
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-amber-700/80">
+              <span className="text-[11px] font-medium text-gray-500">
                 Pts
               </span>
-              <span className="hidden md:inline-block text-[10px] font-bold text-amber-700 bg-amber-200/60 px-1.5 py-0.2 rounded-full">
+              <span className="hidden md:inline-block text-[11px] font-medium text-gray-600 border-l border-gray-200 pl-1.5 ml-0.5 tabular-nums">
                 ৳{referralPoints !== null ? referralPoints : 0}
               </span>
             </Link>
