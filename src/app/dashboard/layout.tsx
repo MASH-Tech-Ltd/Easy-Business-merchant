@@ -2,7 +2,7 @@
 
 import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import {
@@ -43,6 +43,7 @@ import {
   Banknote,
   Bell,
   Activity,
+  LogOut,
   Eye,
   ClipboardPlus,
   MessageSquare,
@@ -245,6 +246,31 @@ export default function DashboardLayout({
   const [openTicketsCount, setOpenTicketsCount] = useState(0);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(e.target as Node)
+      ) {
+        setProfileMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProfileMenuOpen(false);
+    };
+    if (profileMenuOpen) {
+      document.addEventListener("mousedown", handleOutside);
+      document.addEventListener("keydown", handleEsc);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [profileMenuOpen]);
+
   const [referralPoints, setReferralPoints] = useState<number | null>(null);
   const [sidebarMenu, setSidebarMenu] = useState<any[] | null>(() => {
     if (typeof window !== "undefined") {
@@ -1308,28 +1334,116 @@ export default function DashboardLayout({
 
             <NotificationBell userId={merchantUser?._id} />
             {merchantUser && (
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="text-sm text-right hidden sm:block">
-                  <div className="font-medium text-gray-900">
-                    {merchantUser.name || "Merchant"}
+              <div className="relative" ref={profileMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setProfileMenuOpen((v) => !v)}
+                  className="flex items-center gap-2 sm:gap-3 rounded-xl p-1 hover:bg-gray-50 transition-colors cursor-pointer text-left"
+                  aria-expanded={profileMenuOpen}
+                  aria-haspopup="menu"
+                >
+                  <div className="text-sm text-right hidden sm:block">
+                    <div className="font-medium text-gray-900">
+                      {merchantUser.name || "Merchant"}
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {merchantUser.email}
+                    </div>
                   </div>
-                  <div className="text-xs text-gray-500">
-                    {merchantUser.email}
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold overflow-hidden border border-gray-200 shrink-0">
+                    {merchantUser.avatar?.secure_url ? (
+                      <img
+                        src={getOptimizedImageUrl(merchantUser.avatar.secure_url, 100)}
+                        alt="Profile"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      (merchantUser.name || merchantUser.email || "M")
+                        .charAt(0)
+                        .toUpperCase()
+                    )}
                   </div>
-                </div>
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-purple-100 text-blue-600 flex items-center justify-center font-bold overflow-hidden border border-blue-200 shrink-0">
-                  {merchantUser.avatar?.secure_url ? (
-                    <img
-                      src={getOptimizedImageUrl(merchantUser.avatar.secure_url, 100)}
-                      alt="Profile"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    (merchantUser.name || merchantUser.email || "M")
-                      .charAt(0)
-                      .toUpperCase()
-                  )}
-                </div>
+                </button>
+
+                {profileMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-[0_12px_36px_-8px_rgba(0,0,0,0.14)] border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+                  >
+                    <div className="px-4 py-2.5">
+                      <div className="text-xs text-gray-400 font-medium">
+                        Profile settings
+                      </div>
+                      <Link
+                        href="/dashboard/profile"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 hover:text-black transition-colors"
+                      >
+                        View profile
+                      </Link>
+                    </div>
+
+                    <div className="border-t border-gray-100 my-1.5" />
+
+                    <div className="px-2 space-y-0.5">
+                      <Link
+                        href="/dashboard/themes"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors"
+                      >
+                        <Palette className="w-4 h-4 text-gray-400 shrink-0" />
+                        <span>Store themes</span>
+                      </Link>
+                      <Link
+                        href="/dashboard/subscription"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors"
+                      >
+                        <CreditCard className="w-4 h-4 text-gray-400 shrink-0" />
+                        <span>Manage subscription</span>
+                      </Link>
+                      <Link
+                        href="/dashboard/refer-and-earn"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors"
+                      >
+                        <Gift className="w-4 h-4 text-gray-400 shrink-0" />
+                        <span>Refer &amp; earn</span>
+                      </Link>
+                      <Link
+                        href="/dashboard/support"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors"
+                      >
+                        <LifeBuoy className="w-4 h-4 text-gray-400 shrink-0" />
+                        <span>Help &amp; support</span>
+                      </Link>
+                    </div>
+
+                    <div className="border-t border-gray-100 my-1.5" />
+
+                    <div className="px-2">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setProfileMenuOpen(false);
+                          try {
+                            await api.post("/auth/logout");
+                          } catch (err) {
+                            console.error("Logout error", err);
+                          }
+                          localStorage.removeItem("merchantUser");
+                          sessionStorage.removeItem("merchantUser");
+                          window.location.href = "/login";
+                        }}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-gray-600 hover:text-red-600 hover:bg-red-50/70 transition-colors cursor-pointer text-left"
+                      >
+                        <LogOut className="w-4 h-4 text-gray-400 shrink-0" />
+                        <span>Log out</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
             <button

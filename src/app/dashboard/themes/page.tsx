@@ -34,6 +34,7 @@ import {
   Check,
   Search,
   X,
+  Info,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { api } from "../../../utils/api";
@@ -339,6 +340,36 @@ const PRELOAD_GOOGLE_FONTS_URL =
 // Global cache for instant UI rendering during client navigation
 let globalThemeCache: any = null;
 
+function parseHexBrightness(hex?: string): number | null {
+  if (typeof hex !== "string") return null;
+  const clean = hex.trim().replace(/^#/, "");
+  let r: number, g: number, b: number;
+  if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+    r = parseInt(clean[0] + clean[0], 16);
+    g = parseInt(clean[1] + clean[1], 16);
+    b = parseInt(clean[2] + clean[2], 16);
+  } else if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+    r = parseInt(clean.slice(0, 2), 16);
+    g = parseInt(clean.slice(2, 4), 16);
+    b = parseInt(clean.slice(4, 6), 16);
+  } else {
+    return null;
+  }
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+
+function getContrastTextColor(bgColor?: string, preferredTextColor?: string): string {
+  const bgL = parseHexBrightness(bgColor) ?? 0.1;
+  const safeContrast = bgL < 0.55 ? "#ffffff" : "#111827";
+  if (preferredTextColor) {
+    const textL = parseHexBrightness(preferredTextColor);
+    if (textL !== null && Math.abs(bgL - textL) >= 0.35) {
+      return preferredTextColor;
+    }
+  }
+  return safeContrast;
+}
+
 function ThemesContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -354,8 +385,85 @@ function ThemesContent() {
   const [savedTheme, setSavedTheme] = useState(
     globalThemeCache?.savedTheme || "design-01",
   );
+  const [infoModal, setInfoModal] = useState<{
+    title: string;
+    description: string;
+    points: string[];
+  } | null>(null);
+
+  const CUSTOMIZATION_INFO: Record<
+    "primary" | "discountBadge" | "addToCart" | "buyNow" | "productText" | "storeTitleFont",
+    { title: string; description: string; points: string[] }
+  > = {
+    primary: {
+      title: "Primary Accent Color (মূল অ্যাকসেন্ট কালার)",
+      description:
+        "এটি আপনার স্টোরের মূল ব্র্যান্ড কালার হিসেবে কাজ করে এবং সব থিমে প্রাইমারি বাটন ও হাইলাইটে ব্যবহৃত হয়।",
+      points: [
+        "কার্ট পেজের 'Proceed to Checkout' বাটন ও অ্যাক্টিভ হাইলাইটে এটি দেখা যাবে।",
+        "ব্যাকগ্রাউন্ড কালারের সাথে টেক্সট কালারও সেট করতে পারবেন; কনট্রাস্ট কম হলে অটোমেটিক সাদা বা কালো টেক্সট সেট হবে।",
+        "অন্য কোনো বাটন বা ব্যাজে আলাদা কালার না দিলে ডিফল্টভাবে এই কালারই ব্যবহৃত হবে।",
+      ],
+    },
+    discountBadge: {
+      title: "Discount Badge Color (ডিসকাউন্ট ব্যাজ কালার)",
+      description:
+        "প্রোডাক্ট কার্ডের উপরে থাকা ডিসকাউন্ট ব্যাজ (যেমন: Save 20%, -20% OFF, Sale) আলাদা কালারে সাজাতে এটি ব্যবহার করুন।",
+      points: [
+        "Primary Accent Color থেকে সম্পূর্ণ আলাদা ব্যাকগ্রাউন্ড ও টেক্সট কালার সেট করা যাবে।",
+        "সবগুলো থিমে (Design 01 থেকে Design 06) রিয়েলটাইম কাজ করবে।",
+        "খালি রাখলে বা Reset করলে Primary Accent Color ব্যবহার হবে।",
+      ],
+    },
+    addToCart: {
+      title: "Add to Cart Button (কার্ট বাটন কালার)",
+      description:
+        "প্রোডাক্ট কার্ড এবং প্রোডাক্ট ডিটেইল পেজের 'Add to Cart' বাটনের কালার আলাদাভাবে পরিবর্তন করার জন্য।",
+      points: [
+        "বাটনের ব্যাকগ্রাউন্ড এবং ভেতরের লেখার টেক্সট কালার দুটোই আলাদা সেট করা যায়।",
+        "বাটনের লেখা পরিবর্তন করতে নিচের 'Add to Cart Button Label' ফিল্ড ব্যবহার করুন।",
+      ],
+    },
+    buyNow: {
+      title: "Buy Now Button (বাই নাউ বাটন কালার)",
+      description:
+        "কাস্টমাররা দ্রুত অর্ডার করার জন্য যে 'Buy Now' বাটনে ক্লিক করে, তার ব্যাকগ্রাউন্ড ও টেক্সট কালার এখান থেকে কাস্টমাইজ করুন।",
+      points: [
+        "আলাদা কালার দিলে সব থিমে Buy Now বাটন সেই রঙে দেখাবে।",
+        "কিছু না দিলে Primary Accent Color (ডিফল্ট কালো) ব্যবহার হবে।",
+      ],
+    },
+    productText: {
+      title: "Product Text Colors (প্রোডাক্ট টাইটেল ও দাম কালার)",
+      description:
+        "স্টোরের প্রতিটি প্রোডাক্ট কার্ড এবং কার্ট পেজে প্রোডাক্টের নাম (Title) এবং দামের (Price) টেক্সট কালার নিয়ন্ত্রণ করে।",
+      points: [
+        "Price Color: প্রোডাক্টের বর্তমান বিক্রয়মূল্যের কালার পরিবর্তন করে।",
+        "Title Color: প্রোডাক্টের নামের কালার পরিবর্তন করে।",
+      ],
+    },
+    storeTitleFont: {
+      title: "Store Title / Brand Font (স্টোরের নাম ও ব্র্যান্ড ফন্ট)",
+      description:
+        "আপনার স্টোরের হেডার এবং ফুটারে ব্র্যান্ডের নাম/লোগো টেক্সট কোন ফন্টে দেখাবে তা এখান থেকে পছন্দ করুন।",
+      points: [
+        "বাংলা ও ইংরেজি উভয় প্রিমিয়াম ফন্ট রয়েছে এবং ড্রপডাউনেই লাইভ প্রিভিউ দেখতে পারবেন।",
+        "শুধুমাত্র স্টোরের নামের স্টাইল সুন্দর করতে এটি কাজ করে।",
+      ],
+    },
+  };
+
   const [primaryColor, setPrimaryColor] = useState(
     globalThemeCache?.primaryColor || "#111827",
+  );
+  const [primaryTextColor, setPrimaryTextColor] = useState(
+    globalThemeCache?.primaryTextColor || "#ffffff",
+  );
+  const [discountBadgeColor, setDiscountBadgeColor] = useState(
+    globalThemeCache?.discountBadgeColor || "",
+  );
+  const [discountBadgeTextColor, setDiscountBadgeTextColor] = useState(
+    globalThemeCache?.discountBadgeTextColor || "",
   );
   const [priceColor, setPriceColor] = useState(
     globalThemeCache?.priceColor || "",
@@ -364,7 +472,12 @@ function ThemesContent() {
     globalThemeCache?.titleColor || "",
   );
   const [buttonColors, setButtonColors] = useState(
-    globalThemeCache?.buttonColors || { addToCart: "", buyNow: "" },
+    globalThemeCache?.buttonColors || {
+      addToCart: "",
+      addToCartText: "",
+      buyNow: "",
+      buyNowText: "",
+    },
   );
   const [discountBadgeStyle, setDiscountBadgeStyle] = useState<
     "save_amount" | "save_percent" | "percent_off" | "sale" | "custom"
@@ -697,12 +810,17 @@ function ThemesContent() {
           setSavedTheme(dbTheme);
         }
         if (themeData.primaryColor) setPrimaryColor(themeData.primaryColor);
+        if (themeData.primaryTextColor !== undefined) setPrimaryTextColor(themeData.primaryTextColor || "#ffffff");
+        if (themeData.discountBadgeColor !== undefined) setDiscountBadgeColor(themeData.discountBadgeColor || "");
+        if (themeData.discountBadgeTextColor !== undefined) setDiscountBadgeTextColor(themeData.discountBadgeTextColor || "");
         if (themeData.priceColor !== undefined) setPriceColor(themeData.priceColor || "");
         if (themeData.titleColor !== undefined) setTitleColor(themeData.titleColor || "");
         if (themeData.buttonColors) {
           setButtonColors({
             addToCart: themeData.buttonColors.addToCart || "",
+            addToCartText: themeData.buttonColors.addToCartText || "",
             buyNow: themeData.buttonColors.buyNow || "",
+            buyNowText: themeData.buttonColors.buyNowText || "",
           });
         }
         if (themeData.discountBadgeStyle) {
@@ -909,9 +1027,20 @@ function ThemesContent() {
     }
   };
 
+  const navigateToErrorTab = (tab: string, sectionId: string) => {
+    setActiveTab(tab);
+    setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 100);
+  };
+
   const handleSaveTheme = async () => {
     // Validate BD phone number in footer contact info
     if (footer.contactInfo.phone && !isValidBDPhone(footer.contactInfo.phone)) {
+      navigateToErrorTab("footer", "footer-section");
       toast.error(
         "Please enter a valid Bangladeshi Phone Number in Footer Settings (e.g. 01XXXXXXXXXX)",
       );
@@ -965,6 +1094,7 @@ function ThemesContent() {
       setBannerErrors(errors);
 
       if (!isValid) {
+        navigateToErrorTab("banner", "banner-section");
         toast.error("Please fix the errors in the Banner Settings.");
         return;
       }
@@ -1002,6 +1132,9 @@ function ThemesContent() {
         JSON.stringify({
           themeId: activeTheme,
           primaryColor,
+          primaryTextColor,
+          discountBadgeColor,
+          discountBadgeTextColor,
           priceColor,
           titleColor,
           buttonColors,
@@ -1048,6 +1181,16 @@ function ThemesContent() {
       console.error("Error saving theme", error);
       const errorMessage =
         error.response?.data?.message || "Failed to save settings";
+      const lower = String(errorMessage).toLowerCase();
+      if (lower.includes("banner")) {
+        navigateToErrorTab("banner", "banner-section");
+      } else if (lower.includes("footer") || lower.includes("phone")) {
+        navigateToErrorTab("footer", "footer-section");
+      } else if (lower.includes("shipping")) {
+        navigateToErrorTab("shipping", "shipping-section");
+      } else if (lower.includes("chat") || lower.includes("whatsapp") || lower.includes("messenger")) {
+        navigateToErrorTab("chat", "chat-section");
+      }
       toast.error(errorMessage);
     } finally {
       setSaving(false);
@@ -1297,151 +1440,390 @@ function ThemesContent() {
                 </div>
               </div>
               <div className="p-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
-                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
-                      <Palette className="w-4 h-4 text-gray-500" /> Primary
-                      Accent Color
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
+                  <div className="bg-gray-50/50 p-3 sm:p-4 rounded-xl border border-gray-100">
+                    <label className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-700 mb-2">
+                      <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500" /> Primary Accent Color
+                      <button
+                        type="button"
+                        onClick={() => setInfoModal(CUSTOMIZATION_INFO.primary)}
+                        className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                        aria-label="Primary Accent Color তথ্য"
+                      >
+                        <Info className="w-3.5 h-3.5" />
+                      </button>
                     </label>
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-gray-200 shadow-sm cursor-pointer group">
-                        <input
-                          type="color"
-                          value={primaryColor}
-                          onChange={(e) => setPrimaryColor(e.target.value)}
-                          className="absolute inset-[-10px] w-20 h-20 cursor-pointer"
-                        />
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-gray-200 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={primaryColor}
+                              onChange={(e) => setPrimaryColor(e.target.value)}
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={primaryColor}
+                            onChange={(e) => setPrimaryColor(e.target.value)}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
                       </div>
-                      <Input
-                        value={primaryColor}
-                        onChange={(e) => setPrimaryColor(e.target.value)}
-                        className="w-32 font-mono uppercase text-center"
-                      />
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Text Color</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-gray-200 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={primaryTextColor || "#ffffff"}
+                              onChange={(e) => setPrimaryTextColor(e.target.value)}
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={primaryTextColor}
+                            onChange={(e) => setPrimaryTextColor(e.target.value)}
+                            placeholder="#FFFFFF"
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-xs text-gray-500 mt-3 font-medium">
-                      Used for primary buttons, active states, and highlights.
+                    <p className="text-[11px] sm:text-xs text-gray-500 mt-2 font-medium">
+                      Used for primary buttons, badges, and highlights.
                     </p>
                   </div>
 
-                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
-                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
-                      <Palette className="w-4 h-4 text-gray-500" /> Add to Cart
-                      Button Color
-                    </label>
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-gray-200 shadow-sm cursor-pointer group">
-                        <input
-                          type="color"
-                          value={buttonColors.addToCart || primaryColor}
-                          onChange={(e) =>
-                            setButtonColors({
-                              ...buttonColors,
-                              addToCart: e.target.value,
-                            })
+                  <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200/80 shadow-2xs">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-800">
+                        <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500" /> Discount Badge Color
+                        <button
+                          type="button"
+                          onClick={() => setInfoModal(CUSTOMIZATION_INFO.discountBadge)}
+                          className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          aria-label="Discount Badge Color তথ্য"
+                        >
+                          <Info className="w-3.5 h-3.5" />
+                        </button>
+                      </label>
+                      {(discountBadgeColor || discountBadgeTextColor) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDiscountBadgeColor("");
+                            setDiscountBadgeTextColor("");
+                          }}
+                          className="text-[10px] font-semibold text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={discountBadgeColor || primaryColor || "#111827"}
+                              onChange={(e) => setDiscountBadgeColor(e.target.value)}
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={discountBadgeColor}
+                            onChange={(e) => setDiscountBadgeColor(e.target.value)}
+                            placeholder={primaryColor || "#111827"}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Text Color</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={discountBadgeTextColor || primaryTextColor || "#ffffff"}
+                              onChange={(e) => setDiscountBadgeTextColor(e.target.value)}
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={discountBadgeTextColor}
+                            onChange={(e) => setDiscountBadgeTextColor(e.target.value)}
+                            placeholder={primaryTextColor || "#FFFFFF"}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                      Separate color for discount/save badges on product cards.
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200/80 shadow-2xs">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-800">
+                        <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500" /> Add to Cart Button
+                        <button
+                          type="button"
+                          onClick={() => setInfoModal(CUSTOMIZATION_INFO.addToCart)}
+                          className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          aria-label="Add to Cart Button তথ্য"
+                        >
+                          <Info className="w-3.5 h-3.5" />
+                        </button>
+                      </label>
+                      {(buttonColors.addToCart || buttonColors.addToCartText) && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setButtonColors((prev: any) => ({
+                              ...prev,
+                              addToCart: "",
+                              addToCartText: "",
+                            }))
                           }
-                          className="absolute inset-[-10px] w-20 h-20 cursor-pointer"
-                        />
-                      </div>
-                      <Input
-                        value={buttonColors.addToCart}
-                        onChange={(e) =>
-                          setButtonColors({
-                            ...buttonColors,
-                            addToCart: e.target.value,
-                          })
-                        }
-                        placeholder={primaryColor}
-                        className="w-32 font-mono uppercase text-center"
-                      />
+                          className="text-[10px] font-semibold text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
                     </div>
-                    <p className="text-xs text-gray-500 mt-3 font-medium">
-                      Optional. Overrides the primary color.
-                    </p>
-                  </div>
-
-                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
-                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
-                      <Palette className="w-4 h-4 text-gray-500" /> Product Price Color
-                    </label>
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-gray-200 shadow-sm cursor-pointer group">
-                        <input
-                          type="color"
-                          value={priceColor || primaryColor}
-                          onChange={(e) => setPriceColor(e.target.value)}
-                          className="absolute inset-[-10px] w-20 h-20 cursor-pointer"
-                        />
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={buttonColors.addToCart || primaryColor}
+                              onChange={(e) =>
+                                setButtonColors({
+                                  ...buttonColors,
+                                  addToCart: e.target.value,
+                                })
+                              }
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={buttonColors.addToCart}
+                            onChange={(e) =>
+                              setButtonColors({
+                                ...buttonColors,
+                                addToCart: e.target.value,
+                              })
+                            }
+                            placeholder={primaryColor}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
                       </div>
-                      <Input
-                        value={priceColor}
-                        onChange={(e) => setPriceColor(e.target.value)}
-                        placeholder={primaryColor}
-                        className="w-32 font-mono uppercase text-center"
-                      />
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Text Color</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={buttonColors.addToCartText || primaryTextColor || "#ffffff"}
+                              onChange={(e) =>
+                                setButtonColors({
+                                  ...buttonColors,
+                                  addToCartText: e.target.value,
+                                })
+                              }
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={buttonColors.addToCartText || ""}
+                            onChange={(e) =>
+                              setButtonColors({
+                                ...buttonColors,
+                                addToCartText: e.target.value,
+                              })
+                            }
+                            placeholder={primaryTextColor || "#FFFFFF"}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-xs text-gray-500 mt-3 font-medium">
+                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
                       Optional. Defaults to primary accent color.
                     </p>
                   </div>
 
-                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
-                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
-                      <Palette className="w-4 h-4 text-gray-500" /> Product Title Color
-                    </label>
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-gray-200 shadow-sm cursor-pointer group">
-                        <input
-                          type="color"
-                          value={titleColor || "#111827"}
-                          onChange={(e) => setTitleColor(e.target.value)}
-                          className="absolute inset-[-10px] w-20 h-20 cursor-pointer"
-                        />
-                      </div>
-                      <Input
-                        value={titleColor}
-                        onChange={(e) => setTitleColor(e.target.value)}
-                        placeholder="#111827"
-                        className="w-32 font-mono uppercase text-center"
-                      />
+                  <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200/80 shadow-2xs">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-800">
+                        <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500" /> Buy Now Button
+                        <button
+                          type="button"
+                          onClick={() => setInfoModal(CUSTOMIZATION_INFO.buyNow)}
+                          className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          aria-label="Buy Now Button তথ্য"
+                        >
+                          <Info className="w-3.5 h-3.5" />
+                        </button>
+                      </label>
+                      {(buttonColors.buyNow || buttonColors.buyNowText) && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setButtonColors((prev: any) => ({
+                              ...prev,
+                              buyNow: "",
+                              buyNowText: "",
+                            }))
+                          }
+                          className="text-[10px] font-semibold text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
                     </div>
-                    <p className="text-xs text-gray-500 mt-3 font-medium">
-                      Optional. Customizes product title text color across all themes.
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={buttonColors.buyNow || primaryColor || "#111827"}
+                              onChange={(e) =>
+                                setButtonColors({
+                                  ...buttonColors,
+                                  buyNow: e.target.value,
+                                })
+                              }
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={buttonColors.buyNow}
+                            onChange={(e) =>
+                              setButtonColors({
+                                ...buttonColors,
+                                buyNow: e.target.value,
+                              })
+                            }
+                            placeholder={primaryColor || "#111827"}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Text Color</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={buttonColors.buyNowText || primaryTextColor || "#ffffff"}
+                              onChange={(e) =>
+                                setButtonColors({
+                                  ...buttonColors,
+                                  buyNowText: e.target.value,
+                                })
+                              }
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={buttonColors.buyNowText || ""}
+                            onChange={(e) =>
+                              setButtonColors({
+                                ...buttonColors,
+                                buyNowText: e.target.value,
+                              })
+                            }
+                            placeholder={primaryTextColor || "#FFFFFF"}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                      Optional. Defaults to primary accent color.
                     </p>
                   </div>
 
-                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
-                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
-                      <Palette className="w-4 h-4 text-gray-500" /> Buy Now
-                      Button Color
-                    </label>
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-gray-200 shadow-sm cursor-pointer group">
-                        <input
-                          type="color"
-                          value={buttonColors.buyNow || "#ef4444"}
-                          onChange={(e) =>
-                            setButtonColors({
-                              ...buttonColors,
-                              buyNow: e.target.value,
-                            })
-                          }
-                          className="absolute inset-[-10px] w-20 h-20 cursor-pointer"
-                        />
-                      </div>
-                      <Input
-                        value={buttonColors.buyNow}
-                        onChange={(e) =>
-                          setButtonColors({
-                            ...buttonColors,
-                            buyNow: e.target.value,
-                          })
-                        }
-                        placeholder="#ef4444"
-                        className="w-32 font-mono uppercase text-center"
-                      />
+                  <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200/80 shadow-2xs">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-800">
+                        <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500" /> Product Text Colors
+                        <button
+                          type="button"
+                          onClick={() => setInfoModal(CUSTOMIZATION_INFO.productText)}
+                          className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          aria-label="Product Text Colors তথ্য"
+                        >
+                          <Info className="w-3.5 h-3.5" />
+                        </button>
+                      </label>
+                      {(priceColor || titleColor) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPriceColor("");
+                            setTitleColor("");
+                          }}
+                          className="text-[10px] font-semibold text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
                     </div>
-                    <p className="text-xs text-gray-500 mt-3 font-medium">
-                      Optional. Defaults to standard red.
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Price Color</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={priceColor || primaryColor}
+                              onChange={(e) => setPriceColor(e.target.value)}
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={priceColor}
+                            onChange={(e) => setPriceColor(e.target.value)}
+                            placeholder={primaryColor}
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Title Color</span>
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                            <input
+                              type="color"
+                              value={titleColor || "#111827"}
+                              onChange={(e) => setTitleColor(e.target.value)}
+                              className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                            />
+                          </div>
+                          <Input
+                            value={titleColor}
+                            onChange={(e) => setTitleColor(e.target.value)}
+                            placeholder="#111827"
+                            className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                      Customize product price and title text colors across all themes.
                     </p>
                   </div>
 
@@ -1613,6 +1995,14 @@ function ThemesContent() {
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <label className="flex items-center gap-2 text-sm font-bold text-gray-700 truncate">
                         <Sparkles className="w-4 h-4 text-blue-600 shrink-0" /> Store Title / Brand Font
+                        <button
+                          type="button"
+                          onClick={() => setInfoModal(CUSTOMIZATION_INFO.storeTitleFont)}
+                          className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer shrink-0"
+                          aria-label="Store Title / Brand Font তথ্য"
+                        >
+                          <Info className="w-3.5 h-3.5" />
+                        </button>
                       </label>
                       {/* Compact live text preview badge right beside label */}
                       <span className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 bg-white border border-gray-200/80 px-2 py-0.5 rounded-md shadow-2xs shrink-0">
@@ -1984,6 +2374,8 @@ function ThemesContent() {
                       </div>
                     </div>
 
+                    {/* Live Previews Grid: Product Card (Left) + Cart & Section Headings (Right) */}
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
                     {/* Compact Product Card Mockup Container (Product Card Size) */}
                     <div className="w-full max-w-sm bg-white rounded-2xl border border-gray-50 shadow-md p-4 sm:p-5 flex flex-col gap-3.5">
                       {/* Product Image & Badges */}
@@ -1993,11 +2385,14 @@ function ThemesContent() {
                           alt="Premium Studio Wireless Headphones"
                           className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                         />
-                        {/* Floating Discount Badge with primaryColor & discountBadgeStyle */}
+                        {/* Floating Discount Badge with discountBadgeColor / primaryColor & discountBadgeStyle */}
                         <span
                           style={{
-                            backgroundColor: primaryColor || "#111827",
-                            color: "#ffffff",
+                            backgroundColor: discountBadgeColor || primaryColor || "#111827",
+                            color: getContrastTextColor(
+                              discountBadgeColor || primaryColor || "#111827",
+                              discountBadgeTextColor || primaryTextColor,
+                            ),
                           }}
                           className="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md shadow-sm tracking-wider"
                         >
@@ -2093,9 +2488,12 @@ function ThemesContent() {
                               buttonColors.addToCart ||
                               primaryColor ||
                               "#111827",
-                            color: "#ffffff",
+                            color: getContrastTextColor(
+                              buttonColors.addToCart || primaryColor || "#111827",
+                              buttonColors.addToCartText || primaryTextColor,
+                            ),
                           }}
-                          className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer text-white"
+                          className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
                         >
                           <ShoppingCart className="w-3.5 h-3.5" />
                           <span>{customLabels.addToCart.trim() || (language === "bn" ? "কার্টে যোগ করুন" : "Add to Cart")}</span>
@@ -2107,10 +2505,14 @@ function ThemesContent() {
                           style={{
                             backgroundColor:
                               buttonColors.buyNow ||
-                              "#ef4444",
-                            color: "#ffffff",
+                              primaryColor ||
+                              "#111827",
+                            color: getContrastTextColor(
+                              buttonColors.buyNow || primaryColor || "#111827",
+                              buttonColors.buyNowText || primaryTextColor,
+                            ),
                           }}
-                          className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer text-white"
+                          className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
                         >
                           <Zap className="w-3.5 h-3.5" />
                           <span>{customLabels.buyNow.trim() || (language === "bn" ? "এখনই কিনুন" : "Buy Now")}</span>
@@ -2142,13 +2544,130 @@ function ThemesContent() {
                             <span
                               className="w-2.5 h-2.5 rounded-full inline-block shadow-2xs border border-black/10"
                               style={{
-                                backgroundColor: buttonColors.buyNow || "#ef4444",
+                                backgroundColor: buttonColors.buyNow || primaryColor || "#111827",
                               }}
                             />
                             Buy
                           </span>
                         </div>
                       </div>
+                    </div>
+
+                    {/* Right Column: Live Storefront Cart & Section Labels Preview */}
+                    <div className="w-full space-y-4">
+                      {/* Section Headings Preview */}
+                      <div className="bg-white rounded-2xl border border-gray-50 shadow-md p-4 sm:p-5 space-y-3">
+                        <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                            Storefront Section Labels Preview
+                          </span>
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                            {language === "bn" ? "বাংলা" : "EN"}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <h4
+                            style={{ fontFamily: `'${fontFamily || "Inter"}', sans-serif` }}
+                            className="text-sm sm:text-base font-bold text-gray-900 truncate"
+                          >
+                            {customLabels.topCategories.trim() || (language === "bn" ? "শীর্ষ ক্যাটাগরি" : "Top Categories")}
+                          </h4>
+                          <span
+                            style={{ color: primaryColor || "#111827" }}
+                            className="text-xs font-semibold shrink-0"
+                          >
+                            {customLabels.seeAllCategories.trim() || (language === "bn" ? "সব ক্যাটাগরি দেখুন" : "See all categories")} →
+                          </span>
+                        </div>
+                        <div className="pt-1 border-t border-gray-50 flex items-center justify-between">
+                          <h4
+                            style={{ fontFamily: `'${fontFamily || "Inter"}', sans-serif` }}
+                            className="text-sm sm:text-base font-bold text-gray-900 truncate"
+                          >
+                            {customLabels.collections.trim() || (language === "bn" ? "কালেকশন" : "Collections")}
+                          </h4>
+                          <span className="text-[11px] text-gray-400">All Themes</span>
+                        </div>
+                      </div>
+
+                      {/* Live Cart & Order Summary Preview */}
+                      <div className="bg-white rounded-2xl border border-gray-50 shadow-md p-4 sm:p-5 space-y-3.5">
+                        <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                            <ShoppingCart className="w-3.5 h-3.5" />
+                            Live Cart & Checkout Preview
+                          </span>
+                          <span className="text-[10px] font-semibold text-emerald-600">
+                            Syncs All Themes
+                          </span>
+                        </div>
+
+                        {/* Sample Cart Item */}
+                        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50/70 border border-gray-100">
+                          <div className="w-12 h-12 rounded-lg bg-white border border-gray-100 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                            <img
+                              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&auto=format&fit=crop&q=80"
+                              alt="Cart item"
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p
+                              style={{ color: titleColor || "#111827" }}
+                              className="text-xs font-semibold truncate"
+                            >
+                              Wireless Headphones Pro
+                            </p>
+                            <p
+                              style={{ color: priceColor || primaryColor || "#111827" }}
+                              className="text-xs font-bold mt-0.5"
+                            >
+                              {currencySymbol || "৳"} 12,500
+                            </p>
+                          </div>
+                          <span className="text-[11px] font-semibold text-gray-500 px-2 py-0.5 bg-white rounded-md border border-gray-200">
+                            x1
+                          </span>
+                        </div>
+
+                        {/* Order Summary Totals */}
+                        <div className="space-y-1.5 text-xs pt-1">
+                          <div className="flex justify-between text-gray-500">
+                            <span>{language === "bn" ? "সাবটোটাল" : "Subtotal"}</span>
+                            <span className="font-semibold text-gray-800">{currencySymbol || "৳"} 12,500</span>
+                          </div>
+                          <div className="flex justify-between text-gray-500">
+                            <span>{language === "bn" ? "ডেলিভারি চার্জ" : "Shipping"}</span>
+                            <span className="font-semibold text-gray-800">{currencySymbol || "৳"} {defaultShippingCost}</span>
+                          </div>
+                          <div className="flex justify-between items-baseline pt-2 border-t border-gray-100">
+                            <span className="font-bold text-gray-900">{language === "bn" ? "সর্বমোট" : "Total"}</span>
+                            <span
+                              style={{ color: priceColor || primaryColor || "#111827" }}
+                              className="text-base font-black"
+                            >
+                              {currencySymbol || "৳"} {(12500 + (Number(defaultShippingCost) || 0)).toLocaleString()}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Proceed to Checkout Button */}
+                        <button
+                          type="button"
+                          style={{
+                            backgroundColor: primaryColor || "#111827",
+                            color: getContrastTextColor(
+                              primaryColor || "#111827",
+                              primaryTextColor,
+                            ),
+                          }}
+                          className="w-full py-2.5 px-4 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <span>{language === "bn" ? "চেকআউট করুন" : "Proceed to Checkout"}</span>
+                          <span>→</span>
+                        </button>
+                      </div>
+                    </div>
                     </div>
                   </div>
                 </div>
@@ -3460,6 +3979,64 @@ function ThemesContent() {
           </button>
         </div>
       </div>
+
+      {/* Bangla Info Modal */}
+      {infoModal && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150"
+          onClick={() => setInfoModal(null)}
+        >
+          <div
+            className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-gray-100 p-5 sm:p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <Info className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-bold text-gray-900 leading-snug">
+                  {infoModal.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInfoModal(null)}
+                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+                aria-label="বন্ধ করুন"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              {infoModal.description}
+            </p>
+
+            <ul className="space-y-2 bg-gray-50 rounded-xl p-3.5 border border-gray-100">
+              {infoModal.points.map((pt, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setInfoModal(null)}
+                className="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-900 text-white hover:bg-gray-800 transition-colors cursor-pointer"
+              >
+                বুঝেছি
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

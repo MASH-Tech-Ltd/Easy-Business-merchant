@@ -219,10 +219,34 @@ export default function ProductsPage() {
 
   const getStatusBadge = (status: string) => {
     switch((status || 'ACTIVE').toUpperCase()) {
-      case 'ACTIVE': return <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-200 capitalize">Active</span>;
-      case 'DRAFT': return <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 border border-gray-200 capitalize">Draft</span>;
-      case 'OUT_OF_STOCK': return <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200 capitalize">Out of Stock</span>;
-      default: return <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 border border-gray-200 capitalize">{status || 'ACTIVE'}</span>;
+      case 'ACTIVE':
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50/90 text-emerald-700 border border-emerald-200/80 capitalize whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            Active
+          </span>
+        );
+      case 'DRAFT':
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
+            Draft
+          </span>
+        );
+      case 'OUT_OF_STOCK':
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50/90 text-rose-700 border border-rose-200/80 capitalize whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+            Out of Stock
+          </span>
+        );
+      default:
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-gray-500" />
+            {status || 'ACTIVE'}
+          </span>
+        );
     }
   };
 
@@ -378,14 +402,14 @@ export default function ProductsPage() {
                 </div>
                 <div className="flex items-center justify-between pt-3 border-t border-gray-100">
                   {getStatusBadge(product.status || 'ACTIVE')}
-                  <div className="flex items-center gap-2">
+                  <div className="inline-flex items-center rounded-lg border border-gray-200/90 bg-white shadow-2xs divide-x divide-gray-200/80 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => handleCopyProductUrl(product)}
-                      className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                      className={`w-9 h-9 flex items-center justify-center transition-colors cursor-pointer ${
                         copiedProductId === product._id
                           ? 'bg-emerald-50 text-emerald-600'
-                          : 'bg-purple-50 text-blue-600 hover:bg-purple-100'
+                          : 'text-gray-500 hover:text-violet-700 hover:bg-violet-50/70'
                       }`}
                       title="Copy Product URL"
                       aria-label={`Copy URL for ${product.title}`}
@@ -395,7 +419,7 @@ export default function ProductsPage() {
                     <button
                       type="button"
                       onClick={() => handleShareProduct(product)}
-                      className="w-8 h-8 flex items-center justify-center bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer"
+                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50/70 transition-colors cursor-pointer"
                       title="Share Product"
                       aria-label={`Share ${product.title}`}
                     >
@@ -403,13 +427,15 @@ export default function ProductsPage() {
                     </button>
                     <Link 
                       href={`/dashboard/products/${product._id}/edit`}
-                      className="w-8 h-8 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-lg transition-colors"
+                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+                      title="Edit Product"
                     >
                       <Edit className="w-4 h-4" />
                     </Link>
                     <button 
                       onClick={() => setDeleteProduct(product)}
-                      className="w-8 h-8 flex items-center justify-center bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 rounded-lg transition-colors"
+                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50/80 transition-colors cursor-pointer"
+                      title="Delete Product"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -428,9 +454,9 @@ export default function ProductsPage() {
               <tr className="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-200">
                 <th className="px-6 py-4 font-bold">Product</th>
                 <th className="px-6 py-4 font-bold">Category</th>
-                <th className="px-6 py-4 font-bold">Impressions</th>
-                <th className="px-6 py-4 font-bold">Clicks</th>
-                <th className="px-6 py-4 font-bold">Sales & Stock</th>
+                <th className="px-4 py-4 font-bold whitespace-nowrap">Impressions</th>
+                <th className="px-4 py-4 font-bold whitespace-nowrap">Clicks</th>
+                <th className="px-4 py-4 font-bold whitespace-nowrap">Sales & Stock</th>
                 <th className="px-6 py-4 font-bold">Price</th>
                 <th className="px-6 py-4 font-bold">Status</th>
                 <th className="px-6 py-4 font-bold text-center">Actions</th>
@@ -487,17 +513,17 @@ export default function ProductsPage() {
                         {product.categoryId?.name || 'Uncategorized'}
                       </span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-4 whitespace-nowrap">
                       <span className="font-semibold text-gray-900 text-sm">
                         {(product.impressionsCount || 0).toLocaleString()}
                       </span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-4 whitespace-nowrap">
                       <span className="font-semibold text-gray-900 text-sm">
                         {(product.clicksCount || 0).toLocaleString()}
                       </span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-4 whitespace-nowrap">
                       <div className="text-sm font-bold text-gray-900">{product.salesCount || 0} Sold</div>
                       <div
                         className={`text-xs mt-0.5 font-medium ${
@@ -511,12 +537,12 @@ export default function ProductsPage() {
                         {stockCount > 0 ? `${stockCount} in stock` : '0 in stock'}
                       </div>
                       {isLowStock && (
-                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-300 whitespace-nowrap">
                           Low Stock Alert
                         </span>
                       )}
                       {stockCount <= 0 && (
-                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-700 border border-red-200">
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-700 border border-red-200 whitespace-nowrap">
                           Out of Stock
                         </span>
                       )}
@@ -530,15 +556,15 @@ export default function ProductsPage() {
                     <td className="px-6 py-4">
                       {getStatusBadge(product.status || 'ACTIVE')}
                     </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center justify-center gap-2">
+                    <td className="px-6 py-4 text-center">
+                      <div className="inline-flex items-center rounded-lg border border-gray-200/90 bg-white shadow-2xs divide-x divide-gray-200/80 overflow-hidden">
                         <button
                           type="button"
                           onClick={() => handleCopyProductUrl(product)}
-                          className={`w-8 h-8 flex items-center justify-center rounded-xl transition-colors tooltip cursor-pointer ${
+                          className={`w-9 h-9 flex items-center justify-center transition-colors tooltip cursor-pointer ${
                             copiedProductId === product._id
                               ? 'bg-emerald-50 text-emerald-600'
-                              : 'bg-purple-50 text-blue-600 hover:bg-purple-100'
+                              : 'text-gray-500 hover:text-violet-700 hover:bg-violet-50/70'
                           }`}
                           title="Copy Product URL"
                           aria-label={`Copy URL for ${product.title}`}
@@ -548,7 +574,7 @@ export default function ProductsPage() {
                         <button
                           type="button"
                           onClick={() => handleShareProduct(product)}
-                          className="w-8 h-8 flex items-center justify-center bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl transition-colors tooltip cursor-pointer"
+                          className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50/70 transition-colors tooltip cursor-pointer"
                           title="Share Product"
                           aria-label={`Share ${product.title}`}
                         >
@@ -556,14 +582,14 @@ export default function ProductsPage() {
                         </button>
                         <Link 
                           href={`/dashboard/products/${product._id}/edit`}
-                          className="w-8 h-8 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-xl transition-colors tooltip"
+                          className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors tooltip"
                           title="Edit Product"
                         >
                           <Edit className="w-4 h-4" />
                         </Link>
                         <button 
                           onClick={() => setDeleteProduct(product)}
-                          className="w-8 h-8 flex items-center justify-center bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 rounded-xl transition-colors tooltip"
+                          className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50/80 transition-colors tooltip cursor-pointer"
                           title="Delete Product"
                         >
                           <Trash2 className="w-4 h-4" />

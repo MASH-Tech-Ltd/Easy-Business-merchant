@@ -401,37 +401,43 @@ export default function OrdersPage() {
     switch (status.toLowerCase()) {
       case "pending":
         return (
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800 border border-yellow-200 capitalize">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50/90 text-amber-700 border border-amber-200/80 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
             Pending
           </span>
         );
       case "confirmed":
         return (
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200 capitalize">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50/90 text-blue-700 border border-blue-200/80 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
             Confirmed
           </span>
         );
       case "shipped":
         return (
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 border border-indigo-200 capitalize">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50/90 text-indigo-700 border border-indigo-200/80 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
             Shipped
           </span>
         );
       case "delivered":
         return (
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-200 capitalize">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50/90 text-emerald-700 border border-emerald-200/80 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             Delivered
           </span>
         );
       case "cancelled":
         return (
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200 capitalize">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50/90 text-rose-700 border border-rose-200/80 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
             Cancelled
           </span>
         );
       default:
         return (
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 border border-gray-200 capitalize">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-gray-500" />
             {status}
           </span>
         );
@@ -601,81 +607,88 @@ export default function OrdersPage() {
                   </div>
                 </div>
 
-                <div className="flex justify-end items-center gap-2 mt-1">
+                <div className="flex justify-end items-center gap-2 mt-1.5 flex-wrap">
                   {order.status === "pending" && (
                     <button
                       onClick={() => handleQuickConfirmOrder(order)}
                       disabled={confirmingOrderId === order._id}
-                      className="px-2.5 h-8 flex items-center gap-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-lg text-xs font-bold transition-colors disabled:opacity-50"
+                      className="px-3 h-9 flex items-center gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700 border border-emerald-600 rounded-lg text-xs font-semibold shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
                       title="Confirm Order"
                     >
                       {confirmingOrderId === order._id ? (
-                        <div className="w-3.5 h-3.5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
                       ) : (
                         <CheckCircle2 className="w-3.5 h-3.5" />
                       )}
                       <span>Confirm</span>
                     </button>
                   )}
-                  <button
-                    onClick={() => handleFraudCheck(order._id)}
-                    disabled={checkingFraud === order._id}
-                    className="w-8 h-8 flex items-center justify-center bg-[#f3e8ff] text-[#9333ea] hover:bg-purple-200 rounded-lg transition-colors disabled:opacity-50"
-                  >
-                    {checkingFraud === order._id ? (
-                      <div className="w-4 h-4 border-2 border-[#9333ea] border-t-transparent rounded-full animate-spin"></div>
-                    ) : (
-                      <ShieldCheck className="w-4 h-4" />
-                    )}
-                  </button>
-                  <button
-                    onClick={() => handleCourierCheck(order)}
-                    disabled={checkingCourier === order._id}
-                    className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors tooltip ${
-                      order.consignmentId
-                        ? "bg-green-100 text-green-600"
-                        : order.status === "pending" || order.status === "cancelled"
-                          ? "bg-gray-100 text-gray-400"
-                          : "bg-[#f0f4ff] text-[#3b82f6] hover:bg-blue-100"
-                    }`}
-                    title={
-                      order.consignmentId
-                        ? "Already forwarded"
-                        : order.status === "pending"
-                          ? "Confirm order before forwarding to courier"
-                          : "Forward to Courier"
-                    }
-                  >
-                    {checkingCourier === order._id ? (
-                      <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-                    ) : (
-                      <Truck className="w-4 h-4" />
-                    )}
-                  </button>
-                  <button
-                    onClick={() => setViewOrder(order)}
-                    className="w-8 h-8 flex items-center justify-center bg-[#f0f4ff] text-[#3b82f6] hover:bg-blue-100 rounded-lg transition-colors"
-                  >
-                    <Eye className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setEditOrder(order)}
-                    className="w-8 h-8 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-lg transition-colors"
-                  >
-                    <Edit className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => order.status === "pending" && setDeleteOrder(order)}
-                    disabled={order.status !== "pending"}
-                    className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors ${
-                      order.status === "pending"
-                        ? "bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 cursor-pointer"
-                        : "bg-gray-100 text-gray-300 cursor-not-allowed"
-                    }`}
-                    title={order.status === "pending" ? "Delete Order" : "Only pending orders can be deleted"}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="inline-flex items-center rounded-lg border border-gray-200/90 bg-white shadow-2xs divide-x divide-gray-200/80 overflow-hidden">
+                    <button
+                      onClick={() => handleFraudCheck(order._id)}
+                      disabled={checkingFraud === order._id}
+                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-violet-700 hover:bg-violet-50/70 transition-colors disabled:opacity-50 cursor-pointer"
+                      title="Check Fraud"
+                    >
+                      {checkingFraud === order._id ? (
+                        <div className="w-3.5 h-3.5 border-2 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
+                      ) : (
+                        <ShieldCheck className="w-4 h-4" />
+                      )}
+                    </button>
+                    <button
+                      onClick={() => handleCourierCheck(order)}
+                      disabled={checkingCourier === order._id}
+                      className={`w-9 h-9 flex items-center justify-center transition-colors cursor-pointer ${
+                        order.consignmentId
+                          ? "text-emerald-600 bg-emerald-50/60 hover:bg-emerald-50"
+                          : order.status === "cancelled"
+                            ? "text-gray-300 bg-gray-50/60 cursor-not-allowed"
+                            : order.status === "pending"
+                              ? "text-amber-600 hover:bg-amber-50/70"
+                              : "text-blue-600 hover:bg-blue-50/70"
+                      }`}
+                      title={
+                        order.consignmentId
+                          ? "Already forwarded"
+                          : order.status === "pending"
+                            ? "Confirm order before forwarding to courier"
+                            : "Forward to Courier"
+                      }
+                    >
+                      {checkingCourier === order._id ? (
+                        <div className="w-3.5 h-3.5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                      ) : (
+                        <Truck className="w-4 h-4" />
+                      )}
+                    </button>
+                    <button
+                      onClick={() => setViewOrder(order)}
+                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50/70 transition-colors cursor-pointer"
+                      title="View Details"
+                    >
+                      <Eye className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setEditOrder(order)}
+                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer"
+                      title="Update Status"
+                    >
+                      <Edit className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => order.status === "pending" && setDeleteOrder(order)}
+                      disabled={order.status !== "pending"}
+                      className={`w-9 h-9 flex items-center justify-center transition-colors ${
+                        order.status === "pending"
+                          ? "text-gray-500 hover:text-red-600 hover:bg-red-50/80 cursor-pointer"
+                          : "text-gray-300 bg-gray-50/60 cursor-not-allowed"
+                      }`}
+                      title={order.status === "pending" ? "Delete Order" : "Only pending orders can be deleted"}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))
@@ -772,20 +785,21 @@ export default function OrdersPage() {
                     <td className="px-6 py-4">
                       {getStatusBadge(order.status)}
                     </td>
-                    <td className="pl-6 pr-10 py-4">
+                    <td className="pl-6 pr-8 py-4">
                       <div className="flex items-center justify-end gap-2">
                         {order.status === "pending" && (
                           <button
                             onClick={() => handleQuickConfirmOrder(order)}
                             disabled={confirmingOrderId === order._id}
-                            className="w-8 h-8 flex items-center justify-center bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-colors tooltip disabled:opacity-50"
+                            className="px-3 h-9 inline-flex items-center gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700 border border-emerald-600 rounded-lg text-xs font-semibold shadow-2xs transition-all tooltip disabled:opacity-50 cursor-pointer"
                             title="Confirm Order (Deduct Stock)"
                           >
                             {confirmingOrderId === order._id ? (
-                              <div className="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+                              <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
                             ) : (
-                              <CheckCircle2 className="w-4 h-4" />
+                              <CheckCircle2 className="w-3.5 h-3.5" />
                             )}
+                            <span>Confirm</span>
                           </button>
                         )}
                         {smsAddonQuota?.hasAddon &&
@@ -796,10 +810,10 @@ export default function OrdersPage() {
                                 sendingSmsOrderId === order._id ||
                                 smsAddonQuota.remaining <= 0
                               }
-                              className={`px-2.5 h-8 flex items-center gap-1 rounded-xl text-[11px] font-bold border transition-colors disabled:opacity-50 cursor-pointer ${
+                              className={`px-2.5 h-8 flex items-center gap-1 rounded-lg text-[11px] font-semibold border transition-colors disabled:opacity-50 cursor-pointer ${
                                 sentSmsOrderIds[order._id]
                                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                  : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border-indigo-200"
+                                  : "bg-slate-50 text-slate-700 hover:bg-slate-900 hover:text-white border-slate-200 hover:border-slate-900"
                               }`}
                               title={
                                 smsAddonQuota.remaining <= 0
@@ -817,76 +831,78 @@ export default function OrdersPage() {
                               </span>
                             </button>
                           )}
-                        <button
-                          onClick={() => handleFraudCheck(order._id)}
-                          disabled={checkingFraud === order._id}
-                          className="w-8 h-8 flex items-center justify-center bg-[#f3e8ff] text-[#9333ea] hover:bg-purple-200 rounded-xl transition-colors tooltip disabled:opacity-50"
-                          title="Check Fraud"
-                        >
-                          {checkingFraud === order._id ? (
-                            <div className="w-4 h-4 border-2 border-[#9333ea] border-t-transparent rounded-full animate-spin"></div>
-                          ) : (
-                            <ShieldCheck className="w-4 h-4" />
-                          )}
-                        </button>
-                        <button
-                          onClick={() => handleCourierCheck(order)}
-                          disabled={checkingCourier === order._id || (!order.consignmentId && order.status === "cancelled")}
-                          className={`w-8 h-8 flex items-center justify-center rounded-xl transition-colors tooltip ${
-                            order.consignmentId && order.status === "cancelled"
-                              ? "bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200"
-                              : order.consignmentId
-                                ? "bg-green-100 text-green-600 hover:bg-green-200"
-                                : order.status === "cancelled"
-                                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                                  : order.status === "pending"
-                                    ? "bg-amber-50 text-amber-600 hover:bg-amber-100 border border-amber-200"
-                                    : "bg-[#f0f4ff] text-[#3b82f6] hover:bg-blue-100"
-                          }`}
-                          title={
-                            order.consignmentId && order.status === "cancelled"
-                              ? `Courier: ${order.courierProvider?.toUpperCase() || "Courier"} (Cancelled)`
-                              : order.consignmentId
-                                ? `Courier: ${order.courierProvider?.toUpperCase() || "Courier"} (Forwarded)`
-                                : order.status === "cancelled"
-                                  ? "Order is cancelled"
-                                  : order.status === "pending"
-                                    ? "Confirm order first before forwarding to courier"
-                                    : "Forward to Courier"
-                          }
-                        >
-                          {checkingCourier === order._id ? (
-                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-                          ) : (
-                            <Truck className="w-4 h-4" />
-                          )}
-                        </button>
-                        <button
-                          onClick={() => setViewOrder(order)}
-                          className="w-8 h-8 flex items-center justify-center bg-[#f0f4ff] text-[#3b82f6] hover:bg-blue-100 rounded-xl transition-colors tooltip"
-                          title="View Details"
-                        >
-                          <Eye className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => setEditOrder(order)}
-                          className="w-8 h-8 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-xl transition-colors tooltip"
-                          title="Update Status"
-                        >
-                          <Edit className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => order.status === "pending" && setDeleteOrder(order)}
-                          disabled={order.status !== "pending"}
-                          className={`w-8 h-8 flex items-center justify-center rounded-xl transition-colors tooltip ${
-                            order.status === "pending"
-                              ? "bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 cursor-pointer"
-                              : "bg-gray-100 text-gray-300 cursor-not-allowed"
-                          }`}
-                          title={order.status === "pending" ? "Delete Order" : "Only pending orders can be deleted"}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="inline-flex items-center rounded-lg border border-gray-200/90 bg-white shadow-2xs divide-x divide-gray-200/80 overflow-hidden">
+                          <button
+                            onClick={() => handleFraudCheck(order._id)}
+                            disabled={checkingFraud === order._id}
+                            className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-violet-700 hover:bg-violet-50/70 transition-colors tooltip disabled:opacity-50 cursor-pointer"
+                            title="Check Fraud"
+                          >
+                            {checkingFraud === order._id ? (
+                              <div className="w-3.5 h-3.5 border-2 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
+                            ) : (
+                              <ShieldCheck className="w-4 h-4" />
+                            )}
+                          </button>
+                          <button
+                            onClick={() => handleCourierCheck(order)}
+                            disabled={checkingCourier === order._id || (!order.consignmentId && order.status === "cancelled")}
+                            className={`w-9 h-9 flex items-center justify-center transition-colors tooltip ${
+                              order.consignmentId && order.status === "cancelled"
+                                ? "text-rose-600 bg-rose-50/70 hover:bg-rose-50 cursor-pointer"
+                                : order.consignmentId
+                                  ? "text-emerald-600 bg-emerald-50/70 hover:bg-emerald-50 cursor-pointer"
+                                  : order.status === "cancelled"
+                                    ? "text-gray-300 bg-gray-50/60 cursor-not-allowed"
+                                    : order.status === "pending"
+                                      ? "text-amber-600 hover:bg-amber-50/70 cursor-pointer"
+                                      : "text-blue-600 hover:bg-blue-50/70 cursor-pointer"
+                            }`}
+                            title={
+                              order.consignmentId && order.status === "cancelled"
+                                ? `Courier: ${order.courierProvider?.toUpperCase() || "Courier"} (Cancelled)`
+                                : order.consignmentId
+                                  ? `Courier: ${order.courierProvider?.toUpperCase() || "Courier"} (Forwarded)`
+                                  : order.status === "cancelled"
+                                    ? "Order is cancelled"
+                                    : order.status === "pending"
+                                      ? "Confirm order first before forwarding to courier"
+                                      : "Forward to Courier"
+                            }
+                          >
+                            {checkingCourier === order._id ? (
+                              <div className="w-3.5 h-3.5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                            ) : (
+                              <Truck className="w-4 h-4" />
+                            )}
+                          </button>
+                          <button
+                            onClick={() => setViewOrder(order)}
+                            className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50/70 transition-colors tooltip cursor-pointer"
+                            title="View Details"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => setEditOrder(order)}
+                            className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors tooltip cursor-pointer"
+                            title="Update Status"
+                          >
+                            <Edit className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => order.status === "pending" && setDeleteOrder(order)}
+                            disabled={order.status !== "pending"}
+                            className={`w-9 h-9 flex items-center justify-center transition-colors tooltip ${
+                              order.status === "pending"
+                                ? "text-gray-500 hover:text-red-600 hover:bg-red-50/80 cursor-pointer"
+                                : "text-gray-300 bg-gray-50/60 cursor-not-allowed"
+                            }`}
+                            title={order.status === "pending" ? "Delete Order" : "Only pending orders can be deleted"}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
                     </td>
                   </tr>
