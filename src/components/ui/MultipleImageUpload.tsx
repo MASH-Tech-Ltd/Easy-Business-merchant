@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ImagePlus, Star, RefreshCw, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
+import { compressImageToWebp } from '@/utils/imageCompressor';
 
 interface MultipleImageUploadProps {
   label?: string;
@@ -74,7 +75,7 @@ export function MultipleImageUpload({
     }
   };
 
-  const handleAddFiles = (newFiles: File[]) => {
+  const handleAddFiles = async (newFiles: File[]) => {
     if (previewUrls.length + newFiles.length > maxFiles) {
       toast.error(`You can only upload a maximum of ${maxFiles} images.`);
       return;
@@ -94,8 +95,12 @@ export function MultipleImageUpload({
 
     if (validFiles.length === 0) return;
 
+    const compressedFiles = await Promise.all(
+      validFiles.map((file) => compressImageToWebp(file)),
+    );
+
     const currentItems = getItems();
-    const newItems = validFiles.map((file) => ({
+    const newItems = compressedFiles.map((file) => ({
       url: URL.createObjectURL(file),
       file,
     }));
@@ -129,7 +134,7 @@ export function MultipleImageUpload({
     }
   };
 
-  const handleReplaceFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleReplaceFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0 || replacingIndex === null) return;
     const file = e.target.files[0];
 
@@ -142,11 +147,12 @@ export function MultipleImageUpload({
       return;
     }
 
+    const compressed = await compressImageToWebp(file);
     const currentItems = getItems();
     if (replacingIndex >= 0 && replacingIndex < currentItems.length) {
       currentItems[replacingIndex] = {
-        url: URL.createObjectURL(file),
-        file,
+        url: URL.createObjectURL(compressed),
+        file: compressed,
       };
       emitChange(currentItems);
       toast.success('Image updated');

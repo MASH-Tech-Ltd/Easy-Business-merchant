@@ -86,6 +86,16 @@ export default function OrdersPage() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [sourceTypeFilter, setSourceTypeFilter] = useState("all");
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const statusParam = params.get("status");
+      if (statusParam) {
+        setStatusFilter(statusParam);
+      }
+    }
+  }, []);
+
   const router = useRouter();
   // Modals
   const [viewOrder, setViewOrder] = useState<Order | null>(null);

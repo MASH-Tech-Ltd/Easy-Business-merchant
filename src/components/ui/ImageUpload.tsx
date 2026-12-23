@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ImagePlus, RefreshCw, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
+import { compressImageToWebp } from '@/utils/imageCompressor';
 
 interface ImageUploadProps {
   label?: string;
@@ -49,7 +50,7 @@ export function ImageUpload({
     }
   };
 
-  const handleFile = (file: File) => {
+  const handleFile = async (file: File) => {
     if (!file.type.startsWith('image/')) {
       toast.error('Selected file is not a valid image.');
       return;
@@ -58,7 +59,8 @@ export function ImageUpload({
       toast.error('Image size must be less than 10MB.');
       return;
     }
-    onChange(file);
+    const compressed = await compressImageToWebp(file);
+    onChange(compressed);
     toast.success('Image selected');
   };
 

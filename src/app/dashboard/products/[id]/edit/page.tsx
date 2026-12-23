@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
 import { MultipleImageUpload } from '@/components/ui/MultipleImageUpload';
+import { UploadProgressModal } from '@/components/ui/UploadProgressModal';
 import { AiAutofillModal, AiAutofillData } from '@/components/products/AiAutofillModal';
 import { mergeAiAutofillIntoForm } from '@/components/products/applyAiAutofill';
 
@@ -126,6 +127,8 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
   const router = useRouter();
   const resolvedParams = use(params);
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [showUploadModal, setShowUploadModal] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [categories, setCategories] = useState<any[]>([]);
@@ -495,6 +498,8 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
     }
 
     setLoading(true);
+    setUploadProgress(0);
+    setShowUploadModal(true);
 
     try {
       const data = new FormData();
@@ -590,9 +595,21 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
         headers: {
           'Content-Type': 'multipart/form-data',
         },
+        onUploadProgress: (progressEvent) => {
+          const total = progressEvent.total || 0;
+          if (total > 0) {
+            const pct = Math.min(99, Math.round((progressEvent.loaded * 100) / total));
+            setUploadProgress(pct);
+          }
+        },
       });
+      setUploadProgress(100);
 
-      toast.success(response.data?.message || 'Product updated successfully!');
+      toast.success(
+        imageFiles.length > 0
+          ? 'Product updated! New images are syncing in the background.'
+          : response.data?.message || 'Product updated successfully!'
+      );
       router.push('/dashboard/products');
     } catch (err: any) {
       const serverErrors: Record<string, string> = {};
@@ -616,6 +633,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
       }
     } finally {
       setLoading(false);
+      setShowUploadModal(false);
     }
   };
 
@@ -1202,6 +1220,12 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
         }}
         />
       )}
+      <UploadProgressModal
+        isOpen={showUploadModal}
+        progress={uploadProgress}
+        title="Updating Product"
+        imageCount={imageFiles.length}
+      />
     </form>
   );
 }

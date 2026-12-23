@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
 import { MultipleImageUpload } from '@/components/ui/MultipleImageUpload';
+import { UploadProgressModal } from '@/components/ui/UploadProgressModal';
 import { api } from '@/utils/api';
 import { saveDraftImages, loadDraftImages, clearDraftImages } from '@/utils/draftStorage';
 import { AiAutofillModal, AiAutofillData } from '@/components/products/AiAutofillModal';
@@ -126,6 +127,8 @@ const PRESET_UNIT_VALUES = [
 export default function AddProductPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [showUploadModal, setShowUploadModal] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [categories, setCategories] = useState<any[]>([]);
@@ -480,6 +483,8 @@ export default function AddProductPage() {
     }
 
     setLoading(true);
+    setUploadProgress(0);
+    setShowUploadModal(true);
 
     try {
       // 1. Check Limits First
@@ -560,9 +565,21 @@ export default function AddProductPage() {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
+        onUploadProgress: (progressEvent) => {
+          const total = progressEvent.total || 0;
+          if (total > 0) {
+            const pct = Math.min(99, Math.round((progressEvent.loaded * 100) / total));
+            setUploadProgress(pct);
+          }
+        },
       });
+      setUploadProgress(100);
 
-      toast.success('Product created successfully!');
+      toast.success(
+        imageFiles.length > 0
+          ? 'Product created! Images are syncing in the background.'
+          : 'Product created successfully!'
+      );
       localStorage.removeItem('draftProduct');
       void clearDraftImages('draftProductImages');
       router.push('/dashboard/products');
@@ -593,6 +610,7 @@ export default function AddProductPage() {
       }
     } finally {
       setLoading(false);
+      setShowUploadModal(false);
     }
   };
 
@@ -1196,6 +1214,12 @@ export default function AddProductPage() {
           setSpecifications(nextSpecifications);
           toast.success('AI product details applied! Please review before saving.');
         }}
+      />
+      <UploadProgressModal
+        isOpen={showUploadModal}
+        progress={uploadProgress}
+        title="Creating Product"
+        imageCount={imageFiles.length}
       />
     </form>
   );

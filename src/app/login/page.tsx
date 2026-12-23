@@ -92,6 +92,7 @@ export default function LoginPage() {
 
       localStorage.setItem("merchantUser", JSON.stringify(user));
       sessionStorage.setItem("merchantUser", JSON.stringify(user));
+      sessionStorage.setItem("showPendingOrderAlert", "1");
       router.push("/dashboard");
     } catch (err: any) {
       setError(err.message);
@@ -124,6 +125,7 @@ export default function LoginPage() {
       }
       localStorage.setItem("merchantUser", JSON.stringify(user));
       sessionStorage.setItem("merchantUser", JSON.stringify(user));
+      sessionStorage.setItem("showPendingOrderAlert", "1");
       router.push("/dashboard");
     } catch (err: any) {
       setError(err.message);

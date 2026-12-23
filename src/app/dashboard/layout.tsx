@@ -54,6 +54,10 @@ import { useSocket } from "@/context/SocketContext";
 import NotificationBell from "@/components/NotificationBell";
 import DemoVideoFloatingButton, { extractYouTubeId } from "@/components/DemoVideoFloatingButton";
 import { PwaSidebarInstallButton, PwaFloatingInstallButton } from "@/components/PwaInstallButton";
+import {
+  PendingOrderAlertModal,
+  PendingOrderPreview,
+} from "@/components/PendingOrderAlertModal";
 import { FaYoutube } from "react-icons/fa";
 
 const Badge = ({
@@ -248,6 +252,9 @@ export default function DashboardLayout({
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement>(null);
+  const [pendingAlertOpen, setPendingAlertOpen] = useState(false);
+  const [pendingOrderCount, setPendingOrderCount] = useState(0);
+  const [pendingOrderPreviews, setPendingOrderPreviews] = useState<PendingOrderPreview[]>([]);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -581,6 +588,32 @@ export default function DashboardLayout({
       }
     }
   }, [router]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const shouldCheck = sessionStorage.getItem("showPendingOrderAlert") === "1";
+    if (!shouldCheck) return;
+    sessionStorage.removeItem("showPendingOrderAlert");
+
+    const checkPendingOrders = async () => {
+      try {
+        const res = await api.get("/orders/my-orders", {
+          params: { page: 1, limit: 3, status: "pending" },
+        });
+        const list: PendingOrderPreview[] = res.data?.data || [];
+        const totalPending = Number(res.data?.meta?.total ?? list.length);
+        if (totalPending > 0) {
+          setPendingOrderCount(totalPending);
+          setPendingOrderPreviews(list);
+          setPendingAlertOpen(true);
+        }
+      } catch (err) {
+        console.error("Failed to check pending orders on login:", err);
+      }
+    };
+
+    checkPendingOrders();
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -1470,6 +1503,17 @@ export default function DashboardLayout({
       </main>
 
       <Toaster position="top-right" />
+
+      <PendingOrderAlertModal
+        isOpen={pendingAlertOpen}
+        pendingCount={pendingOrderCount}
+        recentOrders={pendingOrderPreviews}
+        onClose={() => setPendingAlertOpen(false)}
+        onViewOrders={() => {
+          setPendingAlertOpen(false);
+          router.push("/dashboard/orders?status=pending");
+        }}
+      />
 
       <style jsx global>{`
         .custom-scrollbar::-webkit-scrollbar {

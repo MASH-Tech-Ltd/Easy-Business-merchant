@@ -5,6 +5,7 @@ import { Plus, Search, Edit, Trash2, Package, ChevronLeft, ChevronRight, X, Copy
 import Link from 'next/link';
 import { api } from '@/utils/api';
 import { getMerchantProductThumbnailUrl } from '@/utils/imageOptimizer';
+import { useSocket } from '@/context/SocketContext';
 import toast from 'react-hot-toast';
 
 interface Product {
@@ -86,9 +87,56 @@ export default function ProductsPage() {
   const [deleteProduct, setDeleteProduct] = useState<Product | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  const { socket } = useSocket();
+
   useEffect(() => {
     fetchProducts();
   }, [page, search, categoryId, sortBy, sortOrder]);
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleImagesUpdated = (payload: {
+      productId: string;
+      images: { secure_url: string }[];
+      title?: string;
+    }) => {
+      if (!payload?.productId) return;
+      setProducts((prev) => {
+        const next = prev.map((p) =>
+          p._id === payload.productId ? { ...p, images: payload.images } : p
+        );
+        globalProductsCache = next;
+        return next;
+      });
+      toast.success(
+        payload.title
+          ? `Images synced for "${payload.title}"`
+          : 'Product images synced!',
+        { id: `img-sync-${payload.productId}` }
+      );
+    };
+
+    const handleImagesFailed = (payload: {
+      productId: string;
+      message?: string;
+      title?: string;
+    }) => {
+      toast.error(
+        payload?.message ||
+          `Failed to upload images for ${payload?.title || 'product'}`,
+        { id: `img-sync-err-${payload?.productId || 'unknown'}` }
+      );
+    };
+
+    socket.on('product_images_updated', handleImagesUpdated);
+    socket.on('product_images_upload_failed', handleImagesFailed);
+
+    return () => {
+      socket.off('product_images_updated', handleImagesUpdated);
+      socket.off('product_images_upload_failed', handleImagesFailed);
+    };
+  }, [socket]);
 
   const fetchProducts = async () => {
     if (products.length === 0) setLoading(true);
