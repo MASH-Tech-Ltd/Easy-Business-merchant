@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Globe,
   CheckCircle2,
@@ -15,6 +15,10 @@ import {
   Unlink,
   Wifi,
   X,
+  BookOpen,
+  Copy,
+  Check,
+  Send,
 } from 'lucide-react';
 import { api } from '@/utils/api';
 import toast from 'react-hot-toast';
@@ -332,6 +336,274 @@ function ConnectNoticeModal({
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Detailed DNS Guide Modal
+// ─────────────────────────────────────────────────────────────────────────────
+function DnsGuideModal({
+  onClose,
+  onOpenHelp,
+}: {
+  onClose: () => void;
+  onOpenHelp: () => void;
+}) {
+  const [copiedValue, setCopiedValue] = useState(false);
+
+  const handleCopyTarget = async () => {
+    try {
+      await navigator.clipboard.writeText('merchant.masheco.com');
+      setCopiedValue(true);
+      toast.success('Copied: merchant.masheco.com');
+      setTimeout(() => setCopiedValue(false), 2000);
+    } catch {
+      toast.error('Failed to copy');
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+        {/* Header */}
+        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70 shrink-0">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700">
+              <BookOpen className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900">Custom Domain &amp; DNS Setup Guide</h3>
+              <p className="text-xs text-slate-500">Step-by-step instructions to connect your domain</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="p-5 overflow-y-auto space-y-5 text-sm text-slate-700">
+          {/* Step 1 */}
+          <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+            <p className="font-bold text-slate-900">1. Open your Domain Registrar&apos;s DNS Settings</p>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Log in to your domain provider (such as <strong>Cloudflare</strong>, <strong>Namecheap</strong>, <strong>GoDaddy</strong>, or <strong>Hostinger</strong>) and go to the <strong>DNS Management</strong> / <strong>DNS Records</strong> page for your domain.
+            </p>
+          </div>
+
+          {/* Step 2 */}
+          <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-bold text-slate-900">2. Add the Required DNS Records</p>
+              <button
+                type="button"
+                onClick={handleCopyTarget}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
+              >
+                {copiedValue ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedValue ? 'Copied!' : 'Copy merchant.masheco.com'}
+              </button>
+            </div>
+            <div className="overflow-x-auto border border-slate-200 rounded-lg">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th className="px-3 py-2 font-semibold">Record Type</th>
+                    <th className="px-3 py-2 font-semibold">Host / Name</th>
+                    <th className="px-3 py-2 font-semibold">Value / Target</th>
+                    <th className="px-3 py-2 font-semibold">TTL</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  <tr>
+                    <td className="px-3 py-2.5 font-medium text-slate-900">CNAME / ALIAS</td>
+                    <td className="px-3 py-2.5 font-mono text-slate-800">@</td>
+                    <td className="px-3 py-2.5 font-mono text-slate-800">merchant.masheco.com</td>
+                    <td className="px-3 py-2.5 text-slate-500">Auto</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3 py-2.5 font-medium text-slate-900">CNAME</td>
+                    <td className="px-3 py-2.5 font-mono text-slate-800">www</td>
+                    <td className="px-3 py-2.5 font-mono text-slate-800">merchant.masheco.com</td>
+                    <td className="px-3 py-2.5 text-slate-500">Auto</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              <strong>Important:</strong> Remove any old conflicting <code className="px-1 py-0.5 bg-slate-100 rounded">A</code>, <code className="px-1 py-0.5 bg-slate-100 rounded">AAAA</code>, or <code className="px-1 py-0.5 bg-slate-100 rounded">CNAME</code> records for <code className="px-1 py-0.5 bg-slate-100 rounded">@</code> and <code className="px-1 py-0.5 bg-slate-100 rounded">www</code>.
+            </p>
+          </div>
+
+          {/* Step 3 */}
+          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <p className="font-bold text-slate-900">3. Cloudflare Users (Recommended Settings)</p>
+            <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>Set Proxy status to <strong>DNS Only (Grey Cloud)</strong> while connecting so our system can verify and issue your SSL certificate cleanly.</li>
+              <li>If your registrar does not support CNAME on <code className="px-1 py-0.5 bg-white border border-slate-200 rounded">@</code>, point your domain&apos;s nameservers to Cloudflare (free) which supports root CNAME flattening automatically.</li>
+            </ul>
+          </div>
+
+          {/* Step 4 */}
+          <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
+            <p className="font-bold text-slate-900">4. Connect &amp; Wait for SSL Provisioning</p>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              After saving the DNS records, enter your domain in the <strong>Primary Domain</strong> field and click <strong>Connect Domain</strong>. DNS propagation and automatic SSL issuance usually complete within <strong>5–30 minutes</strong>.
+            </p>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenHelp();
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+          >
+            <LifeBuoy className="w-3.5 h-3.5" /> Still need help? Message Support
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+          >
+            Got it
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Domain Help / Support Message Modal
+// ─────────────────────────────────────────────────────────────────────────────
+function DomainHelpModal({
+  domain,
+  storeSlug,
+  onClose,
+  onSuccess,
+}: {
+  domain: string;
+  storeSlug: string;
+  onClose: () => void;
+  onSuccess: (ticketId?: string) => void;
+}) {
+  const defaultDomainText = domain ? ` (${domain})` : '';
+  const [subject, setSubject] = useState(`Custom Domain Setup Help${defaultDomainText}`);
+  const [message, setMessage] = useState(
+    `Hello Support Team,\n\nI need assistance configuring my custom domain${domain ? `: ${domain}` : ''} for my store (${storeSlug || 'merchant store'}).\n\nIssue details: `
+  );
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!subject.trim() || !message.trim()) {
+      toast.error('Subject and message are required');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await api.post('/support/ticket', {
+        subject: subject.trim(),
+        category: 'Account / Domain',
+        message: message.trim().slice(0, 1000),
+      });
+      toast.success('Support message sent!');
+      onSuccess(res.data?.data?._id);
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || 'Failed to send support message');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700">
+              <LifeBuoy className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900">Get Domain Support</h3>
+              <p className="text-xs text-slate-500">Send a direct message to our support team</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-5 space-y-4">
+          <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+            <span className="text-slate-500 font-medium">Category</span>
+            <span className="font-semibold text-slate-800">Account / Domain</span>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">Subject *</label>
+            <input
+              type="text"
+              required
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 text-sm"
+              placeholder="Brief summary of your domain issue"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700">Message *</label>
+              <span className={`text-xs ${message.length >= 1000 ? 'text-red-500 font-semibold' : 'text-slate-400'}`}>
+                {message.length} / 1000
+              </span>
+            </div>
+            <textarea
+              required
+              maxLength={1000}
+              rows={5}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 text-sm resize-none"
+              placeholder="Tell us your domain registrar (Cloudflare, Namecheap, GoDaddy) and what issue you are facing..."
+            />
+          </div>
+
+          <div className="pt-1 flex items-center justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={submitting}
+              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+              {submitting ? 'Sending...' : 'Send to Support'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
 function isValidDomain(v: string) {
@@ -343,6 +615,7 @@ function isValidDomain(v: string) {
 // ─────────────────────────────────────────────────────────────────────────────
 function DomainContent() {
   useSearchParams();
+  const router = useRouter();
   const [store, setStore]               = useState<any>(globalStoreCache);
   const [pageLoading, setPageLoading]   = useState(!globalStoreCache);
   const [saving, setSaving]             = useState(false);
@@ -354,6 +627,8 @@ function DomainContent() {
   const [errorSlug, setErrorSlug]       = useState('');
   const [showDisconnectModal, setShowDisconnectModal] = useState(false);
   const [connectedNoticeDomain, setConnectedNoticeDomain] = useState<string | null>(null);
+  const [showGuideModal, setShowGuideModal] = useState(false);
+  const [showHelpModal, setShowHelpModal] = useState(false);
 
   const inputHasError = customDomain.length > 0 && !isValidDomain(customDomain);
   const canSubmit     = customDomain.length > 0 && isValidDomain(customDomain) && !saving;
@@ -453,6 +728,23 @@ function DomainContent() {
           onDisconnected={() => { setCustomDomain(''); fetchStoreInfo(); }}
         />
       )}
+      {showGuideModal && (
+        <DnsGuideModal
+          onClose={() => setShowGuideModal(false)}
+          onOpenHelp={() => setShowHelpModal(true)}
+        />
+      )}
+      {showHelpModal && (
+        <DomainHelpModal
+          domain={customDomain.trim() || store?.customDomain || ''}
+          storeSlug={store?.slug || ''}
+          onClose={() => setShowHelpModal(false)}
+          onSuccess={(ticketId) => {
+            setShowHelpModal(false);
+            router.push(ticketId ? `/dashboard/support/${ticketId}` : '/dashboard/support');
+          }}
+        />
+      )}
 
       <div className="p-3 sm:p-6 w-full max-w-[1800px] mx-auto min-h-[calc(100vh-64px)]">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 pt-2 sm:pt-4">
@@ -509,7 +801,7 @@ function DomainContent() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => toast('Support team will contact you shortly!', { icon: '👋' })}
+                        onClick={() => setShowHelpModal(true)}
                         className="bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap w-full sm:w-auto cursor-pointer"
                       >
                         <LifeBuoy className="w-5 h-5 text-gray-500" /> Get Help
@@ -659,7 +951,11 @@ function DomainContent() {
                     </div>
                   ))}
                 </div>
-                <button className="w-full mt-6 flex items-center justify-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer">
+                <button
+                  type="button"
+                  onClick={() => setShowGuideModal(true)}
+                  className="w-full mt-6 flex items-center justify-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
+                >
                   Read Detailed Guide <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

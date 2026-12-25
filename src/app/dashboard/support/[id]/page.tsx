@@ -215,11 +215,11 @@ export default function SupportDetailsPage() {
         {ticket.messages.map((msg: any, idx: number) => {
           const isMerchant = msg.senderType === 'MERCHANT';
           return (
-            <div key={idx} className={`flex ${isMerchant ? 'justify-end' : 'justify-start'}`}>
+            <div key={idx} className={`flex ${isMerchant ? 'justify-start' : 'justify-end'}`}>
               <div className={`max-w-[88%] sm:max-w-[72%] rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 ${
                 isMerchant
-                  ? 'bg-blue-600 text-white rounded-br-xs'
-                  : 'bg-white border border-slate-200 text-slate-800 rounded-bl-xs'
+                  ? 'bg-blue-600 text-white rounded-bl-xs'
+                  : 'bg-white border border-slate-200 text-slate-800 rounded-br-xs'
               }`}>
                 <div className={`text-[10px] sm:text-[11px] font-medium mb-1 flex items-center gap-1.5 ${isMerchant ? 'text-blue-100' : 'text-slate-400'}`}>
                   <span className={`font-semibold ${isMerchant ? 'text-white' : 'text-slate-700'}`}>

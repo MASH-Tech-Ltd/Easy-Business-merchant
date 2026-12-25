@@ -12,7 +12,8 @@ export interface ProductFormFields {
   stock: string;
   sku: string;
   weight: string;
-  [key: string]: string | boolean;
+  unit?: string;
+  [key: string]: string | boolean | undefined;
 }
 
 export interface SpecGroup {
@@ -74,6 +75,14 @@ export function mergeAiAutofillIntoForm<T extends ProductFormFields>(params: {
 
   if (aiData.condition && (overwriteExisting || isBlankForm || !nextFormData.condition)) {
     nextFormData.condition = aiData.condition;
+  }
+
+  // Auto-fill unit and weight from AI if extracted
+  if (aiData.unit && (overwriteExisting || !String(nextFormData.unit || '').trim() || nextFormData.unit === 'pc')) {
+    nextFormData.unit = aiData.unit;
+  }
+  if (aiData.weight && (overwriteExisting || !nextFormData.weight.trim())) {
+    nextFormData.weight = aiData.weight;
   }
 
   // Merchant-entered quick inputs (pricing, stock, SKU, weight)

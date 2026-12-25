@@ -309,8 +309,8 @@ function ProfileContent() {
       setError(msg);
       return;
     }
-    if (formData.details.trim().length > 80) {
-      const msg = `About Store must be 80 characters or less (currently ${formData.details.trim().length} characters).`;
+    if (formData.details.trim().length > 160) {
+      const msg = `About Store must be 160 characters or less (currently ${formData.details.trim().length} characters).`;
       toast.error(msg);
       setError(msg);
       return;
@@ -591,9 +591,9 @@ function ProfileContent() {
                         Storefront Status
                       </h3>
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0 border ${
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider shrink-0 border ${
                           isOnline
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            ? "bg-slate-100 text-slate-700 border-slate-200"
                             : "bg-red-50 text-red-700 border-red-200"
                         }`}
                       >
@@ -776,8 +776,8 @@ function ProfileContent() {
                       onChange={handleChange}
                       placeholder="Short description for customers..."
                       error={
-                        formData.details.trim().length > 80
-                          ? `About Store cannot exceed 80 characters (${formData.details.trim().length}/80).`
+                        formData.details.trim().length > 160
+                          ? `About Store cannot exceed 160 characters (${formData.details.trim().length}/160).`
                           : undefined
                       }
                       spellCheck={false}
@@ -785,16 +785,16 @@ function ProfileContent() {
                     />
                     <div className="flex items-center justify-between gap-2 mt-1 px-0.5 text-[11px]">
                       <span className="text-gray-500">
-                        Max 80 characters (70–80 recommended)
+                        Max 160 characters (150–160 recommended)
                       </span>
                       <span
                         className={`font-semibold tabular-nums ${
-                          formData.details.trim().length > 80
+                          formData.details.trim().length > 160
                             ? "text-red-500"
                             : "text-gray-400"
                         }`}
                       >
-                        {formData.details.trim().length}/80
+                        {formData.details.trim().length}/160
                       </span>
                     </div>
                   </div>
@@ -814,24 +814,18 @@ function ProfileContent() {
           {/* Right Column: Customer Support, Policies & Store Setup */}
           <div className="space-y-4">
             {/* Store Setup & Aesthetic Checklist Card */}
-            <Card id="store-setup-section" className="border border-blue-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
+            <Card id="store-setup-section" className="border border-gray-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
               <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0">
-                    <FiCheckSquare className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+                    <FiCheckSquare className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-xs font-bold text-gray-900 flex items-center gap-1.5 flex-wrap">
                       <span>Store Setup & Checklist</span>
                       {storeSetup && (
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            storeSetup.score === 100
-                              ? "bg-emerald-100 text-emerald-800"
-                              : storeSetup.score >= 70
-                              ? "bg-slate-100 text-slate-700"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
+                          className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700"
                         >
                           {storeSetup.score}% {storeSetup.score === 100 ? "Ready" : "Done"}
                         </span>

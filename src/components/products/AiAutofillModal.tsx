@@ -25,6 +25,8 @@ export interface AiAutofillData {
   suggestedCategoryId?: string | null;
   brand?: string | null;
   condition?: 'New' | 'Refurbished' | 'Used' | null;
+  weight?: string | null;
+  unit?: string | null;
 }
 
 export interface MerchantQuickInputs {
