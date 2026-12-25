@@ -5,7 +5,7 @@ import { HardDrive, Image as ImageIcon, Globe, Loader2, Plus, Minus } from 'luci
 import { api } from '@/utils/api';
 
 const CATEGORY_META: Record<string, { label: string; icon: any; badge: string }> = {
-  storage: { label: 'Image Storage', icon: HardDrive, badge: 'bg-indigo-50 text-indigo-700' },
+  storage: { label: 'Image Storage', icon: HardDrive, badge: 'bg-slate-50 text-slate-700' },
   image_bandwidth: { label: 'Image Bandwidth', icon: ImageIcon, badge: 'bg-emerald-50 text-emerald-700' },
   general_bandwidth: { label: 'General Traffic', icon: Globe, badge: 'bg-blue-50 text-blue-700' },
 };
@@ -140,7 +140,7 @@ export default function ResourceAddonsSection({
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-gray-500">
                       <span>Step: +{a.displayQuantity} {a.displayUnit}</span>
-                      <span className="font-bold text-indigo-700">Price: ৳{totalPrice}</span>
+                      <span className="font-bold text-slate-700">Price: ৳{totalPrice}</span>
                     </div>
                   </div>
                 )}

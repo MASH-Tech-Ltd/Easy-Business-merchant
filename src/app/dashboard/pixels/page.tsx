@@ -19,6 +19,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { SiGoogleanalytics, SiMeta, SiGoogletagmanager } from 'react-icons/si';
+import { FiShield } from 'react-icons/fi';
 import Link from 'next/link';
 import { toast } from 'react-hot-toast';
 import { api } from '@/utils/api';
@@ -486,103 +487,101 @@ export default function TrackingSettingsPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-12">
-      {/* Plan Guard Banner when not eligible */}
-      {!canUseGA4AndPixel && (
-        <div className="bg-amber-50 border border-amber-200/90 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
-              <Lock className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-amber-900">
-                {isTrialPlan ? 'Marketing Integrations Locked on Free Trial' : 'Plan Upgrade Required for Marketing & CAPI'}
-              </h3>
-              <p className="text-xs text-amber-700 mt-0.5">
-                Google Analytics 4, Meta Pixel & Server-Side Conversions API (CAPI) are available on <strong>Standard</strong> and <strong>Premium</strong> plans.
+    <div className="w-full h-full font-sans flex flex-col">
+      <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        {/* Toolbar */}
+        <div className="p-3 sm:p-4 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fcfcfc] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 shrink-0" />
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-base font-semibold text-gray-900">Marketing &amp; Analytics Integrations</h1>
+              <p className="text-xs text-gray-500 truncate">
+                Tracking IDs apply automatically across all storefront themes on your domain and subdomains.
               </p>
             </div>
           </div>
-          <Link
-            href="/dashboard/subscription"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl transition-colors shrink-0 shadow-xs"
-          >
-            Upgrade Plan <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      )}
-
-      {/* Action Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-3.5 sm:p-6 rounded-2xl border border-gray-200/80 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-blue-600 flex-shrink-0">
-            <Activity className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
-          <div>
-            <h1 className="text-base sm:text-xl font-bold text-gray-900 tracking-tight">Marketing & Analytics Integrations</h1>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Tracking IDs configured below will automatically apply to all 5 storefront themes across your domain and subdomains.
-            </p>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={handleTest}
+              disabled={isTesting}
+              className="px-3 sm:px-3.5 py-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 font-medium rounded-lg text-xs sm:text-sm transition-colors flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isTesting ? 'animate-spin' : ''}`} />
+              Test / Verify
+            </button>
+            <button
+              onClick={handleSave}
+              disabled={isSaving}
+              className="px-3.5 sm:px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-xs sm:text-sm transition-colors flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+            >
+              {isSaving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+              Save Changes
+            </button>
           </div>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            onClick={handleTest}
-            disabled={isTesting}
-            className="px-3 sm:px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl text-xs sm:text-sm transition-colors flex items-center gap-1.5 sm:gap-2 disabled:opacity-50 cursor-pointer"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isTesting ? 'animate-spin' : ''}`} />
-            Test / Verify
-          </button>
-          <button
-            onClick={handleSave}
-            disabled={isSaving}
-            className="px-3.5 sm:px-5 py-2 bg-blue-600 hover:bg-[#401ab0] text-white font-medium rounded-xl text-xs sm:text-sm transition-colors flex items-center gap-1.5 sm:gap-2 shadow-sm disabled:opacity-50 cursor-pointer"
-          >
-            {isSaving ? <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <Save className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-            Save Changes
-          </button>
-        </div>
-      </div>
 
-      {/* Provider Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-6">
-        {/* 1. Google Analytics 4 */}
-        <div
-          className={`bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 transition-all ${
-            trackingData.googleAnalytics.enabled
-              ? 'border-amber-300 ring-1 ring-amber-300/25 bg-amber-50/10'
-              : 'border-gray-200/80 hover:border-gray-300'
-          }`}
-        >
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 shrink-0 shadow-xs">
-                <SiGoogleanalytics className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-bold text-gray-900 text-sm sm:text-base">Google Analytics 4 (GA4)</h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                    Standard & Premium
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setTrackingDocModal('ga4')}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded-full transition-colors cursor-pointer"
-                  >
-                    <HelpCircle className="w-3 h-3" /> How to find ID?
-                  </button>
+        <div className="p-3 sm:p-6 space-y-4 sm:space-y-5 flex-1 overflow-y-auto">
+          {/* Plan Guard Banner when not eligible */}
+          {!canUseGA4AndPixel && (
+            <div className="bg-amber-50/70 border border-amber-200 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <Lock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="text-xs sm:text-sm font-semibold text-amber-900">
+                    {isTrialPlan ? 'Marketing Integrations Locked on Free Trial' : 'Plan Upgrade Required for Marketing & CAPI'}
+                  </h3>
+                  <p className="text-xs text-amber-700 mt-0.5">
+                    Google Analytics 4, Meta Pixel &amp; Server-Side Conversions API (CAPI) are available on <strong>Standard</strong> and <strong>Premium</strong> plans.
+                  </p>
                 </div>
-                <p className="text-xs text-gray-500 mt-0.5">Track pageviews, ecommerce activity, and store traffic</p>
               </div>
+              <Link
+                href="/dashboard/subscription"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors shrink-0 self-start sm:self-auto"
+              >
+                Upgrade Plan <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
-            <div className="flex items-center gap-3 sm:gap-4">
-              {getBadge(statuses.googleAnalytics)}
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  className="sr-only peer"
+          )}
+
+          {/* Provider Cards */}
+          <div className="grid grid-cols-1 gap-4">
+            {/* 1. Google Analytics 4 */}
+            <div
+              className={`bg-white rounded-xl border p-4 sm:p-5 space-y-4 transition-colors ${
+                trackingData.googleAnalytics.enabled
+                  ? 'border-blue-300 bg-blue-50/10'
+                  : 'border-slate-200'
+              }`}
+            >
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 shrink-0">
+                    <SiGoogleanalytics className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="font-semibold text-gray-900 text-sm sm:text-base">Google Analytics 4 (GA4)</h3>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                        Standard &amp; Premium
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setTrackingDocModal('ga4')}
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 hover:text-blue-700 cursor-pointer"
+                      >
+                        <HelpCircle className="w-3 h-3" /> How to find ID?
+                      </button>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-0.5">Track pageviews, ecommerce activity, and store traffic</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 sm:gap-4">
+                  {getBadge(statuses.googleAnalytics)}
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="sr-only peer"
                   checked={trackingData.googleAnalytics.enabled}
                   onChange={(e) => {
                     if (!canUseGA4AndPixel) {
@@ -628,7 +627,7 @@ export default function TrackingSettingsPage() {
                 className={`flex-1 px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 ${
                   errors.googleAnalytics
                     ? 'border-red-300 focus:ring-red-200 bg-red-50/20'
-                    : 'border-gray-200 focus:ring-purple-200 bg-gray-50/50'
+                    : 'border-gray-200 focus:ring-slate-200 bg-gray-50/50'
                 }`}
               />
               {trackingData.googleAnalytics.measurementId && (
@@ -659,17 +658,17 @@ export default function TrackingSettingsPage() {
 
         {/* 2. Meta Pixel & Conversions API (CAPI) */}
         <div
-          className={`bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-5 transition-all ${
+          className={`bg-white rounded-xl border p-4 sm:p-5 space-y-5 transition-colors ${
             trackingData.metaPixel.enabled || trackingData.metaPixel.capiEnabled
-              ? 'border-blue-300 ring-1 ring-blue-300/25 bg-blue-50/10'
-              : 'border-gray-200/80 hover:border-gray-300'
+              ? 'border-blue-300 bg-blue-50/10'
+              : 'border-slate-200'
           }`}
         >
           {/* Pixel Top Header */}
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-[#0668E1] shrink-0 shadow-xs">
-                <SiMeta className="w-5 h-5" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 shrink-0">
+                <SiMeta className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -756,7 +755,7 @@ export default function TrackingSettingsPage() {
                   className={`flex-1 px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 ${
                     errors.metaPixel
                       ? 'border-red-300 focus:ring-red-200 bg-red-50/20'
-                      : 'border-gray-200 focus:ring-purple-200 bg-gray-50/50'
+                      : 'border-gray-200 focus:ring-slate-200 bg-gray-50/50'
                   }`}
                 />
                 {trackingData.metaPixel.pixelId && (
@@ -801,7 +800,7 @@ export default function TrackingSettingsPage() {
                     metaPixel: { ...trackingData.metaPixel, graphApiVersion: e.target.value },
                   })
                 }
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-200 bg-gray-50/50"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200 bg-gray-50/50"
               >
                 <option value="v22.0">v22.0 (Latest)</option>
                 <option value="v21.0">v21.0 (Recommended)</option>
@@ -823,7 +822,7 @@ export default function TrackingSettingsPage() {
                   <button
                     type="button"
                     onClick={() => setTrackingDocModal('capi_token')}
-                    className="text-[11px] font-medium text-purple-600 hover:text-purple-800 transition-colors cursor-pointer"
+                    className="text-[11px] font-medium text-slate-600 hover:text-slate-800 transition-colors cursor-pointer"
                   >
                     How to get token?
                   </button>
@@ -928,7 +927,7 @@ export default function TrackingSettingsPage() {
                       },
                     })
                   }
-                  className={`w-full px-4 py-2.5 bg-gray-50/50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-200 ${
+                  className={`w-full px-4 py-2.5 bg-gray-50/50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-slate-200 ${
                     errors.capiAccessToken ? 'border-red-300 bg-red-50/20' : 'border-gray-200'
                   }`}
                 />
@@ -992,7 +991,7 @@ export default function TrackingSettingsPage() {
                       metaPixel: { ...trackingData.metaPixel, testEventCode: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-200 border border-gray-200 bg-gray-50/50"
+                  className="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-slate-200 border border-gray-200 bg-gray-50/50"
                 />
                 <p className="text-[11px] text-gray-400 mt-1">
                   {trackingData.metaPixel.mode === 'test'
@@ -1020,7 +1019,7 @@ export default function TrackingSettingsPage() {
                       key={evt.key}
                       className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${
                         checked
-                          ? 'bg-purple-50/80 border-blue-200 text-blue-600 font-medium'
+                          ? 'bg-slate-50 border-slate-300 text-slate-900 font-medium'
                           : 'bg-white border-gray-200 text-gray-500 hover:border-gray-300'
                       }`}
                     >
@@ -1039,7 +1038,7 @@ export default function TrackingSettingsPage() {
                             },
                           })
                         }
-                        className="rounded border-gray-300 text-blue-600 focus:ring-purple-500 w-3.5 h-3.5"
+                        className="rounded border-gray-300 text-slate-900 focus:ring-slate-500 w-3.5 h-3.5"
                       />
                       <span>{evt.label}</span>
                     </label>
@@ -1169,27 +1168,27 @@ export default function TrackingSettingsPage() {
 
         {/* 3. Google Tag Manager */}
         <div
-          className={`bg-white rounded-2xl border shadow-sm p-4 sm:p-6 space-y-4 transition-all ${
+          className={`bg-white rounded-xl border p-4 sm:p-5 space-y-4 transition-colors ${
             trackingData.googleTagManager.enabled
-              ? 'border-sky-300 ring-1 ring-sky-300/25 bg-sky-50/10'
-              : 'border-gray-200/80 hover:border-gray-300'
+              ? 'border-blue-300 bg-blue-50/10'
+              : 'border-slate-200'
           }`}
         >
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sky-50 border border-sky-200/80 flex items-center justify-center text-sky-600 shrink-0 shadow-xs">
-                <SiGoogletagmanager className="w-5 h-5" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 shrink-0">
+                <SiGoogletagmanager className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-bold text-gray-900 text-sm sm:text-base">Google Tag Manager (GTM)</h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-blue-600 border border-blue-200">
+                  <h3 className="font-semibold text-gray-900 text-sm sm:text-base">Google Tag Manager (GTM)</h3>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
                     Premium Exclusive
                   </span>
                   <button
                     type="button"
                     onClick={() => setTrackingDocModal('gtm')}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded-full transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 hover:text-blue-700 cursor-pointer"
                   >
                     <HelpCircle className="w-3 h-3" /> How to setup?
                   </button>
@@ -1248,7 +1247,7 @@ export default function TrackingSettingsPage() {
                 className={`flex-1 px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 ${
                   errors.googleTagManager
                     ? 'border-red-300 focus:ring-red-200 bg-red-50/20'
-                    : 'border-gray-200 focus:ring-purple-200 bg-gray-50/50'
+                    : 'border-gray-200 focus:ring-slate-200 bg-gray-50/50'
                 }`}
               />
               {trackingData.googleTagManager.containerId && (
@@ -1279,12 +1278,12 @@ export default function TrackingSettingsPage() {
       </div>
 
       {/* Security & Isolation Guarantee Banner */}
-      <div className="p-4 bg-purple-50/50 border border-purple-100 rounded-2xl flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-        <div className="text-xs text-gray-600 space-y-1">
-          <p className="font-semibold text-gray-900">Tenant Isolation & Zero Leakage Guarantee</p>
+      <div className="p-3.5 sm:p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-2.5">
+        <FiShield className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+        <div className="text-xs text-slate-600 space-y-0.5">
+          <p className="font-semibold text-slate-900">Tenant Isolation &amp; Zero Leakage Guarantee</p>
           <p>
-            Your tracking credentials and Meta CAPI Access Tokens are strictly encrypted at rest via AES-256-GCM and bound exclusively to your store account and domain. They will never leak to other stores or to the central SaaS platform. Scripts are automatically initialized dynamically across all 5 themes without requiring manual theme code editing.
+            Your tracking credentials and Meta CAPI Access Tokens are encrypted at rest via AES-256-GCM and bound exclusively to your store account and domain.
           </p>
         </div>
       </div>
@@ -1302,7 +1301,7 @@ export default function TrackingSettingsPage() {
             {/* Modal Header */}
             <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between bg-slate-50/70">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 text-blue-600 flex items-center justify-center shrink-0">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
@@ -1379,8 +1378,8 @@ export default function TrackingSettingsPage() {
               )}
 
               {(trackingDocModal === 'all' || trackingDocModal === 'capi_token') && (
-                <div className="p-4 rounded-xl border border-blue-200 bg-purple-50/40 space-y-2">
-                  <div className="flex items-center gap-2 text-purple-900 font-bold text-sm">
+                <div className="p-4 rounded-xl border border-blue-200 bg-slate-50/40 space-y-2">
+                  <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                     <Lock className="w-4 h-4 text-blue-600" />
                     <h4>How to Generate Meta Conversions API (CAPI) Access Token</h4>
                   </div>
@@ -1388,10 +1387,10 @@ export default function TrackingSettingsPage() {
                     <li>Go to <a href="https://business.facebook.com/events_manager2" target="_blank" rel="noreferrer" className="text-blue-600 underline font-semibold inline-flex items-center gap-1">Meta Events Manager <ExternalLink className="w-3 h-3" /></a> &rarr; select your Pixel / Dataset.</li>
                     <li>Click the <strong>Settings</strong> tab &rarr; scroll down to <strong>Conversions API</strong>.</li>
                     <li>Under <em>Set up manually</em>, click <strong>Generate access token</strong>.</li>
-                    <li>Copy the generated token string (starts with <code className="px-1.5 py-0.5 bg-purple-100/70 text-purple-900 rounded font-mono font-bold">EAAG...</code>).</li>
+                    <li>Copy the generated token string (starts with <code className="px-1.5 py-0.5 bg-slate-100/70 text-slate-900 rounded font-mono font-bold">EAAG...</code>).</li>
                     <li>Paste the token into the <strong>CAPI Access Token</strong> field above, toggle CAPI On, and click <strong>Save Changes</strong>.</li>
                   </ol>
-                  <p className="text-[11px] text-gray-500 bg-white p-2 rounded-lg border border-purple-100 mt-2">
+                  <p className="text-[11px] text-gray-500 bg-white p-2 rounded-lg border border-slate-100 mt-2">
                     🔒 <strong>Security:</strong> The access token is encrypted on the server with AES-256-GCM. It will never be displayed in plain text again.
                   </p>
                 </div>
@@ -1509,7 +1508,7 @@ export default function TrackingSettingsPage() {
               </ul>
               <div className="pt-2.5 mt-2.5 border-t border-slate-200 flex items-center justify-between text-xs">
                 <span className="text-slate-500 font-medium">Unlocked on:</span>
-                <span className="font-bold text-blue-600 bg-purple-50 px-2.5 py-1 rounded-lg border border-blue-200">
+                <span className="font-bold text-blue-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-blue-200">
                   {ineligibleModal.requiredPlan}
                 </span>
               </div>
@@ -1526,7 +1525,7 @@ export default function TrackingSettingsPage() {
               </button>
               <Link
                 href="/dashboard/subscription"
-                className="flex-1 py-3 px-5 text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 rounded-xl transition-colors shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-5 text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 Upgrade Plan
                 <ArrowUpRight className="w-4 h-4" />
@@ -1535,6 +1534,8 @@ export default function TrackingSettingsPage() {
           </div>
         </div>
       )}
+      </div>
+      </div>
     </div>
   );
 }

@@ -169,7 +169,7 @@ const SidebarItem = ({ item, pathname }: { item: any; pathname: string }) => {
                   href={sub.path}
                   className={`flex items-center px-3 py-1.5 rounded-lg text-sm transition-colors ${
                     subActive
-                      ? "bg-gradient-to-r from-blue-600 via-blue-600 to-blue-700 text-white font-medium"
+                      ? "bg-blue-600 text-white font-medium"
                       : "text-slate-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
@@ -1085,7 +1085,7 @@ export default function DashboardLayout({
           ) : (
             <div className="border border-white/10 rounded-xl p-3 bg-white/5 shadow-sm relative overflow-hidden">
               <div className="flex items-center gap-2 mb-1">
-                <div className="w-4 h-4 text-purple-400 flex items-center justify-center">
+                <div className="w-4 h-4 text-slate-400 flex items-center justify-center">
                   <Star className="w-3.5 h-3.5 fill-current" />
                 </div>
                 <span className="font-semibold text-sm text-white truncate">
@@ -1115,7 +1115,7 @@ export default function DashboardLayout({
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden bg-white">
         {banner}
         {storeStatus === "suspended" && (
-          <div className="px-5 py-3 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white flex flex-wrap items-center justify-between gap-3 shadow-md shrink-0 z-30">
+          <div className="px-5 py-3 bg-red-600 text-white flex flex-wrap items-center justify-between gap-3 shrink-0 z-30">
             <div className="flex items-center gap-3">
               <div className="p-1.5 bg-white/20 rounded-lg backdrop-blur-xs shrink-0">
                 <AlertTriangle className="w-5 h-5 text-white" />
@@ -1146,7 +1146,7 @@ export default function DashboardLayout({
           </div>
         )}
         {storeStatus === "pending" && (
-          <div className="px-5 py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white flex flex-wrap items-center justify-between gap-3 shadow-md shrink-0 z-40">
+          <div className="px-5 py-3 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-3 shrink-0 z-40">
             <div className="flex items-center gap-3">
               <div className="p-1.5 bg-white/20 rounded-lg backdrop-blur-xs shrink-0">
                 <Clock className="w-5 h-5 text-white" />
@@ -1166,7 +1166,7 @@ export default function DashboardLayout({
           </div>
         )}
         {storeStatus === "inactive" && (
-          <div className="px-5 py-3 bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white flex flex-wrap items-center justify-between gap-3 shadow-md shrink-0 z-40">
+          <div className="px-5 py-3 bg-amber-600 text-white flex flex-wrap items-center justify-between gap-3 shrink-0 z-40">
             <div className="flex items-center gap-3">
               <div className="p-1.5 bg-white/20 rounded-lg backdrop-blur-xs shrink-0">
                 <AlertCircle className="w-5 h-5 text-white" />

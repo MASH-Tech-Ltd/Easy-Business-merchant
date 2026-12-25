@@ -50,7 +50,7 @@ export function CourierModal({ orderId, configuredProviders = [], providerDetail
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
         <div className="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur z-10">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center text-blue-600">
+            <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-blue-600">
               <Truck className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-gray-900">Forward to Courier</h3>
@@ -83,7 +83,7 @@ export function CourierModal({ orderId, configuredProviders = [], providerDetail
                   className={`flex items-center gap-3 p-3 border rounded-xl transition-colors ${
                     p.isActive === false ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-200' :
                     !isConfiguredAndActive ? 'opacity-50 cursor-not-allowed bg-gray-50 border-gray-200' :
-                    selectedProvider === p.id ? 'border-blue-600 bg-purple-50 cursor-pointer' : 'border-gray-200 hover:border-gray-300 cursor-pointer'
+                    selectedProvider === p.id ? 'border-blue-600 bg-slate-50 cursor-pointer' : 'border-gray-200 hover:border-gray-300 cursor-pointer'
                   }`}
                 >
                   <input 

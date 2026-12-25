@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, Check, X, Star, Zap, ShieldCheck, Clock, Crown, ThumbsUp, Sparkles } from 'lucide-react';
+import { AlertCircle, Check, X, Star, Zap, ShieldCheck, Clock, Crown, ThumbsUp, Award } from 'lucide-react';
 import { api } from '@/utils/api';
 import toast from 'react-hot-toast';
 import { useSocket } from '@/context/SocketContext';
@@ -337,7 +337,7 @@ export default function SubscriptionPage() {
   return (
     <div className="p-3 sm:p-6 w-full max-w-[1800px] mx-auto min-h-[calc(100vh-64px)] bg-[#f8f9fc]">
       <div className="text-center mb-8 sm:mb-12 relative z-10 pt-4 sm:pt-8">
-        <div className="inline-flex items-center justify-center p-2.5 sm:p-3 bg-purple-100 rounded-full mb-4 sm:mb-6">
+        <div className="inline-flex items-center justify-center p-2.5 sm:p-3 bg-slate-100 rounded-full mb-4 sm:mb-6">
           <Crown className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600" />
         </div>
         <h1 className="text-xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600 mb-3 sm:mb-6 tracking-tight px-2">
@@ -379,7 +379,7 @@ export default function SubscriptionPage() {
           <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-green-50 border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 bg-emerald-600 text-white rounded-xl flex items-center justify-center shrink-0 shadow-sm">
-                <Sparkles className="w-6 h-6" />
+                <Award className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -406,7 +406,7 @@ export default function SubscriptionPage() {
       {/* Free Trial Active Banner */}
       {!loading && isTrialActive && (
         <div className="max-w-6xl mx-auto px-4 mb-8">
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Clock className="w-6 h-6 text-amber-600" />
@@ -435,7 +435,7 @@ export default function SubscriptionPage() {
       {/* Upcoming / Scheduled Subscription Banner (e.g. current was cancelled) */}
       {!loading && subscription && subscription.isUpcomingOnly && (
         <div className="max-w-6xl mx-auto px-4 mb-8">
-          <div className="bg-gradient-to-r from-amber-50 via-purple-50 to-blue-50 border border-amber-300 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="bg-amber-50 border border-amber-300 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Clock className="w-6 h-6 text-amber-600" />
@@ -461,7 +461,7 @@ export default function SubscriptionPage() {
               <button
                 onClick={handleActivateEarly}
                 disabled={activatingEarly}
-                className="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50"
+                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
               >
                 <Zap className="w-4 h-4 text-yellow-300" />
                 {activatingEarly ? "Activating..." : "Activate Plan Today (Start Now)"}
@@ -474,7 +474,7 @@ export default function SubscriptionPage() {
       {/* Active Paid Subscription Banner */}
       {!loading && subscription && !subscription.isTrial && subscription.status === 'active' && !subscription.isUpcomingOnly && (
         <div className="max-w-6xl mx-auto px-4 mb-8">
-          <div className="bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border border-blue-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Crown className="w-6 h-6 text-blue-600" />
@@ -488,7 +488,7 @@ export default function SubscriptionPage() {
                     <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Active
                   </span>
                   {subscription.isRenewed && (
-                    <span className="inline-flex items-center gap-1 bg-purple-100 text-blue-600 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-blue-200">
+                    <span className="inline-flex items-center gap-1 bg-slate-100 text-blue-600 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-blue-200">
                       <Check className="w-3 h-3" strokeWidth={3} /> Plan Renewed
                     </span>
                   )}
@@ -499,7 +499,7 @@ export default function SubscriptionPage() {
                   )}
                   {isSubDiscountValid && (
                     <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border border-emerald-200">
-                      <Sparkles className="w-3 h-3" />
+                      <Award className="w-3 h-3" />
                       {subscription.discountApplied?.discountType === 'fixed'
                         ? `৳${subscription.discountApplied?.discountValue || subscription.discountApplied?.discountAmount} ${subscription.discountApplied?.reason || 'Discount'}`
                         : `${subscription.discountApplied?.discountValue}% ${subscription.discountApplied?.reason || 'Referral Discount'}`}
@@ -532,7 +532,7 @@ export default function SubscriptionPage() {
               <div className="text-xs text-gray-400 font-semibold mb-0.5">
                 {subscription.isRenewed ? 'Current Cycle Ends' : 'Renews / Expires'}
               </div>
-              <div className="text-sm font-bold text-purple-900">
+              <div className="text-sm font-bold text-slate-900">
                 {new Date(subscription.endDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
               </div>
               {subscription.isRenewed && (subscription.extendedEndDate || subscription.renewalEndDate) && (
@@ -555,7 +555,7 @@ export default function SubscriptionPage() {
       {/* Expired Subscription Banner */}
       {!loading && isExpired && (
         <div className="max-w-6xl mx-auto px-4 mb-8">
-          <div className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
                 <AlertCircle className="w-6 h-6 text-red-500" />
@@ -652,7 +652,7 @@ export default function SubscriptionPage() {
                           <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Active
                         </span>
                         {subscription?.isRenewed && (
-                          <span className="bg-purple-100 text-blue-600 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full flex items-center gap-1 border border-blue-200 shadow-xs">
+                          <span className="bg-slate-100 text-blue-600 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full flex items-center gap-1 border border-blue-200 shadow-xs">
                             <Check className="w-3 h-3" strokeWidth={3} /> Renewed
                           </span>
                         )}
@@ -696,12 +696,12 @@ export default function SubscriptionPage() {
                               <span className="text-sm sm:text-base font-bold text-gray-400 line-through decoration-red-400 decoration-1">
                                 ৳{regularAnnualPrice.toLocaleString()}
                               </span>
-                              <span className="px-2 py-0.5 rounded-full bg-purple-100 text-blue-600 text-[10px] font-extrabold uppercase tracking-wider border border-blue-200">
+                              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-blue-600 text-[10px] font-extrabold uppercase tracking-wider border border-blue-200">
                                 20% Platform Saver
                               </span>
                               {hasDiscount && (
                                 <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-200 flex items-center gap-1">
-                                  <Sparkles className="w-2.5 h-2.5" />
+                                  <Star className="w-2.5 h-2.5" />
                                   {discountBadgeText}
                                 </span>
                               )}
@@ -712,7 +712,7 @@ export default function SubscriptionPage() {
                                 ৳{pkg.price.toLocaleString()}
                               </span>
                               <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-200 flex items-center gap-1">
-                                <Sparkles className="w-2.5 h-2.5" />
+                                <Star className="w-2.5 h-2.5" />
                                 {discountBadgeText}
                               </span>
                             </div>
@@ -737,7 +737,7 @@ export default function SubscriptionPage() {
                             </div>
                           )}
                           {isYearly && !hasDiscount && (
-                            <div className="mt-2 text-[11px] leading-tight text-purple-800 font-medium bg-purple-50 border border-blue-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1">
+                            <div className="mt-2 text-[11px] leading-tight text-slate-800 font-medium bg-slate-50 border border-blue-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1">
                               <span>Annual Saver (2 Months Free)</span>
                               <span className="font-extrabold text-blue-600 whitespace-nowrap">Save ৳{(regularAnnualPrice - pkg.price).toLocaleString()}</span>
                             </div>
@@ -822,7 +822,7 @@ export default function SubscriptionPage() {
                       <button 
                         onClick={handleActivateEarly}
                         disabled={activatingEarly}
-                        className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white flex items-center justify-center gap-1.5 shadow-sm transition-all disabled:opacity-50"
+                        className="w-full py-2.5 px-4 rounded-lg font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         <Zap className="w-4 h-4 text-yellow-300" />
                         {activatingEarly ? "Activating..." : "Activate Plan Now (Start Today)"}
@@ -837,7 +837,7 @@ export default function SubscriptionPage() {
                     ) : subscription?.isRenewed ? (
                       <button 
                         disabled
-                        className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-purple-50 text-blue-600 border border-blue-200 flex items-center justify-center gap-1.5 cursor-default shadow-xs"
+                        className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-slate-50 text-blue-600 border border-blue-200 flex items-center justify-center gap-1.5 cursor-default shadow-xs"
                       >
                         <Check className="w-4 h-4" strokeWidth={3} /> Plan Renewed (Next Cycle Confirmed)
                       </button>
@@ -883,10 +883,9 @@ export default function SubscriptionPage() {
         <PlanComparisonTable billing={billingCycle} packages={packages} />
       </div>
 
-      {/* Feature Highlight */}
-      <div className="mt-16 bg-gradient-to-br from-slate-900 via-[#1A0B2E] to-slate-900 rounded-[2rem] p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl relative overflow-hidden w-full max-w-5xl mx-auto">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+      {/* Feature Highlight (Hidden)
+      <div className="mt-16 bg-slate-900 rounded-2xl p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-800 relative overflow-hidden w-full max-w-5xl mx-auto">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-slate-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
 
         <div className="max-w-2xl relative z-10">
@@ -910,6 +909,7 @@ export default function SubscriptionPage() {
           </div>
         </div>
       </div>
+      */}
       
       <div className="h-16"></div>
 
@@ -928,7 +928,7 @@ export default function SubscriptionPage() {
                   </svg>
                 </button>
               </div>
-              <div className="w-20 h-20 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Crown className="w-10 h-10 text-blue-600" />
               </div>
               <h2 className="text-2xl font-black text-gray-900 mb-2">Confirm {confirmModal.isRenewal ? 'Renewal' : 'Upgrade'}</h2>
@@ -952,7 +952,7 @@ export default function SubscriptionPage() {
                           <span>12-Month Standard Value:</span>
                           <span className="line-through">৳{regularAnnualPrice.toLocaleString()}</span>
                         </div>
-                        <div className="flex justify-between items-center text-purple-700 font-medium">
+                        <div className="flex justify-between items-center text-slate-700 font-medium">
                           <span>Platform Annual Savings (20%):</span>
                           <span>-৳{(regularAnnualPrice - confirmModal.price).toLocaleString()}</span>
                         </div>
@@ -1005,7 +1005,7 @@ export default function SubscriptionPage() {
                         onClick={() => setActivationType('immediate')}
                         className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-all ${
                           activationType === 'immediate'
-                            ? 'border-blue-600 bg-purple-50/60 shadow-sm'
+                            ? 'border-blue-600 bg-slate-50/60 shadow-sm'
                             : 'border-gray-200 bg-white hover:bg-gray-50'
                         }`}
                       >
@@ -1022,7 +1022,7 @@ export default function SubscriptionPage() {
                             <span className="text-sm font-bold text-gray-900">
                               Instant Upgrade
                             </span>
-                            <span className="text-[10px] font-bold bg-purple-100 text-blue-600 px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] font-bold bg-slate-100 text-blue-600 px-2 py-0.5 rounded-full">
                               Recommended
                             </span>
                           </div>
@@ -1036,7 +1036,7 @@ export default function SubscriptionPage() {
                         onClick={() => setActivationType('queue')}
                         className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-all ${
                           activationType === 'queue'
-                            ? 'border-blue-600 bg-purple-50/60 shadow-sm'
+                            ? 'border-blue-600 bg-slate-50/60 shadow-sm'
                             : 'border-gray-200 bg-white hover:bg-gray-50'
                         }`}
                       >

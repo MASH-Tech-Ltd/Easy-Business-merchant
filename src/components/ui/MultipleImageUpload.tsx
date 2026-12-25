@@ -185,7 +185,7 @@ export function MultipleImageUpload({
           <div
             key={`${url}-${index}`}
             className={`relative aspect-square rounded-xl border-2 overflow-hidden group bg-gray-900 shadow-sm transition-all duration-300 ${
-              index === 0 ? 'border-purple-500 ring-2 ring-purple-100' : 'border-gray-200 hover:border-gray-300'
+              index === 0 ? 'border-slate-500 ring-2 ring-slate-100' : 'border-gray-200 hover:border-gray-300'
             }`}
           >
             <img src={getOptimizedImageUrl(url, 300)} alt={`Banner ${index + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -226,7 +226,7 @@ export function MultipleImageUpload({
                   onClick={() => triggerReplace(index)}
                   className="bg-white/95 hover:bg-white text-gray-900 text-[10px] font-bold px-2 py-1 rounded-lg transition-all hover:scale-105 shadow-md flex items-center gap-0.5"
                 >
-                  <RefreshCw className="w-3 h-3 text-indigo-600" />
+                  <RefreshCw className="w-3 h-3 text-slate-600" />
                   Replace
                 </button>
               </div>
@@ -255,7 +255,7 @@ export function MultipleImageUpload({
                 e.stopPropagation();
                 triggerReplace(index);
               }}
-              className="absolute bottom-1.5 right-1.5 z-30 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-indigo-600 flex items-center justify-center shadow-md transition-all hover:scale-110 group-hover:opacity-0 group-hover:pointer-events-none"
+              className="absolute bottom-1.5 right-1.5 z-30 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-slate-600 flex items-center justify-center shadow-md transition-all hover:scale-110 group-hover:opacity-0 group-hover:pointer-events-none"
             >
               <RefreshCw className="w-3.5 h-3.5" />
             </button>
@@ -267,7 +267,7 @@ export function MultipleImageUpload({
           <div
             className={`relative aspect-square border-2 border-dashed rounded-xl flex flex-col items-center justify-center text-center cursor-pointer p-2 transition-all duration-200 ${
               dragActive
-                ? 'border-blue-600 bg-purple-50/50 scale-[0.99]'
+                ? 'border-blue-600 bg-slate-50/50 scale-[0.99]'
                 : error && previewUrls.length === 0
                 ? 'border-red-300 bg-red-50/30'
                 : 'border-gray-200 bg-gray-50/60 hover:bg-gray-100/80 hover:border-gray-300 hover:shadow-sm'
@@ -296,7 +296,7 @@ export function MultipleImageUpload({
             <p className="text-xs font-bold text-gray-800 px-1 truncate w-full">Add Image</p>
             <p className="text-[10px] text-gray-400 mt-0.5 truncate w-full">JPG, PNG, WebP</p>
             {recommendedRatio && (
-              <span className="mt-1 inline-block text-[10px] font-semibold text-blue-600 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-100 max-w-[95%] truncate">
+              <span className="mt-1 inline-block text-[10px] font-semibold text-blue-600 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100 max-w-[95%] truncate">
                 {recommendedRatio}
               </span>
             )}

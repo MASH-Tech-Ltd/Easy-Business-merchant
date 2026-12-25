@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/utils/api';
 import toast from 'react-hot-toast';
+import { FiFileText, FiClock, FiCheckCircle } from 'react-icons/fi';
 import Link from 'next/link';
 import { 
   FileText, 
@@ -178,8 +179,8 @@ function PaymentHistoryContent() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 pb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-blue-600 text-xs font-bold uppercase tracking-wider mb-2">
-            <FileText className="w-3.5 h-3.5" /> Billing History
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold uppercase tracking-wider mb-2">
+            <FiFileText className="w-3.5 h-3.5" /> Billing History
           </div>
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">My Payment History</h1>
           <p className="text-gray-500 text-sm mt-1">
@@ -190,7 +191,7 @@ function PaymentHistoryContent() {
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/subscription/payment"
-            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2"
           >
             <PlusCircle className="w-4 h-4" /> Make New Payment
           </Link>
@@ -198,26 +199,35 @@ function PaymentHistoryContent() {
       </div>
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-1">
-          <div className="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Submissions</div>
-          <div className="text-2xl font-extrabold text-gray-900">{totalCount}</div>
-          <div className="text-xs text-gray-500 font-medium">Your total payment submissions</div>
-        </div>
-
-        <div className="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 shadow-sm space-y-1">
-          <div className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center justify-between">
-            <span>Pending Verifications</span>
-            {pendingCount > 0 && <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-slate-500">Total Submissions</div>
+            <div className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">{totalCount}</div>
+            <div className="text-xs text-slate-500">Your total payment submissions</div>
           </div>
-          <div className="text-2xl font-extrabold text-amber-900">{pendingCount}</div>
-          <div className="text-xs text-amber-700 font-medium">Under admin review (Editable)</div>
+          <FiFileText className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 shrink-0 mt-0.5" />
         </div>
 
-        <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5 shadow-sm space-y-1">
-          <div className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Approved Payments</div>
-          <div className="text-2xl font-extrabold text-emerald-900">{approvedCount}</div>
-          <div className="text-xs text-emerald-700 font-medium">Verified & activated</div>
+        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-slate-500 flex items-center gap-2">
+              <span>Pending Verifications</span>
+              {pendingCount > 0 && <span className="w-2 h-2 rounded-full bg-amber-500"></span>}
+            </div>
+            <div className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">{pendingCount}</div>
+            <div className="text-xs text-slate-500">Under admin review (Editable)</div>
+          </div>
+          <FiClock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 shrink-0 mt-0.5" />
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-slate-500">Approved Payments</div>
+            <div className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">{approvedCount}</div>
+            <div className="text-xs text-slate-500">Verified &amp; activated</div>
+          </div>
+          <FiCheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 shrink-0 mt-0.5" />
         </div>
       </div>
 
@@ -527,7 +537,7 @@ function PaymentHistoryContent() {
                 <button
                   type="submit"
                   disabled={submittingEdit}
-                  className="px-7 py-2.5 rounded-xl bg-blue-600 hover:bg-[#401a9b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
+                  className="px-7 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
                 >
                   {submittingEdit ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   Save Changes

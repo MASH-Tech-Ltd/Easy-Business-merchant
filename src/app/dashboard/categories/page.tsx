@@ -221,7 +221,7 @@ export default function CategoriesPage() {
             </div>
           ) : categories.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
-              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
+              <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                 <ListTree className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">
@@ -346,7 +346,7 @@ export default function CategoriesPage() {
               ) : categories.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="text-center py-20">
-                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
+                    <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                       <ListTree className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-1">

@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { api } from '@/utils/api';
 import { toast } from 'react-hot-toast';
+import { FiSmartphone, FiAlertCircle, FiCheckCircle, FiLock } from 'react-icons/fi';
 
 export default function SecurityPage() {
   const router = useRouter();
@@ -218,57 +219,57 @@ export default function SecurityPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2.5 border shadow-sm ${
+          <div className={`px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2 border ${
             is2FAEnabled 
-              ? 'bg-emerald-50/80 text-emerald-700 border-emerald-200' 
-              : 'bg-amber-50/80 text-amber-700 border-amber-200'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+              : 'bg-slate-100 text-slate-700 border-slate-200'
           }`}>
-            <span className={`w-2.5 h-2.5 rounded-full ${is2FAEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`}></span>
-            2FA Status: <span className="font-bold">{is2FAEnabled ? 'Protected' : 'Standard'}</span>
+            <span className={`w-2 h-2 rounded-full ${is2FAEnabled ? 'bg-emerald-500' : 'bg-slate-400'}`}></span>
+            2FA Status: <span className="font-semibold">{is2FAEnabled ? 'Protected' : 'Standard'}</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-12">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-12">
         
         {/* ── CARD 1: TWO-FACTOR AUTHENTICATION (2FA) ────────────────────── */}
-        <Card className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl flex flex-col justify-between">
+        <Card className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white flex flex-col justify-between">
           <div>
-            <div className="border-b border-gray-100 bg-gray-50/50 p-6 flex items-center justify-between">
+            <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-emerald-100 text-emerald-600 rounded-xl">
-                  <Smartphone className="w-6 h-6" />
+                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-700 rounded-lg">
+                  <FiSmartphone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900">2FA Authenticator App</h2>
+                  <h2 className="text-base sm:text-lg font-semibold text-gray-900">2FA Authenticator App</h2>
                   <p className="text-xs text-gray-500 font-medium">Time-based One Time Password</p>
                 </div>
               </div>
               {is2FAEnabled ? (
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold rounded-full uppercase tracking-wider">
                   Active
                 </span>
               ) : (
-                <span className="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-bold rounded-full uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold rounded-full uppercase tracking-wider">
                   Off
                 </span>
               )}
             </div>
 
-            <div className="p-6 space-y-6">
-              <div className={`p-4 rounded-xl border text-xs leading-relaxed flex items-start gap-3 ${
-                is2FAEnabled ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900' : 'bg-amber-50/80 border-amber-200 text-amber-900'
+            <div className="p-4 sm:p-6 space-y-5">
+              <div className={`p-3.5 sm:p-4 rounded-lg border text-xs leading-relaxed flex items-start gap-2.5 ${
+                is2FAEnabled ? 'bg-emerald-50/60 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'
               }`}>
                 {is2FAEnabled ? (
-                  <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <FiCheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 ) : (
-                  <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <FiAlertCircle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
                 )}
                 <div>
-                  <p className="font-bold text-sm mb-0.5">
+                  <p className="font-semibold text-sm text-slate-900 mb-0.5">
                     {is2FAEnabled ? 'Your merchant store is protected with 2FA' : 'Two-Factor Authentication is currently disabled'}
                   </p>
-                  <p>
+                  <p className="text-slate-600">
                     {is2FAEnabled
                       ? 'Every time you log in, you will be prompted for a 6-digit verification code from Google Authenticator, Authy, or Microsoft Authenticator.'
                       : 'Protect your merchant business against unauthorized access. Scanning a QR code connects your smartphone to your account.'}
@@ -276,16 +277,16 @@ export default function SecurityPage() {
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <h4 className="text-xs font-bold text-gray-700 uppercase tracking-wider">Recommended Authenticator Apps:</h4>
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-100 text-xs font-semibold text-gray-700">
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider">Recommended Authenticator Apps</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+                  <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-xs font-medium text-slate-700">
                     Google Authenticator
                   </div>
-                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-100 text-xs font-semibold text-gray-700">
+                  <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-xs font-medium text-slate-700">
                     Authy App
                   </div>
-                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-100 text-xs font-semibold text-gray-700">
+                  <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-xs font-medium text-slate-700">
                     MS Authenticator
                   </div>
                 </div>
@@ -293,21 +294,21 @@ export default function SecurityPage() {
             </div>
           </div>
 
-          <div className="p-6 pt-0 border-t border-gray-100 bg-gray-50/30">
+          <div className="p-4 sm:p-6 pt-4 border-t border-gray-100 bg-gray-50/40">
             {is2FAEnabled ? (
               <button
                 type="button"
                 onClick={() => setIsDisable2FAModalOpen(true)}
-                className="w-full py-3 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-sm font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2"
+                className="w-full py-2.5 bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Lock className="w-4 h-4" /> Turn Off 2FA Authenticator
+                <FiLock className="w-4 h-4" /> Turn Off 2FA Authenticator
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleStart2FASetup}
                 disabled={is2FALoading}
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2"
+                className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 {is2FALoading ? (
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
@@ -322,10 +323,10 @@ export default function SecurityPage() {
         </Card>
 
         {/* ── CARD 2: UPDATE PASSWORD WITH OLD PASSWORD ────────────────── */}
-        <Card className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl">
-          <div className="border-b border-gray-100 bg-gray-50/50 p-6 flex items-center gap-3">
-            <div className="p-2.5 bg-indigo-100 text-indigo-600 rounded-xl">
-              <Key className="w-6 h-6" />
+        <Card className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white">
+          <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center gap-3">
+            <div className="p-2 bg-slate-100 border border-slate-200 text-slate-700 rounded-lg">
+              <Key className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-gray-900">Change Password</h2>
@@ -349,7 +350,7 @@ export default function SecurityPage() {
                     if (fieldErrors.oldPassword) setFieldErrors(prev => ({ ...prev, oldPassword: undefined }));
                   }}
                   placeholder="Enter current password"
-                  className={`w-full px-4 py-2.5 rounded-xl text-gray-900 text-sm focus:ring-2 focus:ring-indigo-500 transition-all outline-none pr-10 ${
+                  className={`w-full px-4 py-2.5 rounded-xl text-gray-900 text-sm focus:ring-2 focus:ring-slate-500 transition-all outline-none pr-10 ${
                     fieldErrors.oldPassword ? 'border-2 border-red-400 bg-red-50/20' : 'bg-gray-50 border border-gray-200 focus:bg-white'
                   }`}
                 />
@@ -381,7 +382,7 @@ export default function SecurityPage() {
                     if (fieldErrors.newPassword) setFieldErrors(prev => ({ ...prev, newPassword: undefined }));
                   }}
                   placeholder="Enter new strong password"
-                  className={`w-full px-4 py-2.5 rounded-xl text-gray-900 text-sm focus:ring-2 focus:ring-indigo-500 transition-all outline-none pr-10 ${
+                  className={`w-full px-4 py-2.5 rounded-xl text-gray-900 text-sm focus:ring-2 focus:ring-slate-500 transition-all outline-none pr-10 ${
                     fieldErrors.newPassword ? 'border-2 border-red-400 bg-red-50/20' : 'bg-gray-50 border border-gray-200 focus:bg-white'
                   }`}
                 />
@@ -440,7 +441,7 @@ export default function SecurityPage() {
                     if (fieldErrors.confirmPassword) setFieldErrors(prev => ({ ...prev, confirmPassword: undefined }));
                   }}
                   placeholder="Re-enter new password"
-                  className={`w-full px-4 py-2.5 rounded-xl text-gray-900 text-sm focus:ring-2 focus:ring-indigo-500 transition-all outline-none pr-10 ${
+                  className={`w-full px-4 py-2.5 rounded-xl text-gray-900 text-sm focus:ring-2 focus:ring-slate-500 transition-all outline-none pr-10 ${
                     fieldErrors.confirmPassword ? 'border-2 border-red-400 bg-red-50/20' : 'bg-gray-50 border border-gray-200 focus:bg-white'
                   }`}
                 />

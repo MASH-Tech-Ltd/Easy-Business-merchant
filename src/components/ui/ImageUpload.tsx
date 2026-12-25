@@ -98,7 +98,7 @@ export function ImageUpload({
       
       {previewUrl ? (
         <div 
-          className="relative w-full max-w-[320px] mx-auto aspect-square rounded-2xl border-2 border-purple-500/80 ring-2 ring-purple-100 overflow-hidden group bg-gray-900 shadow-md transition-all duration-300"
+          className="relative w-full max-w-[320px] mx-auto aspect-square rounded-2xl border-2 border-slate-500/80 ring-2 ring-slate-100 overflow-hidden group bg-gray-900 shadow-md transition-all duration-300"
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
           onDragOver={handleDrag}
@@ -139,7 +139,7 @@ export function ImageUpload({
               onClick={handleTriggerReplace}
               className="bg-white/95 hover:bg-white text-gray-900 text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all hover:scale-105 active:scale-95 shadow-lg flex items-center gap-1.5 border border-white/60"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-indigo-600" />
+              <RefreshCw className="w-3.5 h-3.5 text-slate-600" />
               Replace
             </button>
           </div>
@@ -148,10 +148,10 @@ export function ImageUpload({
         <div 
           className={`relative w-full max-w-[320px] mx-auto aspect-square border-2 border-dashed rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer p-6 transition-all duration-200 ${
             dragActive 
-              ? 'border-blue-600 bg-purple-50/60 scale-[0.99]' 
+              ? 'border-blue-600 bg-slate-50/60 scale-[0.99]' 
               : error 
               ? 'border-red-400 bg-red-50/40' 
-              : 'border-gray-300 bg-gray-50/60 hover:bg-purple-50/30 hover:border-purple-300 hover:shadow-sm'
+              : 'border-gray-300 bg-gray-50/60 hover:bg-slate-50/30 hover:border-slate-300 hover:shadow-sm'
           }`}
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
@@ -169,7 +169,7 @@ export function ImageUpload({
             or click to browse files
           </p>
           {hint && (
-            <span className="inline-block text-[11px] font-semibold text-blue-600 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-100 mb-3">
+            <span className="inline-block text-[11px] font-semibold text-blue-600 bg-slate-50 px-2.5 py-0.5 rounded-full border border-slate-100 mb-3">
               {hint}
             </span>
           )}

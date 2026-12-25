@@ -156,13 +156,13 @@ export default function PaymentMethodsPage() {
   }
 
   return (
-    <div className="p-3 sm:p-6 w-full max-w-[1000px] mx-auto min-h-[calc(100vh-64px)]">
-      <div className="mb-6 flex justify-end">
+    <div className="p-3 sm:p-6 w-full min-h-[calc(100vh-64px)]">
+      <div className="mb-4 sm:mb-6 flex justify-end">
         <button
           onClick={handleAddMethod}
-          className="bg-white border-2 border-blue-600 text-blue-600 hover:bg-purple-50 px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-2 shadow-sm"
+          className="bg-white border border-gray-300 text-gray-800 hover:bg-gray-50 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
         >
-          <Plus className="w-5 h-5" /> Add Method
+          <Plus className="w-4 h-4" /> Add Method
         </button>
       </div>
 
@@ -185,7 +185,7 @@ export default function PaymentMethodsPage() {
         ) : (
           <div className="space-y-4">
             {methods.map((method, index) => (
-              <div key={method.id} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] relative group transition-all hover:border-blue-200">
+              <div key={method.id} className="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 relative group transition-colors hover:border-slate-300">
                 <div className="absolute top-4 right-4 flex items-center gap-3 z-10">
                   <label className="flex items-center gap-2 cursor-pointer z-10">
                     <span className="text-sm font-medium text-gray-600">Active</span>
@@ -205,11 +205,11 @@ export default function PaymentMethodsPage() {
                   </button>
                 </div>
                 
-                <div className="flex items-center gap-3 mb-6 pr-32">
-                  <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg">
+                <div className="flex items-center gap-3 mb-5 pr-28">
+                  <div className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm">
                     {index + 1}
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900">Payment Account</h3>
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900">Payment Account</h3>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">

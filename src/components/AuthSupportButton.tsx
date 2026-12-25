@@ -11,7 +11,7 @@ export default function AuthSupportButton() {
         href="https://www.masheco.com/landing/contact"
         target="_self"
         rel="noopener noreferrer"
-        className="group flex items-center gap-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-medium px-4 py-3 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200"
+        className="group flex items-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white font-medium px-4 py-3 rounded-full shadow-lg transition-colors cursor-pointer"
         title="Need help or facing login issues? Contact Support"
       >
         <Headphones className="w-5 h-5 transition-transform group-hover:rotate-12" />

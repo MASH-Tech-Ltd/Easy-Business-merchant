@@ -409,7 +409,7 @@ export default function ProductsPage() {
             </div>
           ) : products.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
-              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
+              <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                 <Package className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">No products found</h3>
@@ -477,7 +477,7 @@ export default function ProductsPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2 pt-2 border-t border-gray-100 text-xs">
-                      <span className="bg-purple-50 text-blue-600 font-semibold px-2 py-0.5 rounded">
+                      <span className="bg-slate-50 text-blue-600 font-semibold px-2 py-0.5 rounded">
                         {(product.impressionsCount || 0).toLocaleString()} Impressions
                       </span>
                       <span className="bg-blue-50 text-blue-600 font-semibold px-2 py-0.5 rounded">
@@ -495,7 +495,7 @@ export default function ProductsPage() {
                       className={`w-9 h-9 flex items-center justify-center transition-colors cursor-pointer ${
                         copiedProductId === product._id
                           ? 'bg-emerald-50 text-emerald-600'
-                          : 'text-gray-500 hover:text-violet-700 hover:bg-violet-50/70'
+                          : 'text-gray-500 hover:text-slate-700 hover:bg-slate-50/70'
                       }`}
                       title="Copy Product URL"
                       aria-label={`Copy URL for ${product.title}`}
@@ -559,7 +559,7 @@ export default function ProductsPage() {
               ) : products.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="text-center py-20">
-                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
+                    <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                       <Package className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-1">No products found</h3>
@@ -650,7 +650,7 @@ export default function ProductsPage() {
                           className={`w-9 h-9 flex items-center justify-center transition-colors tooltip cursor-pointer ${
                             copiedProductId === product._id
                               ? 'bg-emerald-50 text-emerald-600'
-                              : 'text-gray-500 hover:text-violet-700 hover:bg-violet-50/70'
+                              : 'text-gray-500 hover:text-slate-700 hover:bg-slate-50/70'
                           }`}
                           title="Copy Product URL"
                           aria-label={`Copy URL for ${product.title}`}

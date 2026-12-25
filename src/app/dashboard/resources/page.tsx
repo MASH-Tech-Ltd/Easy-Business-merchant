@@ -8,6 +8,7 @@ import {
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { api } from '@/utils/api';
 import { getClientCache, setClientCache } from '@/utils/clientCache';
+import { FiHardDrive, FiImage, FiGlobe, FiActivity } from 'react-icons/fi';
 
 const KB = 1024;
 const MB = 1024 * KB;
@@ -142,18 +143,18 @@ export default function ResourceUsagePage() {
       {/* Three Independent Resource Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Card A: Image Storage */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-5 space-y-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <HardDrive className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center">
+                <FiHardDrive className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-gray-900">Image Storage</h2>
+                <h2 className="text-sm font-semibold text-gray-900">Image Storage</h2>
                 <p className="text-[11px] text-gray-500">Cloudflare R2 stored assets</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full">
               {storage.limitBytes > 0 ? `${storage.percent}%` : 'Unlimited'}
             </span>
           </div>
@@ -176,9 +177,9 @@ export default function ResourceUsagePage() {
               <div className="text-gray-500">Used</div>
               <div className="font-bold text-gray-900">{fmt(storage.usedBytes)}</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-gray-50">
+            <div className="p-2.5 rounded-lg bg-gray-50">
               <div className="text-gray-500">Remaining</div>
-              <div className="font-bold text-emerald-700">
+              <div className="font-bold text-gray-900">
                 {storage.remainingBytes == null ? 'Unlimited' : fmt(storage.remainingBytes)}
               </div>
             </div>
@@ -190,18 +191,18 @@ export default function ResourceUsagePage() {
         </div>
 
         {/* Card B: Image Bandwidth */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-5 space-y-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <ImageIcon className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center">
+                <FiImage className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-gray-900">Image Bandwidth</h2>
+                <h2 className="text-sm font-semibold text-gray-900">Image Bandwidth</h2>
                 <p className="text-[11px] text-gray-500">CDN delivery (HIT + MISS)</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full">
               {imageBandwidth.limitBytes > 0 ? `${imageBandwidth.percent}%` : 'Unlimited'}
             </span>
           </div>
@@ -240,18 +241,18 @@ export default function ResourceUsagePage() {
         </div>
 
         {/* Card C: General Traffic */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-5 space-y-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                <Globe className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center">
+                <FiGlobe className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-gray-900">General Traffic</h2>
+                <h2 className="text-sm font-semibold text-gray-900">General Traffic</h2>
                 <p className="text-[11px] text-gray-500">HTML, CSS, JS, API JSON &amp; fonts</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full">
               {generalBandwidth.limitBytes > 0 ? `${generalBandwidth.percent}%` : 'Unlimited'}
             </span>
           </div>
@@ -274,9 +275,9 @@ export default function ResourceUsagePage() {
               <div className="text-gray-500">Used</div>
               <div className="font-bold text-gray-900">{fmt(generalBandwidth.usedBytes)}</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-gray-50">
+            <div className="p-2.5 rounded-lg bg-gray-50">
               <div className="text-gray-500">Remaining</div>
-              <div className="font-bold text-emerald-700">
+              <div className="font-bold text-gray-900">
                 {generalBandwidth.remainingBytes == null ? 'Unlimited' : fmt(generalBandwidth.remainingBytes)}
               </div>
             </div>
@@ -289,30 +290,30 @@ export default function ResourceUsagePage() {
       </div>
 
       {/* Combined Bandwidth Summary */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-5">
+      <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-purple-600" />
-            <h2 className="text-sm font-bold text-gray-900">Combined Monthly Bandwidth (Image + General Traffic)</h2>
+            <FiActivity className="w-4 h-4 text-slate-500" />
+            <h2 className="text-sm font-semibold text-gray-900">Combined Monthly Bandwidth (Image + General Traffic)</h2>
           </div>
           <span className="text-xs text-gray-500">Image storage is separate and not included in bandwidth</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div className="p-3 rounded-xl bg-gray-50">
+          <div className="p-3 rounded-lg bg-gray-50">
             <div className="text-gray-500">Image Bandwidth</div>
             <div className="text-base font-bold text-gray-900">{fmt(combined.imageBytes)}</div>
           </div>
-          <div className="p-3 rounded-xl bg-gray-50">
+          <div className="p-3 rounded-lg bg-gray-50">
             <div className="text-gray-500">General Traffic</div>
             <div className="text-base font-bold text-gray-900">{fmt(combined.generalBytes)}</div>
           </div>
-          <div className="p-3 rounded-xl bg-purple-50">
-            <div className="text-purple-700">Combined Monthly Usage</div>
-            <div className="text-base font-bold text-purple-900">{fmt(combined.usedBytes)}</div>
+          <div className="p-3 rounded-lg bg-gray-50">
+            <div className="text-gray-500">Combined Monthly Usage</div>
+            <div className="text-base font-bold text-gray-900">{fmt(combined.usedBytes)}</div>
           </div>
-          <div className="p-3 rounded-xl bg-gray-50">
+          <div className="p-3 rounded-lg bg-gray-50">
             <div className="text-gray-500">Combined Remaining</div>
-            <div className="text-base font-bold text-emerald-700">
+            <div className="text-base font-bold text-gray-900">
               {combined.remainingBytes == null ? 'Unlimited' : fmt(combined.remainingBytes)}
             </div>
           </div>
@@ -346,7 +347,7 @@ export default function ResourceUsagePage() {
         <div className="bg-white rounded-2xl border border-gray-200 p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-gray-900">Active &amp; Pending Add-ons</h3>
-            <Link href="/dashboard/subscription/addons" className="text-xs font-semibold text-indigo-600 hover:underline">
+            <Link href="/dashboard/subscription/addons" className="text-xs font-semibold text-blue-600 hover:underline">
               Browse Add-ons
             </Link>
           </div>

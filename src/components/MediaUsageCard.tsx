@@ -106,7 +106,7 @@ export default function MediaUsageCard() {
             className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
               quota.isLimitReached
                 ? 'bg-red-50 text-red-700 border border-red-200'
-                : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                : 'bg-slate-50 text-slate-700 border border-slate-200'
             }`}
           >
             {formatBytes(quota.usedBytes)} / {formatBytes(quota.totalLimitBytes)} ({quota.usedPercent}%)
@@ -138,7 +138,7 @@ export default function MediaUsageCard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="rounded-xl bg-gray-50 border border-gray-100 p-3.5">
           <div className="flex items-center gap-2 text-xs font-medium text-gray-500 mb-1">
-            <HardDrive className="w-4 h-4 text-indigo-600" />
+            <HardDrive className="w-4 h-4 text-slate-600" />
             <span>Tracked Storage</span>
           </div>
           <div className="text-lg font-bold text-gray-900">
@@ -196,7 +196,7 @@ export default function MediaUsageCard() {
         </div>
       </div>
       <div className="mt-3 pt-3 border-t border-gray-100 flex justify-end">
-        <Link href="/dashboard/resources" className="text-xs font-semibold text-indigo-600 hover:underline">
+        <Link href="/dashboard/resources" className="text-xs font-semibold text-slate-600 hover:underline">
           View Full Resource &amp; Bandwidth Usage &rarr;
         </Link>
       </div>

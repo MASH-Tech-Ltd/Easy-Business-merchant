@@ -95,8 +95,8 @@ export default function AnalyticsPage() {
       <div className={`grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-3 sm:gap-4 mb-4 sm:mb-6 transition-opacity duration-300 ${loading ? 'opacity-50' : 'opacity-100'}`}>
         <div className="bg-white p-3 sm:p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col relative">
           <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
-              <DollarSign className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <DollarSign className="w-4 h-4" />
             </div>
             <h3 className="text-xs sm:text-sm font-medium text-gray-600 leading-tight">Today's Sales</h3>
           </div>
@@ -111,8 +111,8 @@ export default function AnalyticsPage() {
             <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> +14.5%
           </div>
           <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-green-50 text-green-600 flex items-center justify-center shrink-0">
-              <DollarSign className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <DollarSign className="w-4 h-4" />
             </div>
             <h3 className="text-xs sm:text-sm font-medium text-gray-600 leading-tight">Total Revenue</h3>
           </div>
@@ -127,8 +127,8 @@ export default function AnalyticsPage() {
             <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> +5.2%
           </div>
           <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-4 h-4" />
             </div>
             <h3 className="text-xs sm:text-sm font-medium text-gray-600 leading-tight">Total Orders</h3>
           </div>
@@ -143,8 +143,8 @@ export default function AnalyticsPage() {
             <ArrowDownRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> -1.1%
           </div>
           <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-              <Users className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <Users className="w-4 h-4" />
             </div>
             <h3 className="text-xs sm:text-sm font-medium text-gray-600 leading-tight">Total Customers</h3>
           </div>
@@ -159,8 +159,8 @@ export default function AnalyticsPage() {
             <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> +0.8%
           </div>
           <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-yellow-50 text-yellow-600 flex items-center justify-center shrink-0">
-              <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4" />
             </div>
             <h3 className="text-xs sm:text-sm font-medium text-gray-600 leading-tight">Conversion Rate</h3>
           </div>
@@ -172,13 +172,13 @@ export default function AnalyticsPage() {
 
         <div className="bg-white p-3 sm:p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col relative">
           <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-              <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <CreditCard className="w-4 h-4" />
             </div>
             <h3 className="text-xs sm:text-sm font-medium text-gray-600 leading-tight">Average Order Value</h3>
           </div>
           <div className="text-lg sm:text-2xl font-bold text-gray-900 mb-1 truncate">{Math.round(stats.averageOrderValue).toLocaleString()} BDT</div>
-          <div className="flex items-center text-[10px] sm:text-xs font-medium text-indigo-600 truncate">
+          <div className="flex items-center text-[10px] sm:text-xs font-medium text-slate-600 truncate">
             <span className="truncate">Per order avg</span>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default function AnalyticsPage() {
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#9ca3af', fontSize: 10}} dy={10} />
                 <YAxis axisLine={false} tickLine={false} tick={{fill: '#9ca3af', fontSize: 10}} />
                 <Tooltip cursor={{fill: '#f9fafb'}} contentStyle={{borderRadius: '12px', border: '1px solid #f3f4f6', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'}} />
-                <Bar dataKey="orders" fill="url(#colorOrders)" radius={[6, 6, 0, 0]} maxBarSize={50} />
+                <Bar dataKey="orders" fill="#2563eb" radius={[6, 6, 0, 0]} maxBarSize={50} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -318,7 +318,7 @@ export default function AnalyticsPage() {
             {stats.topCustomers.map((customer: any, idx: number) => (
               <div key={idx} className="flex items-center justify-between p-3 sm:p-4 rounded-lg bg-gray-50/50 hover:bg-gray-50 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 font-bold">
+                  <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 font-bold">
                     {customer.name ? customer.name.charAt(0).toUpperCase() : 'C'}
                   </div>
                   <div>

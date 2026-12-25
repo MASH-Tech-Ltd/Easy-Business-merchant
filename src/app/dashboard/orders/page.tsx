@@ -431,8 +431,8 @@ export default function OrdersPage() {
         );
       case "shipped":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50/90 text-indigo-700 border border-indigo-200/80 capitalize">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-50/90 text-slate-700 border border-slate-200/80 capitalize">
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
             Shipped
           </span>
         );
@@ -465,11 +465,11 @@ export default function OrdersPage() {
     if (isManual) {
       return (
         <div className="flex flex-wrap items-center gap-1 mt-1">
-          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-blue-600 border border-blue-200">
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-blue-600 border border-blue-200">
             Manual Order
           </span>
           {order.orderSource && (
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-50 text-slate-700 border border-slate-200">
               {order.orderSource}
             </span>
           )}
@@ -582,7 +582,7 @@ export default function OrdersPage() {
             </div>
           ) : orders.length === 0 ? (
             <div className="text-center py-10 bg-white rounded-xl border border-gray-200">
-              <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
+              <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">
@@ -600,7 +600,7 @@ export default function OrdersPage() {
               >
                 <div className="flex justify-between items-start gap-2 mb-1">
                   <div>
-                    <span className="font-mono text-xs font-bold text-blue-600 bg-purple-50 px-2 py-1 rounded">
+                    <span className="font-mono text-xs font-bold text-blue-600 bg-slate-50 px-2 py-1 rounded">
                       #
                       {order.orderId ||
                         order._id
@@ -675,11 +675,11 @@ export default function OrdersPage() {
                     <button
                       onClick={() => handleFraudCheck(order._id)}
                       disabled={checkingFraud === order._id}
-                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-violet-700 hover:bg-violet-50/70 transition-colors disabled:opacity-50 cursor-pointer"
+                      className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-slate-700 hover:bg-slate-50/70 transition-colors disabled:opacity-50 cursor-pointer"
                       title="Check Fraud"
                     >
                       {checkingFraud === order._id ? (
-                        <div className="w-3.5 h-3.5 border-2 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-3.5 h-3.5 border-2 border-slate-600 border-t-transparent rounded-full animate-spin"></div>
                       ) : (
                         <ShieldCheck className="w-4 h-4" />
                       )}
@@ -768,7 +768,7 @@ export default function OrdersPage() {
               ) : orders.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="text-center py-20">
-                    <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
+                    <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-blue-600 mb-4 mx-auto">
                       <ShoppingBag className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-1">
@@ -786,7 +786,7 @@ export default function OrdersPage() {
                     className="hover:bg-gray-50/80 transition-colors group"
                   >
                     <td className="px-6 py-4">
-                      <span className="font-mono text-xs font-medium text-blue-600 bg-purple-50 px-2 py-1 rounded">
+                      <span className="font-mono text-xs font-medium text-blue-600 bg-slate-50 px-2 py-1 rounded">
                         #
                         {order.orderId ||
                           order._id
@@ -883,11 +883,11 @@ export default function OrdersPage() {
                           <button
                             onClick={() => handleFraudCheck(order._id)}
                             disabled={checkingFraud === order._id}
-                            className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-violet-700 hover:bg-violet-50/70 transition-colors tooltip disabled:opacity-50 cursor-pointer"
+                            className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-slate-700 hover:bg-slate-50/70 transition-colors tooltip disabled:opacity-50 cursor-pointer"
                             title="Check Fraud"
                           >
                             {checkingFraud === order._id ? (
-                              <div className="w-3.5 h-3.5 border-2 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
+                              <div className="w-3.5 h-3.5 border-2 border-slate-600 border-t-transparent rounded-full animate-spin"></div>
                             ) : (
                               <ShieldCheck className="w-4 h-4" />
                             )}
@@ -1068,7 +1068,7 @@ export default function OrdersPage() {
                     Order Details
                   </h2>
                   {viewOrder.orderSourceType === "manual" ? (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-blue-600 border border-blue-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-blue-600 border border-blue-200">
                       Manual Order{viewOrder.orderSource ? ` • ${viewOrder.orderSource}` : ""}
                     </span>
                   ) : (
@@ -1077,7 +1077,7 @@ export default function OrdersPage() {
                     </span>
                   )}
                 </div>
-                <div className="text-sm font-mono text-blue-600 mt-1 bg-purple-50 inline-block px-2 py-0.5 rounded">
+                <div className="text-sm font-mono text-blue-600 mt-1 bg-slate-50 inline-block px-2 py-0.5 rounded">
                   #
                   {viewOrder.orderId ||
                     viewOrder._id
@@ -1088,7 +1088,7 @@ export default function OrdersPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="p-2.5 text-blue-600 bg-purple-50 hover:bg-purple-100 rounded-full transition-colors flex items-center gap-2 sm:px-4 font-semibold text-sm"
+                  className="p-2.5 text-blue-600 bg-slate-50 hover:bg-slate-100 rounded-full transition-colors flex items-center gap-2 sm:px-4 font-semibold text-sm"
                   aria-label="Print Slip"
                 >
                   <Printer className="w-4 h-4" />{" "}
@@ -1232,7 +1232,7 @@ export default function OrdersPage() {
                                 {(item.color || item.size) && (
                                   <div className="flex flex-wrap gap-1.5 mt-1">
                                     {item.color && (
-                                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 text-purple-700 border border-blue-200">
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-50 text-slate-700 border border-blue-200">
                                         Color: {item.color}
                                       </span>
                                     )}
@@ -1526,7 +1526,7 @@ export default function OrdersPage() {
                   setFraudErrorModal(null);
                   router.push("/dashboard/subscription/addons");
                 }}
-                className="flex-1 py-3 text-sm font-bold bg-blue-600 text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md"
+                className="flex-1 py-3 text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 rounded-xl transition-colors shadow-md"
               >
                 Purchase Add-on
               </button>
@@ -1608,7 +1608,7 @@ export default function OrdersPage() {
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
                     Consignment ID
                   </span>
-                  <span className="text-sm font-mono text-blue-600 bg-purple-50 px-2 py-0.5 rounded font-semibold">
+                  <span className="text-sm font-mono text-blue-600 bg-slate-50 px-2 py-0.5 rounded font-semibold">
                     {forwardedInfoModal.order.consignmentId}
                   </span>
                 </div>
@@ -1627,7 +1627,7 @@ export default function OrdersPage() {
                 className="py-3 px-4 text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 rounded-xl transition-colors shadow-sm flex items-center justify-center gap-1.5 disabled:opacity-50"
                 title="Refresh order status from courier"
               >
-                <RefreshCw className={`w-4 h-4 text-indigo-600 ${syncingOrderId === forwardedInfoModal.order._id ? "animate-spin" : ""}`} />
+                <RefreshCw className={`w-4 h-4 text-slate-600 ${syncingOrderId === forwardedInfoModal.order._id ? "animate-spin" : ""}`} />
                 <span>{syncingOrderId === forwardedInfoModal.order._id ? "Syncing..." : "Sync Status"}</span>
               </button>
               <button
@@ -1645,7 +1645,7 @@ export default function OrdersPage() {
 
                   window.open(url, "_blank", "noopener,noreferrer");
                 }}
-                className="flex-1 py-3 text-sm font-bold bg-blue-600 text-white hover:bg-[#401b9c] rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
+                className="flex-1 py-3 text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
               >
                 Track Order
                 <ExternalLink className="w-4 h-4" />
@@ -1669,7 +1669,7 @@ export default function OrdersPage() {
                   href={trackingIframeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-blue-600 hover:bg-purple-50 px-3 py-1.5 rounded-lg border border-blue-600/20 flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-blue-600 hover:bg-slate-50 px-3 py-1.5 rounded-lg border border-blue-600/20 flex items-center gap-1.5 transition-colors"
                 >
                   <span>Open in new tab</span>
                   <ExternalLink className="w-3.5 h-3.5" />

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { FiSliders, FiImage, FiLayout, FiTruck, FiMessageCircle, FiType, FiEye } from "react-icons/fi";
 import {
   Palette,
   CheckCircle2,
@@ -1218,14 +1219,14 @@ function ThemesContent() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600"></div>
       </div>
     );
   }
 
   return (
     <div className="p-3 sm:p-6 w-full max-w-[1800px] mx-auto min-h-screen">
-      {/* Header Section */}
+      {/* Header Section (Hidden)
       <div className="relative mb-6 sm:mb-10 overflow-hidden rounded-2xl bg-gradient-to-r from-[#1E1B4B] via-[#312E81] to-[#1E1B4B] shadow-xl">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
         <div className="relative z-10 px-4 py-6 sm:px-8 sm:py-10 flex flex-col md:flex-row items-center md:items-end justify-between gap-4 sm:gap-6 backdrop-blur-sm">
@@ -1237,13 +1238,14 @@ function ThemesContent() {
               <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight">
                 Store Theme & Settings
               </h1>
-              <p className="text-indigo-200 mt-1 sm:mt-2 text-xs sm:text-sm font-medium">
+              <p className="text-slate-200 mt-1 sm:mt-2 text-xs sm:text-sm font-medium">
                 Customize the look, feel, and details of your storefront
               </p>
             </div>
           </div>
         </div>
       </div>
+      */}
 
       <div className="flex flex-col pb-32">
         {/* Tabs Navigation */}
@@ -1269,7 +1271,7 @@ function ThemesContent() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-5 py-2 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0 sm:grow md:grow-0 whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "bg-white text-indigo-600 shadow-sm border border-gray-100"
+                  ? "bg-white text-slate-600 shadow-sm border border-gray-100"
                   : "text-gray-500 hover:bg-white hover:text-gray-800"
               }`}
             >
@@ -1284,7 +1286,7 @@ function ThemesContent() {
           {activeTab === "template" && (
             <Card className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl">
               <div className="border-b border-gray-100 bg-gray-50/50 p-6 flex items-center gap-3">
-                <div className="p-2.5 bg-indigo-100 text-indigo-600 rounded-xl">
+                <div className="p-2.5 bg-slate-100 text-slate-600 rounded-xl">
                   <LayoutTemplate className="w-5 h-5" />
                 </div>
                 <div>
@@ -1307,17 +1309,17 @@ function ThemesContent() {
                       }}
                       className={`group relative border-2 rounded-2xl p-4 cursor-pointer transition-all duration-300 flex flex-col justify-between ${
                         activeTheme === theme.id
-                          ? "border-indigo-600 ring-4 ring-indigo-50 bg-indigo-50/10 scale-[1.02]"
-                          : "border-gray-200 hover:border-indigo-300 hover:shadow-md"
+                          ? "border-slate-600 ring-4 ring-slate-50 bg-slate-50/10 scale-[1.02]"
+                          : "border-gray-200 hover:border-slate-300 hover:shadow-md"
                       }`}
                     >
                       {savedTheme === theme.id && (
-                        <div className="absolute top-0 left-0 bg-blue-600 text-white text-[10px] uppercase tracking-wide font-bold px-2.5 py-1 rounded-br-lg rounded-tl-xl z-20 shadow-sm border-r border-b border-indigo-700">
+                        <div className="absolute top-0 left-0 bg-blue-600 text-white text-[10px] uppercase tracking-wide font-bold px-2.5 py-1 rounded-br-lg rounded-tl-xl z-20 shadow-sm border-r border-b border-slate-700">
                           Live
                         </div>
                       )}
                       {activeTheme === theme.id && (
-                        <div className="absolute top-3 right-3 text-indigo-600 z-10">
+                        <div className="absolute top-3 right-3 text-slate-600 z-10">
                           <CheckCircle2 className="w-6 h-6 fill-indigo-100" />
                         </div>
                       )}
@@ -1387,7 +1389,7 @@ function ThemesContent() {
                               }}
                               className="px-3.5 py-1.5 bg-white text-slate-900 font-semibold text-xs rounded-xl shadow-lg flex items-center gap-1.5 hover:scale-105 transition-transform"
                             >
-                              <Eye className="w-3.5 h-3.5 text-indigo-600" />
+                              <Eye className="w-3.5 h-3.5 text-slate-600" />
                               <span>Live Preview</span>
                             </button>
                           </div>
@@ -1396,7 +1398,7 @@ function ThemesContent() {
 
                       <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100/90 mt-1">
                         <h4
-                          className={`text-xs font-bold truncate transition-colors ${activeTheme === theme.id ? "text-indigo-700" : "text-gray-800"}`}
+                          className={`text-xs font-bold truncate transition-colors ${activeTheme === theme.id ? "text-slate-700" : "text-gray-800"}`}
                         >
                           {theme.name}
                         </h4>
@@ -1406,10 +1408,10 @@ function ThemesContent() {
                             e.stopPropagation();
                             handlePreviewTheme(theme.id, theme.name);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 rounded-lg transition-all shadow-2xs hover:shadow-xs flex-shrink-0 active:scale-95"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-slate-600 bg-slate-100 hover:bg-slate-50 border border-slate-200/80 hover:border-slate-200 rounded-lg transition-all shadow-2xs hover:shadow-xs flex-shrink-0 active:scale-95"
                           title={`Preview live demo for ${theme.name}`}
                         >
-                          <ExternalLink className="w-3 h-3 text-indigo-500" />
+                          <ExternalLink className="w-3 h-3 text-slate-500" />
                           <span>Preview</span>
                         </button>
                       </div>
@@ -1424,11 +1426,11 @@ function ThemesContent() {
           {activeTab === "customization" && (
             <Card
               id="customization-section"
-              className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl h-full mb-0"
+              className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white h-full mb-0"
             >
-              <div className="border-b border-gray-100 bg-gray-50/50 p-6 flex items-center gap-3">
-                <div className="p-2.5 bg-purple-100 text-purple-600 rounded-xl">
-                  <Settings className="w-5 h-5" />
+              <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center gap-3">
+                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg">
+                  <FiSliders className="w-5 h-5" />
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-gray-900">
@@ -1946,7 +1948,7 @@ function ThemesContent() {
                                     }}
                                     className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-all cursor-pointer group ${
                                       isSelected
-                                        ? "bg-purple-50/80 border border-blue-200 text-purple-900"
+                                        ? "bg-slate-50/80 border border-blue-200 text-slate-900"
                                         : "hover:bg-gray-50 border border-transparent text-gray-800"
                                     }`}
                                   >
@@ -1994,7 +1996,7 @@ function ThemesContent() {
 
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <label className="flex items-center gap-2 text-sm font-bold text-gray-700 truncate">
-                        <Sparkles className="w-4 h-4 text-blue-600 shrink-0" /> Store Title / Brand Font
+                        <FiType className="w-4 h-4 text-slate-500 shrink-0" /> Store Title / Brand Font
                         <button
                           type="button"
                           onClick={() => setInfoModal(CUSTOMIZATION_INFO.storeTitleFont)}
@@ -2118,7 +2120,7 @@ function ThemesContent() {
                                     }}
                                     className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-all cursor-pointer group ${
                                       isSelected
-                                        ? "bg-purple-50/80 border border-blue-200 text-purple-900"
+                                        ? "bg-slate-50/80 border border-blue-200 text-slate-900"
                                         : "hover:bg-gray-50 border border-transparent text-gray-800"
                                     }`}
                                   >
@@ -2327,7 +2329,7 @@ function ThemesContent() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                       <div>
                         <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-blue-600" />
+                          <FiEye className="w-4 h-4 text-slate-500" />
                           Instant Color & Button Live Storefront Preview
                         </h3>
                         <p className="text-xs text-gray-500">
@@ -2647,11 +2649,11 @@ function ThemesContent() {
           {activeTab === "banner" && (
             <Card
               id="banner-section"
-              className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl h-full mb-0 lg:col-span-2"
+              className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white h-full mb-0 lg:col-span-2"
             >
-              <div className="border-b border-gray-100 bg-gray-50/50 p-6 flex items-center gap-3">
-                <div className="p-2.5 bg-green-100 text-green-600 rounded-xl">
-                  <LayoutTemplate className="w-5 h-5" />
+              <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center gap-3">
+                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg">
+                  <FiImage className="w-5 h-5" />
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-gray-900">
@@ -2670,7 +2672,7 @@ function ThemesContent() {
                       <h4 className="font-bold text-gray-800">
                         Banner Images (Max 3)
                       </h4>
-                      <span className="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+                      <span className="text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-full">
                         {bannerPreviewUrls.length} / 3 Images
                       </span>
                     </div>
@@ -2693,14 +2695,14 @@ function ThemesContent() {
                         }
                       }}
                     />
-                    <div className="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 text-xs text-gray-600 space-y-1">
-                      <div className="flex items-center gap-1.5 font-semibold text-indigo-900">
+                    <div className="bg-slate-50/60 border border-slate-100 rounded-xl p-3 text-xs text-gray-600 space-y-1">
+                      <div className="flex items-center gap-1.5 font-semibold text-slate-900">
                         <span>📐 Recommended Banner Dimensions:</span>
                       </div>
                       <ul className="list-disc list-inside space-y-0.5 text-[11px] text-gray-600 pl-1">
                         <li>
                           <strong>Resolution:</strong>{" "}
-                          <code className="bg-white px-1.5 py-0.5 rounded text-indigo-700 font-mono font-bold">
+                          <code className="bg-white px-1.5 py-0.5 rounded text-slate-700 font-mono font-bold">
                             1920 × 700 px
                           </code>{" "}
                           (or min{" "}
@@ -2711,7 +2713,7 @@ function ThemesContent() {
                         </li>
                         <li>
                           <strong>Aspect Ratio:</strong>{" "}
-                          <code className="bg-white px-1.5 py-0.5 rounded text-indigo-700 font-mono font-bold">
+                          <code className="bg-white px-1.5 py-0.5 rounded text-slate-700 font-mono font-bold">
                             21:9
                           </code>{" "}
                           or{" "}
@@ -2793,7 +2795,7 @@ function ThemesContent() {
                               }
                               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
                                 banner.isSliding
-                                  ? "bg-blue-600 text-white shadow-sm ring-2 ring-purple-300"
+                                  ? "bg-blue-600 text-white shadow-sm ring-2 ring-slate-300"
                                   : "bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200"
                               }`}
                             >
@@ -3012,7 +3014,7 @@ function ThemesContent() {
                           onClick={() =>
                             setBanner((prev) => ({ ...prev, showBannerContent: true }))
                           }
-                          className="text-indigo-600 hover:text-indigo-700 font-semibold underline shrink-0 text-left sm:text-right"
+                          className="text-slate-600 hover:text-slate-700 font-semibold underline shrink-0 text-left sm:text-right"
                         >
                           Enable Content
                         </button>
@@ -3058,7 +3060,7 @@ function ThemesContent() {
                               }))
                             }
                             placeholder="e.g. Discover premium products curated for every lifestyle and budget."
-                            className={`w-full min-h-[100px] px-4 py-3 rounded-xl border ${bannerErrors.description ? "border-red-300 bg-red-50/30" : "border-gray-200"} focus:ring-2 focus:ring-indigo-600 focus:border-transparent transition-all resize-none text-sm shadow-sm`}
+                            className={`w-full min-h-[100px] px-4 py-3 rounded-xl border ${bannerErrors.description ? "border-red-300 bg-red-50/30" : "border-gray-200"} focus:ring-2 focus:ring-slate-600 focus:border-transparent transition-all resize-none text-sm shadow-sm`}
                           />
                           {bannerErrors.description && (
                             <p className="mt-1 text-xs text-red-500">
@@ -3074,7 +3076,7 @@ function ThemesContent() {
                               </label>
                               <select
                                 aria-label="Button Text Quick Presets"
-                                className="text-xs border border-gray-200 rounded-md px-2 py-0.5 bg-gray-50 hover:bg-gray-100 text-gray-600 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                                className="text-xs border border-gray-200 rounded-md px-2 py-0.5 bg-gray-50 hover:bg-gray-100 text-gray-600 focus:outline-none focus:ring-1 focus:ring-slate-500 cursor-pointer"
                                 onChange={(e) => {
                                   if (e.target.value) {
                                     setBanner((prev) => ({
@@ -3120,7 +3122,7 @@ function ThemesContent() {
                               </label>
                               <select
                                 aria-label="Button Link Quick Presets"
-                                className="text-xs border border-gray-200 rounded-md px-2 py-0.5 bg-gray-50 hover:bg-gray-100 text-gray-600 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                                className="text-xs border border-gray-200 rounded-md px-2 py-0.5 bg-gray-50 hover:bg-gray-100 text-gray-600 focus:outline-none focus:ring-1 focus:ring-slate-500 cursor-pointer"
                                 onChange={(e) => {
                                   if (e.target.value) {
                                     setBanner((prev) => ({
@@ -3164,11 +3166,11 @@ function ThemesContent() {
           {activeTab === "footer" && (
             <Card
               id="footer-policies-section"
-              className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl h-full mb-0"
+              className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white h-full mb-0"
             >
-              <div className="border-b border-gray-100 bg-gray-50/50 p-6 flex items-center gap-3">
-                <div className="p-2.5 bg-blue-100 text-blue-600 rounded-xl">
-                  <LayoutTemplate className="w-5 h-5" />
+              <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center gap-3">
+                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg">
+                  <FiLayout className="w-5 h-5" />
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-gray-900">
@@ -3230,7 +3232,7 @@ function ThemesContent() {
                             )
                           }
                           placeholder="123 Main St, City, Country"
-                          className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm transition-all focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[100px] resize-none"
+                          className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slate-600/20 focus:border-slate-600 bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[100px] resize-none"
                         />
                       </div>
                     </div>
@@ -3374,11 +3376,11 @@ function ThemesContent() {
               id="shipping-section"
               className="p-8 border border-gray-100 shadow-sm rounded-2xl bg-white animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-visible"
             >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-slate-500/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
 
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                  <Truck className="w-6 h-6" />
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg flex items-center justify-center shrink-0">
+                  <FiTruck className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 tracking-tight">
@@ -3434,7 +3436,7 @@ function ThemesContent() {
                           <div className="space-y-1">
                             <h5 className="font-bold text-gray-900 flex items-center gap-2">
                               {zone.name}
-                              <span className="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded-md">
+                              <span className="bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-md">
                                 {zone.cost === 0 ? "Free" : `৳ ${zone.cost}`}
                               </span>
                             </h5>
@@ -3555,7 +3557,7 @@ function ThemesContent() {
                           {newZone.districts.map((dist) => (
                             <div
                               key={dist}
-                              className="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-md flex items-center gap-1 border border-indigo-100"
+                              className="bg-slate-50 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-md flex items-center gap-1 border border-slate-100"
                             >
                               {dist}
                               <button
@@ -3567,7 +3569,7 @@ function ThemesContent() {
                                     ),
                                   }))
                                 }
-                                className="hover:text-indigo-900 transition-colors"
+                                className="hover:text-slate-900 transition-colors"
                               >
                                 <Minus size={12} />
                               </button>
@@ -3597,7 +3599,7 @@ function ThemesContent() {
                       });
                       setNewZoneDistrictsList([]);
                     }}
-                    className="w-full sm:w-auto px-6 py-2.5 bg-indigo-50 text-indigo-600 font-bold rounded-lg hover:bg-indigo-100 transition-colors flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-6 py-2.5 bg-slate-50 text-slate-600 font-bold rounded-lg hover:bg-slate-100 transition-colors flex items-center justify-center gap-2"
                   >
                     <Plus className="w-4 h-4" /> Add Zone
                   </button>
@@ -3610,20 +3612,13 @@ function ThemesContent() {
           {activeTab === "chat" && (
             <Card
               id="chat-section"
-              className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl h-full mb-0"
+              className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white h-full mb-0"
             >
               {/* Top Header */}
-              <div className="border-b border-gray-100 bg-gray-50/70 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+              <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
                 <div className="flex items-start sm:items-center gap-3">
-                  <div className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-[#25D366] to-[#006AFF] text-white shadow-sm shrink-0">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="w-6 h-6"
-                      aria-hidden="true"
-                    >
-                      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.988L2 22l5.169-1.356a9.927 9.927 0 0 0 4.862 1.262h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.168-2.92-7.051A9.905 9.905 0 0 0 12.031 2zm5.822 14.28c-.246.693-1.425 1.326-1.979 1.411-.506.077-1.147.109-1.852-.115-.428-.136-.977-.318-1.678-.621-2.952-1.275-4.881-4.246-5.028-4.443-.147-.197-1.2-1.597-1.2-3.047 0-1.45.759-2.163 1.029-2.458.27-.295.59-.369.786-.369.197 0 .393.002.565.01.181.009.424-.069.663.507.246.59.836 2.04.909 2.187.074.148.123.32.025.516-.098.197-.148.32-.295.492-.147.172-.31.384-.442.516-.148.147-.302.307-.13.602.172.295.764 1.26 1.64 2.041 1.127 1.004 2.077 1.316 2.372 1.463.295.148.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.664-.148.27.098 1.721.811 2.016.959.295.147.492.221.565.344.074.123.074.713-.173 1.406z" />
-                    </svg>
+                  <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg flex items-center justify-center shrink-0">
+                    <FiMessageCircle className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-base sm:text-lg font-bold text-gray-900 leading-snug">
@@ -4014,7 +4009,7 @@ export default function ThemesPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-[400px]">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600"></div>
         </div>
       }
     >

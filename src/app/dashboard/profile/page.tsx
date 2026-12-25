@@ -37,6 +37,7 @@ import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { api } from "@/utils/api";
 import { toast } from "react-hot-toast";
+import { FiGlobe, FiUser, FiShoppingBag, FiHeadphones, FiCheckSquare } from "react-icons/fi";
 
 function ProfileContent() {
   const router = useRouter();
@@ -421,7 +422,7 @@ function ProfileContent() {
   return (
     <div className="p-3 sm:p-5 w-full max-w-[1600px] mx-auto min-h-screen">
       {/* Compact Header Sectio      {/* Compact Header Section */}
-      <div className="relative mb-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#1E1B4B] via-[#312E81] to-[#1E1B4B] shadow-md p-3.5 sm:p-5 text-white">
+      <div className="relative mb-4 overflow-hidden rounded-xl bg-slate-900 border border-slate-800 p-3.5 sm:p-5 text-white">
         {/* Top bar on all devices: Store Info on left, Sign Out on right */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
@@ -461,7 +462,7 @@ function ProfileContent() {
               <h1 className="text-base sm:text-xl font-bold tracking-tight truncate max-w-[150px] xs:max-w-[200px] sm:max-w-xs">
                 {formData.storeName || "Your Store"}
               </h1>
-              <p className="text-indigo-200 text-[11px] sm:text-xs font-medium flex items-center gap-1 truncate">
+              <p className="text-slate-200 text-[11px] sm:text-xs font-medium flex items-center gap-1 truncate">
                 <Store className="w-3 h-3 shrink-0" /> Merchant Profile
               </p>
             </div>
@@ -484,7 +485,7 @@ function ProfileContent() {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-white/10">
-                    <ImageIcon className="w-5 h-5 text-indigo-300" />
+                    <ImageIcon className="w-5 h-5 text-slate-300" />
                   </div>
                 )}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/logo:opacity-100 transition-opacity flex items-center justify-center">
@@ -493,7 +494,7 @@ function ProfileContent() {
               </div>
               <div className="text-left">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-200">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-200">
                     Store Logo
                   </span>
                   {storeLogoPreview && (
@@ -503,7 +504,7 @@ function ProfileContent() {
                 <button
                   type="button"
                   onClick={() => storeLogoInputRef.current?.click()}
-                  className="text-xs font-semibold text-white hover:text-indigo-200 transition-colors flex items-center gap-1 underline underline-offset-2 decoration-white/40 hover:decoration-white cursor-pointer"
+                  className="text-xs font-semibold text-white hover:text-slate-200 transition-colors flex items-center gap-1 underline underline-offset-2 decoration-white/40 hover:decoration-white cursor-pointer"
                 >
                   <Upload className="w-3 h-3 shrink-0" />
                   <span>{storeLogoPreview ? "Change Logo" : "Upload Logo"}</span>
@@ -540,20 +541,20 @@ function ProfileContent() {
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center bg-white/10">
-                  <ImageIcon className="w-4 h-4 text-indigo-300" />
+                  <ImageIcon className="w-4 h-4 text-slate-300" />
                 </div>
               )}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
                   Store Logo
                 </span>
                 {storeLogoPreview && (
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                 )}
               </div>
-              <p className="text-[10px] text-indigo-200/80 truncate">Official storefront logo</p>
+              <p className="text-[10px] text-slate-400 truncate">Official storefront logo</p>
             </div>
           </div>
           <button
@@ -581,10 +582,8 @@ function ProfileContent() {
             <Card className="border border-gray-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
               <div className="px-3.5 py-3 sm:px-4 sm:py-3.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div
-                    className={`p-2 rounded-lg shrink-0 ${isOnline ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}
-                  >
-                    <Globe className="w-4 h-4" />
+                  <div className="p-2 rounded-lg shrink-0 bg-slate-50 border border-slate-200 text-slate-600">
+                    <FiGlobe className="w-4 h-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -592,13 +591,14 @@ function ProfileContent() {
                         Storefront Status
                       </h3>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider shrink-0 ${
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0 border ${
                           isOnline
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-red-100 text-red-800"
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            : "bg-red-50 text-red-700 border-red-200"
                         }`}
                       >
-                        {isOnline ? "🟢 ONLINE" : "🔴 OFFLINE"}
+                        <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? "bg-emerald-500" : "bg-red-500"}`} />
+                        {isOnline ? "Online" : "Offline"}
                       </span>
                     </div>
                     <p className="text-[11px] text-gray-500 truncate sm:whitespace-normal">
@@ -653,7 +653,7 @@ function ProfileContent() {
             {/* Personal Information */}
             <Card className="border border-gray-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
               <div className="border-b border-gray-100 bg-gray-50/60 px-4 py-2.5 flex items-center gap-2">
-                <User className="w-4 h-4 text-indigo-600" />
+                <FiUser className="w-4 h-4 text-slate-500" />
                 <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
                   Personal Contact Info
                 </h3>
@@ -700,7 +700,7 @@ function ProfileContent() {
             <Card id="store-logo-section" className="border border-gray-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
               <div className="border-b border-gray-100 bg-gray-50/60 px-4 py-2.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-purple-600" />
+                  <FiShoppingBag className="w-4 h-4 text-slate-500" />
                   <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
                     Store Identity & Logo
                   </h3>
@@ -733,7 +733,7 @@ function ProfileContent() {
                   <button
                     type="button"
                     onClick={() => storeLogoInputRef.current?.click()}
-                    className="text-[11px] font-semibold text-purple-700 hover:text-purple-800 transition-colors cursor-pointer"
+                    className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
                   >
                     Change Logo
                   </button>
@@ -815,10 +815,10 @@ function ProfileContent() {
           <div className="space-y-4">
             {/* Store Setup & Aesthetic Checklist Card */}
             <Card id="store-setup-section" className="border border-blue-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
-              <div className="border-b border-purple-100 bg-gradient-to-r from-purple-50/70 via-indigo-50/50 to-white px-3.5 py-3 flex items-center justify-between gap-2 flex-wrap">
+              <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <FiCheckSquare className="w-3.5 h-3.5" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-xs font-bold text-gray-900 flex items-center gap-1.5 flex-wrap">
@@ -829,7 +829,7 @@ function ProfileContent() {
                             storeSetup.score === 100
                               ? "bg-emerald-100 text-emerald-800"
                               : storeSetup.score >= 70
-                              ? "bg-purple-100 text-blue-600"
+                              ? "bg-slate-100 text-slate-700"
                               : "bg-amber-100 text-amber-800"
                           }`}
                         >
@@ -850,7 +850,7 @@ function ProfileContent() {
                   <button
                     type="button"
                     onClick={() => setIsSetupCardExpanded(!isSetupCardExpanded)}
-                    className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-blue-200 bg-purple-50 hover:bg-purple-100 text-blue-600 transition-all flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition-colors flex items-center gap-1 cursor-pointer"
                     title={isSetupCardExpanded ? "Collapse checklist steps" : "Expand checklist steps"}
                   >
                     <span>{isSetupCardExpanded ? "Collapse" : "Expand"}</span>
@@ -902,7 +902,7 @@ function ProfileContent() {
                         className={`h-full rounded-full transition-all duration-500 ${
                           storeSetup.score === 100
                             ? "bg-emerald-500"
-                            : "bg-gradient-to-r from-violet-500 to-[#155dfc]"
+                            : "bg-blue-600"
                         }`}
                         style={{ width: `${storeSetup.score}%` }}
                       />
@@ -933,7 +933,7 @@ function ProfileContent() {
                               className={`flex items-center justify-between p-2 rounded-lg border text-xs transition-all ${
                                 isDone
                                   ? "bg-emerald-50/40 border-emerald-100 text-gray-700 hover:bg-emerald-50"
-                                  : "bg-gray-50 border-gray-100 text-gray-800 hover:bg-purple-50/60 hover:border-blue-200"
+                                  : "bg-gray-50 border-gray-100 text-gray-800 hover:bg-slate-50 hover:border-slate-300"
                               }`}
                             >
                               <div className="flex items-center gap-2 min-w-0">
@@ -986,7 +986,7 @@ function ProfileContent() {
 
             <Card id="customer-support-section" className="border border-gray-200/80 shadow-xs rounded-xl overflow-hidden bg-white">
               <div className="border-b border-gray-100 bg-gray-50/60 px-4 py-2.5 flex items-center gap-2">
-                <Package className="w-4 h-4 text-blue-600" />
+                <FiHeadphones className="w-4 h-4 text-slate-500" />
                 <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
                   Support & Policies
                 </h3>
@@ -1091,7 +1091,7 @@ export default function ProfilePage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-[400px]">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600"></div>
         </div>
       }
     >

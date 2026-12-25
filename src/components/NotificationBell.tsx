@@ -75,7 +75,7 @@ export default function NotificationBell({ userId }: { userId?: string }) {
             <div className="flex border-l border-gray-200">
               <button
                 onClick={() => toast.dismiss(t.id)}
-                className="w-full border border-transparent rounded-none rounded-r-xl p-4 flex items-center justify-center text-sm font-medium text-blue-600 hover:text-[#401ba0] focus:outline-none"
+                className="w-full border border-transparent rounded-none rounded-r-xl p-4 flex items-center justify-center text-sm font-medium text-blue-600 hover:text-blue-700 focus:outline-none"
               >
                 Close
               </button>
@@ -195,7 +195,7 @@ export default function NotificationBell({ userId }: { userId?: string }) {
                     key={notification._id}
                     onClick={() => handleNotificationClick(notification)}
                     className={`p-3 text-left border-b border-gray-50 hover:bg-gray-50 transition-colors ${
-                      !notification.read ? "bg-purple-50/30" : ""
+                      !notification.read ? "bg-slate-50/30" : ""
                     }`}
                   >
                     <div className="flex justify-between items-start mb-1">
@@ -225,7 +225,7 @@ export default function NotificationBell({ userId }: { userId?: string }) {
                 setIsOpen(false);
                 router.push("/dashboard/notifications");
               }}
-              className="w-full text-center text-sm font-medium text-blue-600 hover:text-[#401ba0] hover:underline p-1"
+              className="w-full text-center text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline p-1"
             >
               View all notifications
             </button>

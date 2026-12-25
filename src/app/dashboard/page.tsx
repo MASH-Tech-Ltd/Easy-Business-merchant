@@ -524,7 +524,7 @@ export default function DashboardOverview() {
 
         {/* Store Setup & Visual Polish Progress Score (Compact & Fully Responsive) */}
         {storeSetup && !isSetupScoreDismissed && (
-          <div className="bg-white border border-purple-100 rounded-xl p-3 sm:p-4 shadow-2xs mb-4 sm:mb-6 transition-all">
+          <div className="bg-white border border-slate-100 rounded-xl p-3 sm:p-4 shadow-2xs mb-4 sm:mb-6 transition-all">
             {/* Top Bar: Title, Score Badge, Stats, Action Controls */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 min-w-0">
@@ -540,7 +540,7 @@ export default function DashboardOverview() {
                       storeSetup.score === 100
                         ? "bg-emerald-100 text-emerald-800"
                         : storeSetup.score >= 70
-                          ? "bg-purple-100 text-blue-600"
+                          ? "bg-slate-100 text-blue-600"
                           : "bg-amber-100 text-amber-800"
                     }`}
                   >
@@ -583,7 +583,7 @@ export default function DashboardOverview() {
                 <button
                   type="button"
                   onClick={() => setIsChecklistExpanded(!isChecklistExpanded)}
-                  className="text-[10px] sm:text-[11px] font-semibold text-blue-600 bg-purple-50 hover:bg-purple-100 px-2.5 py-0.5 rounded-md flex items-center gap-1 transition-all"
+                  className="text-[10px] sm:text-[11px] font-semibold text-blue-600 bg-slate-50 hover:bg-slate-100 px-2.5 py-0.5 rounded-md flex items-center gap-1 transition-all"
                 >
                   <span>{isChecklistExpanded ? "Collapse" : "Steps"}</span>
                   {isChecklistExpanded ? (
@@ -599,7 +599,7 @@ export default function DashboardOverview() {
             <div className="mt-2.5 flex items-center gap-2">
               <div className="h-1.5 flex-1 rounded-full bg-gray-100 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-violet-600 via-[#155dfc] to-emerald-500 transition-all duration-500"
+                  className="h-full rounded-full bg-blue-600 transition-all duration-500"
                   style={{ width: `${Math.max(storeSetup.score, 5)}%` }}
                 />
               </div>
@@ -610,7 +610,7 @@ export default function DashboardOverview() {
 
             {/* Detailed Checklist (Compact & Ultra-Responsive for Mobile/XS) */}
             {isChecklistExpanded && (
-              <div className="mt-3 pt-3 border-t border-purple-50 space-y-2.5">
+              <div className="mt-3 pt-3 border-t border-slate-50 space-y-2.5">
                 {/* Compact Filter Chips */}
                 <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pb-0.5 -mx-1 px-1">
                   {[
@@ -652,7 +652,7 @@ export default function DashboardOverview() {
                         className={`group rounded-lg p-2 sm:p-2.5 border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                           step.completed
                             ? "bg-emerald-50/20 border-emerald-200/60 hover:bg-emerald-50/50"
-                            : "bg-white border-gray-200 hover:border-purple-300 hover:shadow-xs"
+                            : "bg-white border-gray-200 hover:border-slate-300 hover:shadow-xs"
                         }`}
                       >
                         {/* Left: Status icon & Title */}
@@ -791,10 +791,10 @@ export default function DashboardOverview() {
                       className="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex flex-col gap-2 relative"
                     >
                       <div className="flex justify-between items-start">
-                        <span className="font-bold text-indigo-600 text-xs bg-indigo-50 px-1.5 py-0.5 rounded">
+                        <span className="font-bold text-slate-600 text-xs bg-slate-50 px-1.5 py-0.5 rounded">
                           #{order.orderId || order._id?.slice(-6).toUpperCase()}
                         </span>
-                        <button className="text-gray-400 hover:text-indigo-600 absolute top-2 right-2 p-0.5">
+                        <button className="text-gray-400 hover:text-slate-600 absolute top-2 right-2 p-0.5">
                           <MoreVertical className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -1210,7 +1210,7 @@ export default function DashboardOverview() {
       {/* Floating Action Button */}
       <Link
         href="/dashboard/support"
-        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-sky-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-[0_8px_30px_rgb(14,165,233,0.35)] hover:from-sky-600 hover:to-blue-700 hover:scale-105 transition-all duration-300 z-50"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-[0_8px_30px_rgb(14,165,233,0.35)] hover:bg-blue-700 hover:scale-105 transition-all duration-300 z-50"
       >
         <Headset className="w-6 h-6" />
         <span className="absolute top-2 right-2 w-3 h-3 bg-green-400 border-2 border-blue-600 rounded-full"></span>
@@ -1230,7 +1230,7 @@ export default function DashboardOverview() {
             style={{ animation: "slideUp 0.25s ease-out" }}
           >
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-6 relative">
+            <div className="bg-slate-900 px-7 py-6 relative">
               <button
                 onClick={() => setShowSeedModal(false)}
                 className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors p-1"
@@ -1243,7 +1243,7 @@ export default function DashboardOverview() {
                 </div>
                 <h2 className="text-xl font-bold text-white">Seed Demo Data</h2>
               </div>
-              <p className="text-indigo-100 text-sm">
+              <p className="text-slate-100 text-sm">
                 Instantly populate your store with realistic electronics
                 categories and products to explore the full experience.
               </p>
@@ -1265,7 +1265,7 @@ export default function DashboardOverview() {
                   ].map((t) => (
                     <label
                       key={t.id}
-                      className={`flex items-center gap-2 p-2 rounded-xl border-2 cursor-pointer transition-all ${seedType === t.id ? "border-indigo-600 bg-indigo-50/50 text-indigo-700" : "border-gray-200 hover:border-indigo-200 text-gray-600"}`}
+                      className={`flex items-center gap-2 p-2 rounded-xl border-2 cursor-pointer transition-all ${seedType === t.id ? "border-slate-600 bg-slate-50/50 text-slate-700" : "border-gray-200 hover:border-slate-200 text-gray-600"}`}
                     >
                       <input
                         type="radio"
@@ -1289,19 +1289,19 @@ export default function DashboardOverview() {
                   What will be created
                 </p>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-indigo-50 rounded-2xl p-4 border border-indigo-100 text-center flex flex-col items-center justify-center">
-                    <div className="text-3xl font-black text-indigo-700 mb-1">
+                  <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 text-center flex flex-col items-center justify-center">
+                    <div className="text-3xl font-black text-slate-700 mb-1">
                       {seedTypeData[seedType].categories}
                     </div>
-                    <div className="text-xs font-semibold text-indigo-500">
+                    <div className="text-xs font-semibold text-slate-500">
                       Categories
                     </div>
                   </div>
-                  <div className="bg-violet-50 rounded-2xl p-4 border border-violet-100 text-center flex flex-col items-center justify-center">
-                    <div className="text-3xl font-black text-violet-700 mb-1">
+                  <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 text-center flex flex-col items-center justify-center">
+                    <div className="text-3xl font-black text-slate-700 mb-1">
                       {seedTypeData[seedType].products}
                     </div>
-                    <div className="text-xs font-semibold text-violet-500">
+                    <div className="text-xs font-semibold text-slate-500">
                       Products
                     </div>
                   </div>
@@ -1318,7 +1318,7 @@ export default function DashboardOverview() {
                 </p>
                 <div className="flex gap-3">
                   <label
-                    className={`flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 cursor-pointer transition-all ${seedLanguage === "en" ? "border-indigo-600 bg-indigo-50/50 text-indigo-700" : "border-gray-200 hover:border-indigo-200 text-gray-600"}`}
+                    className={`flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 cursor-pointer transition-all ${seedLanguage === "en" ? "border-slate-600 bg-slate-50/50 text-slate-700" : "border-gray-200 hover:border-slate-200 text-gray-600"}`}
                   >
                     <input
                       type="radio"
@@ -1331,7 +1331,7 @@ export default function DashboardOverview() {
                     <span className="font-bold">English (en)</span>
                   </label>
                   <label
-                    className={`flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 cursor-pointer transition-all ${seedLanguage === "bn" ? "border-indigo-600 bg-indigo-50/50 text-indigo-700" : "border-gray-200 hover:border-indigo-200 text-gray-600"}`}
+                    className={`flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 cursor-pointer transition-all ${seedLanguage === "bn" ? "border-slate-600 bg-slate-50/50 text-slate-700" : "border-gray-200 hover:border-slate-200 text-gray-600"}`}
                   >
                     <input
                       type="radio"
@@ -1369,7 +1369,7 @@ export default function DashboardOverview() {
                 <button
                   onClick={handleSeedDemo}
                   disabled={seedLoading || resetLoading}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-md hover:shadow-lg hover:from-violet-700 hover:to-indigo-700 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+                  className="w-full flex items-center justify-center gap-2 bg-slate-900 text-white font-bold py-3.5 rounded-2xl shadow-md hover:shadow-lg hover:bg-slate-800 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   {seedLoading ? (
                     <>

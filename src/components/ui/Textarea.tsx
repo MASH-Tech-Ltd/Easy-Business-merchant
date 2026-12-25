@@ -108,7 +108,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               )}
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-blue-200">
+              <span className="text-[11px] font-medium text-slate-700 bg-slate-50 px-2 py-0.5 rounded border border-blue-200">
                 Visual Editor
               </span>
               {maxLength && (
@@ -209,7 +209,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               onClick={() => setIsCodeView(!isCodeView)}
               className={`text-[11px] font-medium px-2 py-1 rounded flex items-center gap-1 transition-colors ${
                 isCodeView
-                  ? "bg-purple-100 text-blue-600 font-bold"
+                  ? "bg-slate-100 text-blue-600 font-bold"
                   : "hover:bg-gray-200 text-gray-500"
               }`}
               title={

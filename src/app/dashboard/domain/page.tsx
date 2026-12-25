@@ -193,7 +193,7 @@ function DisconnectModal({
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 
         {/* Red header */}
-        <div className="bg-gradient-to-br from-red-500 to-red-600 px-6 pt-8 pb-6 flex flex-col items-center gap-3">
+        <div className="bg-red-600 px-6 pt-8 pb-6 flex flex-col items-center gap-3">
           <div className="w-16 h-16 bg-white/25 rounded-full flex items-center justify-center ring-4 ring-white/30">
             <Unlink className="w-7 h-7 text-white" strokeWidth={2} />
           </div>
@@ -294,20 +294,20 @@ function ConnectNoticeModal({
           <X className="w-4 h-4" />
         </button>
 
-        <div className="bg-gradient-to-br from-[#155dfc] to-indigo-700 px-6 pt-8 pb-6 flex flex-col items-center gap-3">
+        <div className="bg-slate-900 px-6 pt-8 pb-6 flex flex-col items-center gap-3">
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center ring-4 ring-white/25">
             <Clock className="w-8 h-8 text-white animate-pulse" />
           </div>
           <div className="text-center">
             <h3 className="text-xl font-bold text-white">Domain Connection Initiated!</h3>
-            <p className="text-indigo-100 text-xs mt-0.5">DNS &amp; Free SSL Provisioning Started</p>
+            <p className="text-slate-100 text-xs mt-0.5">DNS &amp; Free SSL Provisioning Started</p>
           </div>
         </div>
 
         <div className="px-6 py-6 text-center">
-          <div className="flex items-center justify-center gap-2 px-4 py-2 bg-purple-50 border border-purple-100 rounded-xl mb-4 w-fit mx-auto max-w-full">
-            <Globe className="w-4 h-4 text-blue-600 flex-shrink-0" />
-            <span className="text-sm font-bold text-blue-600 break-all">{domain}</span>
+          <div className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg mb-4 w-fit mx-auto max-w-full">
+            <Globe className="w-4 h-4 text-slate-600 flex-shrink-0" />
+            <span className="text-sm font-bold text-slate-900 break-all">{domain}</span>
           </div>
 
           <p className="text-sm text-gray-700 leading-relaxed mb-3">
@@ -622,13 +622,13 @@ function DomainContent() {
 
           {/* ── Right ── */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="bg-gradient-to-br from-[#1E1B4B] to-[#312E81] rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
+            <div className="bg-slate-900 rounded-xl p-6 text-white border border-slate-800 relative overflow-hidden">
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
               <div className="relative z-10">
                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-emerald-400" /> Free SSL Included
                 </h3>
-                <p className="text-indigo-200 text-sm leading-relaxed">
+                <p className="text-slate-200 text-sm leading-relaxed">
                   Every custom domain automatically gets a free, auto-renewing SSL certificate. Fully secure from day one.
                 </p>
               </div>
@@ -641,7 +641,7 @@ function DomainContent() {
                   Log in to your registrar (GoDaddy, Namecheap, etc.) and add these records:
                 </p>
                 <div className="space-y-4">
-                  <div className="p-3 bg-indigo-50/80 rounded-xl border border-indigo-100 text-xs text-indigo-800 flex gap-2">
+                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700 flex gap-2">
                     <ShieldCheck className="w-4 h-4 flex-shrink-0 mt-0.5" />
                     Use CNAME flattening or ALIAS to keep your origin IP hidden.
                   </div>
@@ -676,7 +676,7 @@ export default function DomainManagementPage() {
   return (
     <Suspense fallback={
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600" />
       </div>
     }>
       <DomainContent />

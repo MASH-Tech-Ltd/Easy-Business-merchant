@@ -1026,7 +1026,7 @@ export default function ManualOrderPage() {
                             {(item.color || item.size) && (
                               <div className="flex flex-wrap gap-1.5 mt-1">
                                 {item.color && (
-                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-50 text-purple-700 border border-blue-200">
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-50 text-slate-700 border border-blue-200">
                                     Color: {item.color}
                                   </span>
                                 )}

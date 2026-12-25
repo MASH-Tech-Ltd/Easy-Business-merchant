@@ -212,7 +212,7 @@ function VideoModal({
                 {videoTitle}
               </h3>
               <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                <span className="font-mono text-indigo-400 bg-indigo-950/80 px-1.5 py-0.2 rounded border border-indigo-800/50">
+                <span className="font-mono text-slate-400 bg-slate-950/80 px-1.5 py-0.2 rounded border border-slate-800/50">
                   {activeVideo.path}
                 </span>
                 <span>• Official Tutorial Guide</span>

@@ -971,7 +971,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                           <span className="text-xs font-bold uppercase tracking-wider text-gray-600">
                             Product Variations
                           </span>
-                          <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-purple-100 text-blue-600">
+                          <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-blue-600">
                             {variants.length} {variants.length === 1 ? 'Variant' : 'Variants'}
                           </span>
                         </div>
@@ -1043,7 +1043,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                         <button 
                           type="button"
                           onClick={handleAddVariant}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-600 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors border border-blue-200"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-600 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors border border-blue-200"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Variant Option</span>

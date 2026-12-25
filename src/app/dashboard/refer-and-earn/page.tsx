@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/utils/api";
 import { toast } from "react-hot-toast";
+import { FiGift, FiCopy, FiCheck, FiArrowRight, FiCheckCircle, FiClock, FiTrendingUp, FiCreditCard } from "react-icons/fi";
 import {
   Gift,
   Copy,
@@ -103,53 +104,42 @@ export default function ReferAndEarnPage() {
   };
 
   return (
-    <div className="w-full max-w-[1700px] mx-auto p-2.5 sm:p-6 space-y-4 sm:space-y-6 pb-12">
-      {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-900 text-white p-5 sm:p-8 md:p-10 shadow-xl border border-white/10">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-10 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+    <div className="w-full h-full font-sans flex flex-col">
+      <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0 p-3 sm:p-6 space-y-4 sm:space-y-5">
+        {/* Clean Referral Summary Header */}
+        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] sm:text-xs font-semibold text-blue-200 mb-3 sm:mb-4 border border-white/10">
-              <Gift className="w-3.5 h-3.5 text-blue-300" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-2">
+              <FiGift className="w-4 h-4 text-slate-500" />
               <span>Merchant Referral Program</span>
             </div>
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl font-black tracking-tight leading-tight">
-              Refer a Merchant, Earn{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">
-                Up to 100 Points (৳100)
-              </span>
+            <h1 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
+              Refer a Merchant, Earn Up to 100 Points (৳100)
             </h1>
-            <p className="mt-2.5 sm:mt-3 text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
-              Invite friends to create their online store on MASH ECO. Your friend gets{" "}
-              <strong className="text-white font-semibold">10 Days Extra Free Trial (15 days total)</strong>. 
-              When they purchase a monthly plan, you get{" "}
-              <strong className="text-amber-300 font-semibold">20 Points (৳20)</strong>. 
-              If they subscribe to a 1-Year plan for the first time, you get{" "}
-              <strong className="text-amber-300 font-semibold">100 Points (৳100)</strong>!
+            <p className="mt-1.5 text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Invite friends to create their store on MASH ECO. They get{" "}
+              <strong className="text-slate-900 font-semibold">10 Days Extra Free Trial (15 days total)</strong>.
+              You earn <strong className="text-slate-900 font-semibold">20 Points (৳20)</strong> on monthly plans
+              and <strong className="text-slate-900 font-semibold">100 Points (৳100)</strong> on their first 1-Year plan.
             </p>
           </div>
 
-          {/* Quick Stats Pill */}
-          <div className="bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-white/15 w-full lg:w-auto min-w-0 sm:min-w-[280px]">
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 w-full lg:w-auto min-w-0 sm:min-w-[260px]">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-[10px] sm:text-xs uppercase tracking-wider text-slate-300 font-bold">
+                <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
                   Usable Points
                 </p>
-                <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-2xl sm:text-3xl font-black text-amber-300">
+                <div className="flex items-baseline gap-1.5 mt-0.5">
+                  <span className="text-2xl font-bold text-slate-900 tabular-nums">
                     {data?.wallet?.usablePoints ?? 0}
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-slate-200">
+                  <span className="text-xs font-medium text-slate-500">
                     pts (= ৳{data?.wallet?.usableTaka ?? 0})
                   </span>
                 </div>
               </div>
-              <div className="p-2.5 sm:p-3 bg-amber-400/20 text-amber-300 rounded-xl">
-                <Coins className="w-6 h-6 sm:w-7 sm:h-7" />
-              </div>
+              <FiCreditCard className="w-5 h-5 text-slate-400 shrink-0" />
             </div>
 
             <button
@@ -158,136 +148,126 @@ export default function ReferAndEarnPage() {
                 setIsWithdrawModalOpen(true);
               }}
               disabled={(data?.wallet?.usablePoints || 0) < 100}
-              className="mt-3 sm:mt-4 w-full py-2.5 px-4 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="mt-3 w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>Convert to Taka</span>
-              <ArrowRight className="w-4 h-4" />
+              <FiArrowRight className="w-3.5 h-3.5" />
             </button>
             {(data?.wallet?.usablePoints || 0) < 100 && (
-              <p className="text-[10px] sm:text-[11px] text-slate-400 text-center mt-2">
+              <p className="text-[11px] text-slate-500 text-center mt-1.5">
                 Min 100 points (৳100) needed to withdraw
               </p>
             )}
           </div>
         </div>
-      </div>
 
-      {/* Share Referral Link Box */}
-      <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-xs">
-        <h2 className="text-base sm:text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
-          <Gift className="w-5 h-5 text-blue-600 shrink-0" />
-          <span>Your Unique Referral Link</span>
-        </h2>
-        <p className="text-xs text-slate-500 mb-3 sm:mb-4 leading-relaxed">
-          Share this link with merchants. The referral code will be automatically applied on registration.
-        </p>
+        {/* Share Referral Link Box */}
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200">
+          <h2 className="text-sm sm:text-base font-semibold text-slate-900 mb-1 flex items-center gap-2">
+            <FiGift className="w-4 h-4 text-slate-500 shrink-0" />
+            <span>Your Unique Referral Link</span>
+          </h2>
+          <p className="text-xs text-slate-500 mb-3 leading-relaxed">
+            Share this link with merchants. The referral code will be automatically applied on registration.
+          </p>
 
-        <div className="flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-3">
-          <div className="flex-1 flex items-center bg-slate-50 border border-slate-200 rounded-xl sm:rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 font-mono text-xs sm:text-sm text-slate-800 break-all select-all">
-            {loading ? "Loading referral code..." : fullReferralLink}
+          <div className="flex flex-col sm:flex-row items-stretch gap-2.5">
+            <div className="flex-1 flex items-center bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800 break-all select-all">
+              {loading ? "Loading referral code..." : fullReferralLink}
+            </div>
+            <button
+              onClick={handleCopyLink}
+              disabled={loading}
+              className="w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 text-xs sm:text-sm cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <FiCheck className="w-4 h-4" />
+                  <span>Copied!</span>
+                </>
+              ) : (
+                <>
+                  <FiCopy className="w-4 h-4" />
+                  <span>Copy Link</span>
+                </>
+              )}
+            </button>
           </div>
-          <button
-            onClick={handleCopyLink}
-            disabled={loading}
-            className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl sm:rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 text-sm"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-300" />
-                <span>Copied!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                <span>Copy Link</span>
-              </>
-            )}
-          </button>
-        </div>
 
-        {/* Code pill */}
-        <div className="mt-3 sm:mt-4 flex items-center gap-2 text-xs text-slate-500">
-          <span>Referral Code:</span>
-          <span className="font-mono font-bold px-2 py-0.5 bg-slate-100 rounded text-slate-900 border border-slate-200 text-xs">
-            {data?.referralCode || "..."}
-          </span>
-        </div>
-      </div>
-
-      {/* Wallet Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {/* Usable Points */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Usable Points
-            </p>
-            <h3 className="text-xl sm:text-2xl font-bold text-emerald-600 mt-1">
-              {data?.wallet?.usablePoints ?? 0}
-            </h3>
-            <span className="text-[11px] sm:text-xs text-slate-400 mt-0.5 inline-block">
-              = ৳{data?.wallet?.usableTaka ?? 0} (Ready to withdraw)
+          <div className="mt-3 flex items-center gap-2 text-xs text-slate-500">
+            <span>Referral Code:</span>
+            <span className="font-mono font-semibold px-2 py-0.5 bg-slate-100 rounded text-slate-900 border border-slate-200 text-xs">
+              {data?.referralCode || "..."}
             </span>
           </div>
-          <div className="p-2.5 sm:p-3 bg-emerald-50 text-emerald-600 rounded-xl shrink-0">
-            <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
         </div>
 
-        {/* Pending Points */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Pending Points
-            </p>
-            <h3 className="text-xl sm:text-2xl font-bold text-amber-600 mt-1">
-              {data?.wallet?.pendingPoints ?? 0}
-            </h3>
-            <span className="text-[11px] sm:text-xs text-slate-400 mt-0.5 inline-block">
-              Unlocks when friend subscribes
-            </span>
+        {/* Wallet Stats Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          {/* Usable Points */}
+          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Usable Points</p>
+              <FiCheckCircle className="w-4 h-4 text-slate-400 shrink-0" />
+            </div>
+            <div>
+              <h3 className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
+                {data?.wallet?.usablePoints ?? 0}
+              </h3>
+              <span className="text-[11px] text-slate-400">
+                = ৳{data?.wallet?.usableTaka ?? 0} ready
+              </span>
+            </div>
           </div>
-          <div className="p-2.5 sm:p-3 bg-amber-50 text-amber-600 rounded-xl shrink-0">
-            <Clock className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
-        </div>
 
-        {/* Total Points Earned */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Lifetime Earned
-            </p>
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-              {data?.wallet?.totalPoints ?? 0}
-            </h3>
-            <span className="text-[11px] sm:text-xs text-slate-400 mt-0.5 inline-block">
-              Total referral points
-            </span>
+          {/* Pending Points */}
+          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Pending Points</p>
+              <FiClock className="w-4 h-4 text-slate-400 shrink-0" />
+            </div>
+            <div>
+              <h3 className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
+                {data?.wallet?.pendingPoints ?? 0}
+              </h3>
+              <span className="text-[11px] text-slate-400">
+                Unlocks on subscribe
+              </span>
+            </div>
           </div>
-          <div className="p-2.5 sm:p-3 bg-blue-50 text-blue-600 rounded-xl shrink-0">
-            <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
-        </div>
 
-        {/* Total Withdrawn */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Withdrawn
-            </p>
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-              ৳{data?.wallet?.totalTakaWithdrawn ?? 0}
-            </h3>
-            <span className="text-[11px] sm:text-xs text-slate-400 mt-0.5 inline-block">
-              Total paid out
-            </span>
+          {/* Total Points Earned */}
+          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Lifetime Earned</p>
+              <FiTrendingUp className="w-4 h-4 text-slate-400 shrink-0" />
+            </div>
+            <div>
+              <h3 className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
+                {data?.wallet?.totalPoints ?? 0}
+              </h3>
+              <span className="text-[11px] text-slate-400">
+                Total referral points
+              </span>
+            </div>
           </div>
-          <div className="p-2.5 sm:p-3 bg-purple-50 text-purple-600 rounded-xl shrink-0">
-            <CreditCard className="w-5 h-5 sm:w-6 sm:h-6" />
+
+          {/* Total Withdrawn */}
+          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Withdrawn</p>
+              <FiCreditCard className="w-4 h-4 text-slate-400 shrink-0" />
+            </div>
+            <div>
+              <h3 className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
+                ৳{data?.wallet?.totalTakaWithdrawn ?? 0}
+              </h3>
+              <span className="text-[11px] text-slate-400">
+                Total paid out
+              </span>
+            </div>
           </div>
         </div>
-      </div>
 
       {/* Referred Friends Section */}
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
@@ -681,6 +661,7 @@ export default function ReferAndEarnPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

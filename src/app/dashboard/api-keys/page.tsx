@@ -186,13 +186,13 @@ export default function ApiKeysPage() {
         </div>
 
         <div className="lg:col-span-1 space-y-6">
-          <div className="bg-gradient-to-br from-[#1E1B4B] to-[#312E81] rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
+          <div className="bg-slate-900 rounded-xl p-6 text-white border border-slate-800 relative overflow-hidden">
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
             <div className="relative z-10">
               <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-emerald-400" /> Secure Storage
               </h3>
-              <p className="text-indigo-200 text-sm leading-relaxed">
+              <p className="text-slate-200 text-sm leading-relaxed">
                 All API keys are encrypted. Our systems never expose your raw secret keys to anyone, including our own support team.
               </p>
             </div>

@@ -500,7 +500,7 @@ export default function ImpressionsPage() {
               <h3 className="text-base font-bold text-gray-900">Top 10 Most-Impressed Products</h3>
               <p className="text-xs text-gray-500">Products with the highest customer visibility</p>
             </div>
-            <span className="text-xs font-bold text-blue-600 bg-purple-50 px-2.5 py-1 rounded-lg">
+            <span className="text-xs font-bold text-blue-600 bg-slate-50 px-2.5 py-1 rounded-lg">
               Impressions
             </span>
           </div>
@@ -517,7 +517,7 @@ export default function ImpressionsPage() {
                 return (
                   <div
                     key={item.productId || item._id || `top-imp-${idx}`}
-                    className="p-2.5 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-purple-50/20 transition-all flex items-center gap-3"
+                    className="p-2.5 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-slate-50/20 transition-all flex items-center gap-3"
                   >
                     <span className="text-xs font-black text-gray-400 w-5 text-center">
                       #{idx + 1}
@@ -703,8 +703,8 @@ export default function ImpressionsPage() {
 
                 {/* 3 Metric Pills: Impressions, Clicks, CTR */}
                 <div className="grid grid-cols-3 gap-2 text-center pt-2 border-t border-gray-100">
-                  <div className="bg-purple-50/70 p-2 rounded-xl">
-                    <div className="text-[10px] font-bold text-purple-700 uppercase">Impressions</div>
+                  <div className="bg-slate-50/70 p-2 rounded-xl">
+                    <div className="text-[10px] font-bold text-slate-700 uppercase">Impressions</div>
                     <div className="text-sm font-black text-gray-900 mt-0.5">
                       {(prod.impressions || 0).toLocaleString()}
                     </div>
