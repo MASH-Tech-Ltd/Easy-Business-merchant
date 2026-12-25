@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import toast from 'react-hot-toast';
 import { io, Socket } from 'socket.io-client';
 import { getWsUrl } from '@/utils/api';
 import { registerMerchantFcmToken, unregisterMerchantFcmToken } from '@/utils/fcm';
@@ -109,12 +110,43 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
       joinRooms();
     }
 
+    const onStoreLogoUpdated = () => {
+      toast.success('Store logo synced!', { id: 'store-logo-sync' });
+    };
+    const onStoreLogoFailed = (p: any) => {
+      toast.error(p?.message || 'Failed to upload store logo', { id: 'store-logo-sync-err' });
+    };
+    const onThemeBannersUpdated = () => {
+      toast.success('Theme banners synced!', { id: 'theme-banners-sync' });
+    };
+    const onThemeBannersFailed = (p: any) => {
+      toast.error(p?.message || 'Failed to upload banner images', { id: 'theme-banners-sync-err' });
+    };
+    const onUserAvatarUpdated = () => {
+      toast.success('Profile avatar synced!', { id: 'user-avatar-sync' });
+    };
+    const onUserAvatarFailed = (p: any) => {
+      toast.error(p?.message || 'Failed to upload profile avatar', { id: 'user-avatar-sync-err' });
+    };
+
     currentSocket.on('connect', onConnect);
     currentSocket.on('disconnect', onDisconnect);
+    currentSocket.on('store_logo_updated', onStoreLogoUpdated);
+    currentSocket.on('store_logo_upload_failed', onStoreLogoFailed);
+    currentSocket.on('theme_banners_updated', onThemeBannersUpdated);
+    currentSocket.on('theme_banners_upload_failed', onThemeBannersFailed);
+    currentSocket.on('user_avatar_updated', onUserAvatarUpdated);
+    currentSocket.on('user_avatar_upload_failed', onUserAvatarFailed);
 
     return () => {
       currentSocket.off('connect', onConnect);
       currentSocket.off('disconnect', onDisconnect);
+      currentSocket.off('store_logo_updated', onStoreLogoUpdated);
+      currentSocket.off('store_logo_upload_failed', onStoreLogoFailed);
+      currentSocket.off('theme_banners_updated', onThemeBannersUpdated);
+      currentSocket.off('theme_banners_upload_failed', onThemeBannersFailed);
+      currentSocket.off('user_avatar_updated', onUserAvatarUpdated);
+      currentSocket.off('user_avatar_upload_failed', onUserAvatarFailed);
     };
   }, [pathname]);
 

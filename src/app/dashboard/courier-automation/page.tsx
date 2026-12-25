@@ -13,6 +13,7 @@ import {
 import { toast } from "react-hot-toast";
 import { api } from "@/utils/api";
 import { COURIER_PROVIDERS } from "@/config/couriers";
+import { FiLock } from "react-icons/fi";
 
 export default function CourierAutomation() {
   const [activeProvider, setActiveProvider] = useState("pathao");
@@ -161,49 +162,49 @@ export default function CourierAutomation() {
   };
 
   return (
-    <div className="p-3 sm:p-6 w-full max-w-[1800px] mx-auto min-h-[calc(100vh-64px)] space-y-4 sm:space-y-6">
-      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start justify-between">
-        <div>
-          <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-            <Truck className="w-6 h-6 text-blue-600" /> Courier Automation
-          </h2>
-          <p className="text-gray-500 mt-1 text-sm">
-            Configure automated order forwarding to your preferred delivery
-            partners.
-          </p>
+    <div className="w-full h-full font-sans flex flex-col">
+      <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0 p-3 sm:p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between pb-3 border-b border-gray-200">
+          <div>
+            <h2 className="text-base sm:text-lg font-semibold text-gray-900 flex items-center gap-2">
+              <Truck className="w-5 h-5 text-slate-600" /> Courier Automation
+            </h2>
+            <p className="text-gray-500 mt-0.5 text-xs sm:text-sm">
+              Configure automated order forwarding to your preferred delivery partners.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+              <Play className="w-4 h-4" /> Start Automation
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2">
-            <Play className="w-4 h-4" /> Start Automation
-          </button>
-        </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 md:gap-6 gap-4">
-        <div className="lg:col-span-1 space-y-3">
-          {globalCouriers === null ? (
-            <div className="flex justify-center py-10">
-              <RefreshCw className="w-6 h-6 text-blue-600 animate-spin" />
-            </div>
-          ) : providers.map((provider) => (
-            <button
-              key={provider.id}
-              onClick={() => {
-                if (provider.isActive === false) {
-                  toast(provider.message || 'It will be available very soon', { icon: '🔒' });
-                  return;
-                }
-                setActiveProvider(provider.id);
-                applyConfig(storedConfig[provider.id] || {});
-              }}
-              className={`relative w-full flex items-center gap-3 p-3 sm:p-4 pr-8 sm:pr-10 rounded-xl border transition-all ${
-                provider.isActive === false
-                  ? "border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed"
-                  : activeProvider === provider.id
-                  ? "border-blue-600 bg-purple-50"
-                  : "border-gray-200 bg-white hover:border-gray-300"
-              }`}
-            >
+        <div className="grid grid-cols-1 lg:grid-cols-3 md:gap-5 gap-4">
+          <div className="lg:col-span-1 space-y-2.5">
+            {globalCouriers === null ? (
+              <div className="flex justify-center py-10">
+                <RefreshCw className="w-6 h-6 text-blue-600 animate-spin" />
+              </div>
+            ) : providers.map((provider) => (
+              <button
+                key={provider.id}
+                onClick={() => {
+                  if (provider.isActive === false) {
+                    toast(provider.message || 'It will be available very soon', { icon: '🔒' });
+                    return;
+                  }
+                  setActiveProvider(provider.id);
+                  applyConfig(storedConfig[provider.id] || {});
+                }}
+                className={`relative w-full flex items-center gap-3 p-3 sm:p-3.5 pr-8 sm:pr-10 rounded-lg border transition-all cursor-pointer ${
+                  provider.isActive === false
+                    ? "border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed"
+                    : activeProvider === provider.id
+                    ? "border-blue-600 bg-blue-50/50"
+                    : "border-gray-200 bg-white hover:border-gray-300"
+                }`}
+              >
               <div className="w-10 h-10 bg-white rounded-lg border border-gray-100 flex items-center justify-center p-1 flex-shrink-0">
                 {provider.icon ? (
                   <img src={provider.icon} alt={provider.name} className="w-full h-full object-contain" />
@@ -356,10 +357,10 @@ export default function CourierAutomation() {
 
                 {/* Pathao-only: Account credentials for OAuth token generation */}
                 {activeProvider === "pathao" && (
-                  <div className="border border-amber-100 bg-amber-50 rounded-xl p-4 space-y-3">
-                    <p className="text-xs text-amber-700 font-medium">
-                      🔐 Your Pathao account login — used to auto-generate access
-                      tokens. Stored encrypted & never shared.
+                  <div className="border border-slate-200 bg-slate-50/70 rounded-lg p-3.5 sm:p-4 space-y-3">
+                    <p className="text-xs text-slate-600 font-medium flex items-center gap-1.5">
+                      <FiLock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                      <span>Your Pathao account login — used to auto-generate access tokens. Stored encrypted &amp; never shared.</span>
                     </p>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -416,6 +417,7 @@ export default function CourierAutomation() {
             </>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

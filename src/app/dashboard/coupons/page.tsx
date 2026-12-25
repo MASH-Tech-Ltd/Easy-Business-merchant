@@ -432,89 +432,71 @@ export default function CouponsPage() {
   };
 
   return (
-    <div className="w-full p-4 sm:p-6 space-y-5">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center">
-              <Ticket className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
-                Discount & Coupons
-              </h1>
-              <p className="text-xs sm:text-sm text-gray-500">
-                Create, monitor, and manage store discount codes & redemptions
-              </p>
-            </div>
+    <div className="w-full h-full font-sans flex flex-col">
+      <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        {/* Summary Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 p-2.5 sm:p-4 border-b border-gray-200 bg-white shrink-0">
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Total Coupons</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums mt-0.5">
+              {summary.totalCoupons} <span className="text-xs font-normal text-slate-400">/ {summary.maxCoupons}</span>
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Active Coupons</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums mt-0.5">{summary.activeCoupons}</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Total Redemptions</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums mt-0.5">{summary.totalRedemptions}</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Total Discount Given</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums mt-0.5">
+              ৳{Number(summary.totalDiscountGiven || 0).toLocaleString()}
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 col-span-2 sm:col-span-1">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Remaining Slots</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums mt-0.5">{summary.availableSlots}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 shadow-xs">
-            Total Coupons:{' '}
+        {/* Action & Limit Bar */}
+        <div className="p-3 sm:p-4 border-b border-gray-200 bg-[#fcfcfc] flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="text-xs font-semibold text-gray-700">
+            Slots Used:{' '}
             <span className={isLimitReached ? 'text-red-600 font-bold' : 'text-blue-600 font-bold'}>
               {summary.totalCoupons} / {summary.maxCoupons}
             </span>
             <span className="mx-2 text-gray-300">|</span>
-            Available Slots:{' '}
-            <span className="font-bold text-gray-900">{summary.availableSlots}</span>
+            Available: <span className="font-bold text-gray-900">{summary.availableSlots}</span>
           </div>
 
           <button
             onClick={openCreateModal}
             disabled={isLimitReached}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create Coupon</span>
           </button>
         </div>
-      </div>
 
-      {/* 20-Coupon Limit Banner */}
-      {isLimitReached && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-start gap-3 text-amber-800 text-xs sm:text-sm">
-          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
-          <div>
-            <strong>Coupon limit reached ({summary.maxCoupons} / {summary.maxCoupons}).</strong>{' '}
-            Expired or deactivated coupons still count toward your store limit. Edit an existing
-            coupon or delete an unused coupon to free up a slot.
+        {/* 20-Coupon Limit Banner */}
+        {isLimitReached && (
+          <div className="mx-3 sm:mx-4 mt-3 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 flex items-start gap-3 text-amber-800 text-xs sm:text-sm">
+            <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+            <div>
+              <strong>Coupon limit reached ({summary.maxCoupons} / {summary.maxCoupons}).</strong>{' '}
+              Expired or deactivated coupons still count toward your store limit. Edit an existing
+              coupon or delete an unused coupon to free up a slot.
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
-          <p className="text-xs font-medium text-gray-500">Total Coupons</p>
-          <p className="text-xl font-bold text-gray-900 mt-1">
-            {summary.totalCoupons} <span className="text-xs font-normal text-gray-400">/ {summary.maxCoupons}</span>
-          </p>
-        </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
-          <p className="text-xs font-medium text-gray-500">Active Coupons</p>
-          <p className="text-xl font-bold text-emerald-600 mt-1">{summary.activeCoupons}</p>
-        </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
-          <p className="text-xs font-medium text-gray-500">Total Redemptions</p>
-          <p className="text-xl font-bold text-gray-900 mt-1">{summary.totalRedemptions}</p>
-        </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
-          <p className="text-xs font-medium text-gray-500">Total Discount Given</p>
-          <p className="text-xl font-bold text-blue-600 mt-1">
-            ৳{Number(summary.totalDiscountGiven || 0).toLocaleString()}
-          </p>
-        </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs col-span-2 sm:col-span-1">
-          <p className="text-xs font-medium text-gray-500">Remaining Slots</p>
-          <p className="text-xl font-bold text-gray-900 mt-1">{summary.availableSlots}</p>
-        </div>
-      </div>
-
-      {/* Filters & Search */}
-      <div className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-xs space-y-3">
+        {/* Filters & Search */}
+        <div className="p-3 sm:p-4 border-b border-gray-200 bg-white space-y-3 shrink-0">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
           <div className="relative lg:col-span-2">
             <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -1346,6 +1328,7 @@ export default function CouponsPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

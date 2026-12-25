@@ -6,6 +6,7 @@ import { ArrowLeft, Send, Clock, CircleDot, CheckCircle, Clock3 } from 'lucide-r
 import toast from 'react-hot-toast';
 import { api } from '@/utils/api';
 import { useSocket } from '@/context/SocketContext';
+import { FiArrowLeft, FiSend, FiClock, FiCheckCircle } from 'react-icons/fi';
 
 const extractBackendErrorMessage = (error: any, fallbackMsg: string): string => {
   if (error.response?.data) {
@@ -182,124 +183,124 @@ export default function SupportDetailsPage() {
   }
 
   return (
-    <div className="p-6 w-full max-w-[1800px] mx-auto min-h-[calc(100vh-64px)] flex flex-col">
-      <div className="flex items-center gap-4 mb-6 shrink-0 justify-between">
-        <div className="flex items-center gap-4 flex-1 min-w-0">
-          <button 
+    <div className="w-full h-[calc(100vh-64px)] font-sans flex flex-col bg-white border-t border-gray-200">
+      {/* Sticky Header */}
+      <div className="px-3 sm:px-6 py-3 sm:py-3.5 border-b border-gray-200 bg-white flex items-center justify-between gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 flex-1 min-w-0">
+          <button
             onClick={() => router.push('/dashboard/support')}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-500"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors text-gray-600 shrink-0 cursor-pointer"
+            title="Back to Support"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <FiArrowLeft className="w-4 h-4" />
           </button>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 mb-1">
-              <h1 className="text-xl font-bold text-gray-900 truncate">{ticket.subject}</h1>
-              <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${getStatusColor(ticket.status)}`}>
-                <CircleDot className="w-3 h-3" />
-                {ticket.status}
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-sm sm:text-base font-semibold text-gray-900 truncate">{ticket.subject}</h1>
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold border shrink-0 ${getStatusColor(ticket.status)}`}>
+                {ticket.status.replace('_', ' ')}
               </span>
             </div>
-            <div className="text-sm text-gray-500 flex items-center gap-2">
-              <span>Ticket ID: {ticket.ticketId}</span>
+            <div className="text-[11px] sm:text-xs text-gray-500 flex items-center gap-1.5 mt-0.5 truncate">
+              <span className="font-mono">#{ticket.ticketId}</span>
               <span>•</span>
-              <span>Created on {new Date(ticket.createdAt).toLocaleString()}</span>
+              <span className="truncate">{new Date(ticket.createdAt).toLocaleString()}</span>
             </div>
           </div>
         </div>
-        
-        {/* Admin actions removed per request */}
       </div>
 
-      <div className="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden min-h-0">
-        <div className="flex-1 overflow-y-auto p-6 bg-gray-50/50 space-y-6">
-          {ticket.messages.map((msg: any, idx: number) => {
-            const isMerchant = msg.senderType === 'MERCHANT';
-            return (
-              <div key={idx} className={`flex ${isMerchant ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-5 py-3.5 shadow-sm ${
-                  isMerchant 
-                    ? 'bg-blue-600 text-white rounded-br-sm' 
-                    : 'bg-white border border-gray-100 text-gray-800 rounded-bl-sm'
-                }`}>
-                  <div className="text-[11px] font-medium opacity-70 mb-1.5 flex items-center gap-1.5">
-                    <span className="font-bold">{isMerchant ? (msg.senderId?.name || 'You') : 'Support Team'}</span>
-                    <span className="opacity-50">•</span>
-                    <Clock className="w-3 h-3" />
-                    {new Date(msg.createdAt || msg._id.getTimestamp?.() || Date.now()).toLocaleString()}
-                  </div>
-                  <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{msg.message}</p>
+      {/* Messages Area */}
+      <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 bg-slate-50/70 space-y-3 sm:space-y-4">
+        {ticket.messages.map((msg: any, idx: number) => {
+          const isMerchant = msg.senderType === 'MERCHANT';
+          return (
+            <div key={idx} className={`flex ${isMerchant ? 'justify-end' : 'justify-start'}`}>
+              <div className={`max-w-[88%] sm:max-w-[72%] rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 ${
+                isMerchant
+                  ? 'bg-blue-600 text-white rounded-br-xs'
+                  : 'bg-white border border-slate-200 text-slate-800 rounded-bl-xs'
+              }`}>
+                <div className={`text-[10px] sm:text-[11px] font-medium mb-1 flex items-center gap-1.5 ${isMerchant ? 'text-blue-100' : 'text-slate-400'}`}>
+                  <span className={`font-semibold ${isMerchant ? 'text-white' : 'text-slate-700'}`}>
+                    {isMerchant ? (msg.senderId?.name || 'You') : 'Support Team'}
+                  </span>
+                  <span>•</span>
+                  <FiClock className="w-3 h-3 shrink-0" />
+                  <span>{new Date(msg.createdAt || msg._id.getTimestamp?.() || Date.now()).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
+                <p className="whitespace-pre-wrap text-xs sm:text-sm leading-relaxed">{msg.message}</p>
               </div>
-            );
-          })}
-          <div ref={messagesEndRef} />
-        </div>
-
-        {isTyping && (
-          <div className="px-6 py-2 bg-gray-50/50 text-xs text-gray-500 italic border-t border-gray-100 flex items-center gap-2">
-            <span className="flex gap-1">
-              <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-              <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-              <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
-            </span>
-            Support Team is typing...
-          </div>
-        )}
-
-        {ticket.status === 'RESOLVED' || ticket.status === 'CLOSED' ? (
-          <div className="p-4 bg-gray-50 border-t border-gray-100 text-center text-gray-500 text-sm flex items-center justify-center gap-2 h-[92px]">
-            <CheckCircle className="w-5 h-5 text-gray-400" />
-            This ticket is {ticket.status.toLowerCase()}. You cannot reply to this conversation.
-          </div>
-        ) : (
-          <div className="p-4 bg-white border-t border-gray-100">
-            <form onSubmit={handleReply} className="flex items-end gap-3">
-              <div className="flex-1 relative">
-                <textarea
-                  value={replyMessage}
-                  onChange={(e) => {
-                    setReplyMessage(e.target.value);
-                    if (socket) {
-                      // Try to get user name from local storage or fallback to "Merchant"
-                      const userStr = localStorage.getItem('merchantUser') || sessionStorage.getItem('merchantUser') || localStorage.getItem('user') || sessionStorage.getItem('user');
-                      let name = 'Merchant';
-                      if (userStr) {
-                        try {
-                          const user = JSON.parse(userStr);
-                          if (user.name) name = user.name;
-                        } catch(err) {}
-                      }
-                      socket.emit('typing_start', { ticketId: ticket.ticketId, senderName: name });
-                      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
-                      typingTimeoutRef.current = setTimeout(() => {
-                        socket.emit('typing_end', { ticketId: ticket.ticketId });
-                      }, 2000);
-                    }
-                  }}
-                  maxLength={1000}
-                  placeholder="Type your message here (max 1000 characters)..."
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 resize-none max-h-32 min-h-[60px]"
-                  rows={2}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      if (socket) socket.emit('typing_end', { ticketId: ticket.ticketId });
-                      handleReply(e);
-                    }
-                  }}
-                />
-              </div>
-              <button 
-                type="submit"
-                disabled={sending || !replyMessage.trim()}
-                className="bg-blue-600 hover:bg-blue-700 text-white p-3.5 rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center shrink-0 shadow-sm shadow-blue-200 h-[60px] w-[60px]"
-              >
-                <Send className="w-5 h-5" />
-              </button>
-            </form>
-          </div>
-        )}
+            </div>
+          );
+        })}
+        <div ref={messagesEndRef} />
       </div>
+
+      {isTyping && (
+        <div className="px-4 sm:px-6 py-2 bg-slate-50 text-xs text-slate-500 italic border-t border-gray-200 flex items-center gap-2 shrink-0">
+          <span className="flex gap-1">
+            <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+            <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+            <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+          </span>
+          Support Team is typing...
+        </div>
+      )}
+
+      {ticket.status === 'RESOLVED' || ticket.status === 'CLOSED' ? (
+        <div className="p-3 sm:p-4 bg-slate-50 border-t border-gray-200 text-center text-slate-500 text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0">
+          <FiCheckCircle className="w-4 h-4 text-slate-400 shrink-0" />
+          <span>This ticket is {ticket.status.toLowerCase()}. You cannot reply to this conversation.</span>
+        </div>
+      ) : (
+        <div className="p-2.5 sm:p-4 bg-white border-t border-gray-200 shrink-0">
+          <form onSubmit={handleReply} className="flex items-end gap-2 sm:gap-3">
+            <div className="flex-1 relative">
+              <textarea
+                value={replyMessage}
+                onChange={(e) => {
+                  setReplyMessage(e.target.value);
+                  if (socket) {
+                    const userStr = localStorage.getItem('merchantUser') || sessionStorage.getItem('merchantUser') || localStorage.getItem('user') || sessionStorage.getItem('user');
+                    let name = 'Merchant';
+                    if (userStr) {
+                      try {
+                        const user = JSON.parse(userStr);
+                        if (user.name) name = user.name;
+                      } catch(err) {}
+                    }
+                    socket.emit('typing_start', { ticketId: ticket.ticketId, senderName: name });
+                    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+                    typingTimeoutRef.current = setTimeout(() => {
+                      socket.emit('typing_end', { ticketId: ticket.ticketId });
+                    }, 2000);
+                  }
+                }}
+                maxLength={1000}
+                placeholder="Type your message here (max 1000 characters)..."
+                className="w-full bg-white border border-gray-300 rounded-lg px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 resize-none max-h-32 min-h-[44px] sm:min-h-[52px]"
+                rows={2}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (socket) socket.emit('typing_end', { ticketId: ticket.ticketId });
+                    handleReply(e);
+                  }
+                }}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={sending || !replyMessage.trim()}
+              className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center shrink-0 h-[44px] w-[44px] sm:h-[52px] sm:w-[52px] cursor-pointer"
+              title="Send reply"
+            >
+              <FiSend className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

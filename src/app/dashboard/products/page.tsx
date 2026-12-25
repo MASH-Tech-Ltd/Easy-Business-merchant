@@ -7,6 +7,8 @@ import { api } from '@/utils/api';
 import { getMerchantProductThumbnailUrl } from '@/utils/imageOptimizer';
 import { useSocket } from '@/context/SocketContext';
 import toast from 'react-hot-toast';
+import { PageStatsGrid } from '@/components/ui/PageStatsGrid';
+import { FiPackage, FiCheckCircle, FiAlertTriangle, FiXCircle } from 'react-icons/fi';
 
 interface Product {
   _id: string;
@@ -47,6 +49,7 @@ export default function ProductsPage() {
   const [limit] = useState(10);
   const [totalPages, setTotalPages] = useState(globalTotalPages);
   const [totalRecords, setTotalRecords] = useState(globalTotalRecords);
+  const [productStats, setProductStats] = useState({ total: 0, active: 0, lowStock: 0, outOfStock: 0 });
 
   // Filters
   const [search, setSearch] = useState('');
@@ -155,6 +158,9 @@ export default function ProductsPage() {
       setProducts(newProducts);
       setTotalPages(newTotalPages);
       setTotalRecords(newTotalRecords);
+      if (response.data.meta?.stats) {
+        setProductStats(response.data.meta.stats);
+      }
     } catch (error) {
       console.error('Error fetching products:', error);
       toast.error('Failed to load products');
@@ -301,6 +307,38 @@ export default function ProductsPage() {
   return (
     <div className="w-full h-full font-sans flex flex-col">
       <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        <PageStatsGrid
+          items={[
+            {
+              label: 'Total Products',
+              value: productStats.total || totalRecords,
+              icon: <FiPackage className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: 'bg-slate-100',
+              iconTextClass: 'text-slate-700',
+            },
+            {
+              label: 'Active Products',
+              value: productStats.active,
+              icon: <FiCheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: 'bg-emerald-50',
+              iconTextClass: 'text-emerald-600',
+            },
+            {
+              label: 'Low Stock (1-3)',
+              value: productStats.lowStock,
+              icon: <FiAlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: 'bg-amber-50',
+              iconTextClass: 'text-amber-600',
+            },
+            {
+              label: 'Out of Stock',
+              value: productStats.outOfStock,
+              icon: <FiXCircle className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: 'bg-rose-50',
+              iconTextClass: 'text-rose-600',
+            },
+          ]}
+        />
         {/* Filters Bar */}
         <div className="p-3 sm:p-4 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-3 bg-[#fcfcfc] shrink-0">
           <div className="relative w-full sm:w-80">

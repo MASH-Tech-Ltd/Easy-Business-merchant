@@ -79,135 +79,113 @@ export default function SmsAlertsPage() {
   const meta = stats?.meta || { page: 1, limit: 15, total: 0, totalPages: 1 };
 
   return (
-    <div className="w-full p-4 sm:p-6 lg:p-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-            <MessageSquare className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">SMS Alerts &amp; Usage</h1>
-            <p className="text-xs text-gray-500">
-              Track your SMS add-on quota, new-order alerts, and customer confirmation messages.
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => fetchStats(page)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          <span>Refresh</span>
-        </button>
-      </div>
-
-      {/* Add-on Quota Banner */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div>
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              SMS Add-on Quota
-            </p>
-            <h2 className="text-base font-bold text-gray-900 mt-0.5">
-              {quota?.hasAddon ? quota.addonName || 'New Order SMS Alert' : 'No Active SMS Add-on'}
-            </h2>
+    <div className="w-full h-full font-sans flex flex-col">
+      <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        {/* 4 Summary Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 p-2.5 sm:p-4 border-b border-gray-200 bg-white shrink-0">
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Total SMS Sent</p>
+              <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
+            </div>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">{stats?.totalSent || 0}</p>
           </div>
 
-          {quota?.hasAddon ? (
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-              {quota.used} / {quota.limit} Used ({quota.remaining} Remaining)
-            </span>
-          ) : (
-            <Link
-              href="/dashboard/subscription/addons"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors"
-            >
-              <span>Activate SMS Add-on</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          )}
-        </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">New Order Alerts</p>
+              <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
+            </div>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">{stats?.orderOfflineSent || 0}</p>
+          </div>
 
-        {quota?.hasAddon ? (
-          <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all ${
-                quota.remaining === 0
-                  ? 'bg-red-500'
-                  : pct >= 85
-                    ? 'bg-amber-500'
-                    : 'bg-blue-600'
-              }`}
-              style={{ width: `${Math.max(2, pct)}%` }}
-            />
-          </div>
-        ) : (
-          <p className="text-xs text-gray-500">
-            Activate the <strong>New Order SMS Alert</strong> add-on (200 SMS / 120 BDT) to receive
-            new-order SMS alerts and send English order confirmation SMS directly to customers.
-          </p>
-        )}
-      </div>
-
-      {/* 4 Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-gray-500">Total SMS Sent</p>
-            <p className="text-2xl font-bold text-gray-900 mt-1">{stats?.totalSent || 0}</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-gray-100 text-gray-700 flex items-center justify-center">
-            <Send className="w-4 h-4" />
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-indigo-600">New Order Alerts</p>
-            <p className="text-2xl font-bold text-gray-900 mt-1">{stats?.orderOfflineSent || 0}</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <ShoppingBag className="w-4 h-4" />
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-emerald-600">Order Confirmations</p>
-            <p className="text-2xl font-bold text-gray-900 mt-1">
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Order Confirmations</p>
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
+            </div>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">
               {stats?.orderConfirmationSent || 0}
             </p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <CheckCircle2 className="w-4 h-4" />
+
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Failed</p>
+              <AlertTriangle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
+            </div>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">{stats?.totalFailed || 0}</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-rose-600">Failed</p>
-            <p className="text-2xl font-bold text-gray-900 mt-1">{stats?.totalFailed || 0}</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-            <AlertTriangle className="w-4 h-4" />
-          </div>
-        </div>
-      </div>
+        {/* Add-on Quota Banner */}
+        <div className="p-3 sm:p-4 border-b border-gray-200 bg-[#fcfcfc] shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+            <div className="flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-slate-500 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-gray-900">
+                {quota?.hasAddon ? quota.addonName || 'New Order SMS Alert' : 'No Active SMS Add-on'}
+              </span>
+            </div>
 
-      {/* Detailed SMS History Table */}
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
-        <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-          <h3 className="text-sm font-bold text-gray-900">SMS Delivery History</h3>
-          <span className="text-xs text-gray-500">
-            Total {meta.total} message{meta.total === 1 ? '' : 's'}
-          </span>
+            <div className="flex items-center gap-2">
+              {quota?.hasAddon ? (
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  {quota.used} / {quota.limit} Used ({quota.remaining} Remaining)
+                </span>
+              ) : (
+                <Link
+                  href="/dashboard/subscription/addons"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
+                >
+                  <span>Activate SMS Add-on</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={() => fetchStats(page)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          {quota?.hasAddon ? (
+            <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all ${
+                  quota.remaining === 0
+                    ? 'bg-red-500'
+                    : pct >= 85
+                      ? 'bg-amber-500'
+                      : 'bg-blue-600'
+                }`}
+                style={{ width: `${Math.max(2, pct)}%` }}
+              />
+            </div>
+          ) : (
+            <p className="text-xs text-gray-500">
+              Activate the <strong>New Order SMS Alert</strong> add-on (200 SMS / 120 BDT) to receive
+              new-order SMS alerts and send English order confirmation SMS directly to customers.
+            </p>
+          )}
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-gray-50 text-gray-500 border-b border-gray-100">
+        {/* Detailed SMS History Table */}
+        <div className="flex-1 flex flex-col min-h-0">
+          <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between bg-white">
+            <h3 className="text-xs sm:text-sm font-semibold text-gray-900">SMS Delivery History</h3>
+            <span className="text-xs text-gray-500">
+              Total {meta.total} message{meta.total === 1 ? '' : 's'}
+            </span>
+          </div>
+
+          <div className="overflow-x-auto flex-1">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-gray-50/70 text-[11px] font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
               <tr>
                 <th className="py-3 px-4 font-bold">Status</th>
                 <th className="py-3 px-4 font-bold">Type</th>
@@ -295,6 +273,7 @@ export default function SmsAlertsPage() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

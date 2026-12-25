@@ -591,9 +591,12 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (!isAuthenticated) return;
-    const shouldCheck = sessionStorage.getItem("showPendingOrderAlert") === "1";
-    if (!shouldCheck) return;
+    const isFreshLogin = sessionStorage.getItem("showPendingOrderAlert") === "1";
+    const alreadyShownInSession = sessionStorage.getItem("pendingOrderAlertShownInSession") === "1";
+    if (!isFreshLogin && alreadyShownInSession) return;
+
     sessionStorage.removeItem("showPendingOrderAlert");
+    sessionStorage.setItem("pendingOrderAlertShownInSession", "1");
 
     const checkPendingOrders = async () => {
       try {

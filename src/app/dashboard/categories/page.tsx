@@ -14,7 +14,10 @@ import {
 import Link from "next/link";
 import { api } from "@/utils/api";
 import { getMerchantCategoryThumbnailUrl } from '@/utils/imageOptimizer';
+import { useSocket } from "@/context/SocketContext";
 import toast from "react-hot-toast";
+import { PageStatsGrid } from "@/components/ui/PageStatsGrid";
+import { FiGrid, FiCheckCircle, FiPauseCircle, FiBox } from "react-icons/fi";
 
 interface Category {
   _id: string;
@@ -42,9 +45,11 @@ export default function CategoriesPage() {
   const [limit] = useState(10);
   const [totalPages, setTotalPages] = useState(globalTotalPages);
   const [totalRecords, setTotalRecords] = useState(globalTotalRecords);
+  const [categoryStats, setCategoryStats] = useState({ total: 0, active: 0, inactive: 0, products: 0 });
 
   // Filters
   const [search, setSearch] = useState("");
+  const { socket } = useSocket();
 
   // Modals
   const [deleteCategory, setDeleteCategory] = useState<Category | null>(null);
@@ -53,6 +58,51 @@ export default function CategoriesPage() {
   useEffect(() => {
     fetchCategories();
   }, [page, search]);
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleCategoryImageUpdated = (payload: {
+      categoryId: string;
+      image: { secure_url: string; public_id?: string };
+      name?: string;
+    }) => {
+      if (!payload?.categoryId) return;
+      setCategories((prev) => {
+        const next = prev.map((c) =>
+          c._id === payload.categoryId ? { ...c, image: payload.image } : c
+        );
+        globalCategoriesCache = next;
+        return next;
+      });
+      toast.success(
+        payload.name
+          ? `Image synced for "${payload.name}"`
+          : "Category image synced!",
+        { id: `cat-img-sync-${payload.categoryId}` }
+      );
+    };
+
+    const handleCategoryImageFailed = (payload: {
+      categoryId: string;
+      message?: string;
+      name?: string;
+    }) => {
+      toast.error(
+        payload?.message ||
+          `Failed to upload image for ${payload?.name || "category"}`,
+        { id: `cat-img-sync-err-${payload?.categoryId || "unknown"}` }
+      );
+    };
+
+    socket.on("category_image_updated", handleCategoryImageUpdated);
+    socket.on("category_image_upload_failed", handleCategoryImageFailed);
+
+    return () => {
+      socket.off("category_image_updated", handleCategoryImageUpdated);
+      socket.off("category_image_upload_failed", handleCategoryImageFailed);
+    };
+  }, [socket]);
 
   const fetchCategories = async () => {
     if (categories.length === 0) setLoading(true);
@@ -71,6 +121,9 @@ export default function CategoriesPage() {
       setCategories(newCategories);
       setTotalPages(newTotalPages);
       setTotalRecords(newTotalRecords);
+      if (response.data.meta?.stats) {
+        setCategoryStats(response.data.meta.stats);
+      }
     } catch (error) {
       console.error("Error fetching categories:", error);
       toast.error("Failed to load categories");
@@ -101,6 +154,38 @@ export default function CategoriesPage() {
   return (
     <div className="w-full h-full font-sans flex flex-col">
       <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        <PageStatsGrid
+          items={[
+            {
+              label: "Total Categories",
+              value: categoryStats.total || totalRecords,
+              icon: <FiGrid className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-slate-100",
+              iconTextClass: "text-slate-700",
+            },
+            {
+              label: "Active Categories",
+              value: categoryStats.active,
+              icon: <FiCheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-emerald-50",
+              iconTextClass: "text-emerald-600",
+            },
+            {
+              label: "Inactive / Draft",
+              value: categoryStats.inactive,
+              icon: <FiPauseCircle className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-amber-50",
+              iconTextClass: "text-amber-600",
+            },
+            {
+              label: "Active Products",
+              value: categoryStats.products,
+              icon: <FiBox className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-blue-50",
+              iconTextClass: "text-blue-600",
+            },
+          ]}
+        />
         {/* Filters Bar */}
         <div className="p-3 sm:p-4 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-3 bg-[#fcfcfc] shrink-0">
           <div className="relative w-full sm:w-80">
@@ -197,16 +282,18 @@ export default function CategoriesPage() {
                 </div>
 
                 {/* Action Buttons Top Right */}
-                <div className="absolute top-3 right-3 flex justify-end gap-1.5">
+                <div className="absolute top-3 right-3 inline-flex items-center rounded-lg border border-gray-200 bg-white divide-x divide-gray-200 overflow-hidden">
                   <Link
                     href={`/dashboard/categories/${category._id}/edit`}
-                    className="w-7 h-7 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-lg transition-colors"
+                    className="w-7 h-7 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+                    title="Edit Category"
                   >
                     <Edit className="w-3.5 h-3.5" />
                   </Link>
                   <button
                     onClick={() => setDeleteCategory(category)}
-                    className="w-7 h-7 flex items-center justify-center bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 rounded-lg transition-colors"
+                    className="w-7 h-7 flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50/80 transition-colors cursor-pointer"
+                    title="Delete Category"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -334,18 +421,18 @@ export default function CategoriesPage() {
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center justify-center gap-2">
+                    <td className="px-6 py-4 text-center">
+                      <div className="inline-flex items-center rounded-lg border border-gray-200 bg-white divide-x divide-gray-200 overflow-hidden shadow-xs">
                         <Link
                           href={`/dashboard/categories/${category._id}/edit`}
-                          className="w-8 h-8 flex items-center justify-center bg-[#fff4ed] text-[#f97316] hover:bg-orange-100 rounded-xl transition-colors tooltip"
+                          className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors tooltip"
                           title="Edit Category"
                         >
                           <Edit className="w-4 h-4" />
                         </Link>
                         <button
                           onClick={() => setDeleteCategory(category)}
-                          className="w-8 h-8 flex items-center justify-center bg-[#fef2f2] text-[#ef4444] hover:bg-red-100 rounded-xl transition-colors tooltip"
+                          className="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50/80 transition-colors tooltip cursor-pointer"
                           title="Delete Category"
                         >
                           <Trash2 className="w-4 h-4" />

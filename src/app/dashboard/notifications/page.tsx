@@ -83,14 +83,17 @@ export default function NotificationsPage() {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        {/* Actions Bar Inside Card */}
+    <div className="w-full h-full font-sans flex flex-col">
+      <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        {/* Actions Bar */}
         {unreadCount > 0 && (
-          <div className="p-4 border-b border-gray-100 flex justify-end bg-gray-50/30">
+          <div className="p-3 sm:p-4 border-b border-gray-200 flex items-center justify-between bg-[#fcfcfc] shrink-0">
+            <span className="text-xs sm:text-sm font-medium text-slate-600">
+              {unreadCount} unread notification{unreadCount === 1 ? '' : 's'}
+            </span>
             <button 
               onClick={markAllAsRead}
-              className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-[#401ba0] hover:bg-purple-50 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-purple-100 shrink-0"
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 px-3 py-1.5 rounded-lg transition-colors border border-blue-200/80 shrink-0 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               Mark all as read
@@ -121,15 +124,15 @@ export default function NotificationsPage() {
                 <div
                   key={notification._id}
                   onClick={() => handleNotificationClick(notification)}
-                  className={`p-6 flex items-start gap-4 hover:bg-gray-50 transition-colors cursor-pointer ${
-                    !notification.read ? 'bg-purple-50/10' : ''
+                  className={`p-4 sm:px-6 sm:py-4 flex items-start gap-3.5 hover:bg-gray-50 transition-colors cursor-pointer ${
+                    !notification.read ? 'bg-blue-50/30' : ''
                   }`}
                 >
-                  <div className="shrink-0 mt-1">
+                  <div className="shrink-0 mt-1.5">
                     {!notification.read ? (
-                      <div className="w-2.5 h-2.5 bg-blue-600 rounded-full shadow-[0_0_8px_rgba(80,34,195,0.4)]"></div>
+                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
                     ) : (
-                      <div className="w-2.5 h-2.5 bg-transparent border-2 border-gray-300 rounded-full"></div>
+                      <div className="w-2 h-2 bg-transparent border border-gray-300 rounded-full"></div>
                     )}
                   </div>
                   

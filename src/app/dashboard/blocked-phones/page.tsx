@@ -119,24 +119,22 @@ export default function BlockedPhonesPage() {
     <div className="w-full h-full font-sans flex flex-col">
       <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
         {/* Top Info Banner */}
-        <div className="p-3.5 sm:p-6 border-b border-gray-200 bg-white shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-              <ShieldAlert className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-gray-900">
+        <div className="p-3 sm:p-4 border-b border-gray-200 bg-white shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 shrink-0" />
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-semibold text-gray-900">
                 Store Phone Blocklist ({totalRecords})
               </h2>
-              <p className="text-xs sm:text-sm text-gray-500">
-                Blocked phone numbers are restricted from placing orders <strong>only on your store</strong>. Other stores are unaffected.
+              <p className="text-xs text-gray-500">
+                Blocked phone numbers are restricted from placing orders <strong>only on your store</strong>.
               </p>
             </div>
           </div>
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-[#401b9c] text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
             Block Phone Number

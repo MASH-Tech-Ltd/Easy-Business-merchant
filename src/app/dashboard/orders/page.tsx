@@ -26,6 +26,8 @@ import {
 } from "lucide-react";
 import { api } from "@/utils/api";
 import { toast } from "react-hot-toast";
+import { PageStatsGrid } from "@/components/ui/PageStatsGrid";
+import { FiShoppingBag, FiClock, FiTruck, FiCheckCircle } from "react-icons/fi";
 import { EditOrderModal } from "./EditOrderModal";
 import { CourierModal } from "./CourierModal";
 import { getCourierTrackingUrl, getCourierIcon } from "@/config/couriers";
@@ -79,6 +81,7 @@ export default function OrdersPage() {
   const [limit] = useState(10);
   const [totalPages, setTotalPages] = useState(globalTotalPages);
   const [totalRecords, setTotalRecords] = useState(globalTotalRecords);
+  const [orderStats, setOrderStats] = useState({ total: 0, pending: 0, confirmed: 0, delivered: 0 });
 
   // Filters
   const [search, setSearch] = useState("");
@@ -202,6 +205,9 @@ export default function OrdersPage() {
       setOrders(newOrders);
       setTotalPages(newTotalPages);
       setTotalRecords(newTotalRecords);
+      if (response.data.meta?.stats) {
+        setOrderStats(response.data.meta.stats);
+      }
     } catch (error) {
       console.error("Error fetching orders:", error);
     } finally {
@@ -482,6 +488,38 @@ export default function OrdersPage() {
   return (
     <div className="w-full h-full font-sans flex flex-col">
       <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        <PageStatsGrid
+          items={[
+            {
+              label: "Total Orders",
+              value: orderStats.total || totalRecords,
+              icon: <FiShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-slate-100",
+              iconTextClass: "text-slate-700",
+            },
+            {
+              label: "Pending Orders",
+              value: orderStats.pending,
+              icon: <FiClock className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-amber-50",
+              iconTextClass: "text-amber-600",
+            },
+            {
+              label: "Confirmed & Shipped",
+              value: orderStats.confirmed,
+              icon: <FiTruck className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-blue-50",
+              iconTextClass: "text-blue-600",
+            },
+            {
+              label: "Delivered",
+              value: orderStats.delivered,
+              icon: <FiCheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />,
+              iconBgClass: "bg-emerald-50",
+              iconTextClass: "text-emerald-600",
+            },
+          ]}
+        />
         {/* Filters Bar */}
         <div className="p-3 sm:p-4 border-b border-gray-200 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 bg-[#fcfcfc] shrink-0">
           <div className="relative w-full lg:w-80">

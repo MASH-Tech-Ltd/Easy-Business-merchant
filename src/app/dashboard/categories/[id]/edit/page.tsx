@@ -11,11 +11,13 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
 import { ImageUpload } from '@/components/ui/ImageUpload';
+import { UploadProgressModal } from '@/components/ui/UploadProgressModal';
 
 export default function EditCategoryPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
   const resolvedParams = use(params);
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [initialFetchDone, setInitialFetchDone] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -130,6 +132,7 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
     }
 
     setLoading(true);
+    setUploadProgress(0);
 
     try {
       const data = new FormData();
@@ -145,7 +148,14 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
         headers: {
           'Content-Type': 'multipart/form-data',
         },
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent.total && progressEvent.total > 0) {
+            const pct = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(pct);
+          }
+        },
       });
+      setUploadProgress(100);
 
       toast.success(response.data?.message || 'Category updated successfully!');
       router.push('/dashboard/categories');
@@ -260,6 +270,13 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
 
         </div>
       </div>
+
+      <UploadProgressModal
+        isOpen={loading}
+        progress={uploadProgress}
+        title="Updating Category"
+        imageCount={imageFile ? 1 : 0}
+      />
     </form>
   );
 }

@@ -249,6 +249,25 @@ export default function CustomersPage() {
   return (
     <div className="w-full h-full font-sans flex flex-col">
       <div className="bg-white border-t border-gray-200 flex-1 flex flex-col min-h-0">
+        {/* Stats */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 p-2.5 sm:p-4 border-b border-gray-200 bg-white shrink-0">
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1 min-w-0">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Total Customers</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">{totalRecords}</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1 min-w-0">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Showing</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">{sortedCustomers.length}</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1 min-w-0">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Blocked Phones</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">{blockedPhones.size}</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1 min-w-0">
+            <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Current Page</p>
+            <p className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">{page} / {totalPages}</p>
+          </div>
+        </div>
         {/* Filters Bar */}
         <div className="p-3 sm:p-4 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-3 bg-[#fcfcfc] shrink-0">
           <div className="relative w-full sm:w-80">
@@ -524,7 +543,7 @@ export default function CustomersPage() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#155dfc] to-[#6D38EB] px-6 py-5 text-white flex items-start justify-between gap-4">
+            <div className="bg-slate-900 px-5 sm:px-6 py-4 sm:py-5 text-white flex items-start justify-between gap-4 border-b border-slate-800">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center font-bold text-lg shrink-0">
                   {selectedCustomer.name.charAt(0).toUpperCase()}

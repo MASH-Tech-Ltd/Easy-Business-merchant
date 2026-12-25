@@ -12,10 +12,12 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
 import { ImageUpload } from '@/components/ui/ImageUpload';
+import { UploadProgressModal } from '@/components/ui/UploadProgressModal';
 
 export default function AddCategoryPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
@@ -142,6 +144,7 @@ export default function AddCategoryPage() {
     }
 
     setLoading(true);
+    setUploadProgress(0);
 
     try {
       const data = new FormData();
@@ -157,7 +160,14 @@ export default function AddCategoryPage() {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent.total && progressEvent.total > 0) {
+            const pct = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(pct);
+          }
+        },
       });
+      setUploadProgress(100);
 
       toast.success('Category created successfully!');
       localStorage.removeItem('draftCategory');
@@ -271,6 +281,13 @@ export default function AddCategoryPage() {
 
         </div>
       </div>
+
+      <UploadProgressModal
+        isOpen={loading}
+        progress={uploadProgress}
+        title="Creating Category"
+        imageCount={imageFile ? 1 : 0}
+      />
     </form>
   );
 }

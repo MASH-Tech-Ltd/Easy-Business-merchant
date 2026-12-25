@@ -6,6 +6,7 @@ import { Search, Users, ChevronLeft, ChevronRight, ShieldCheck, ShoppingCart, Ch
 import { api } from '@/utils/api';
 import { getClientCache, setClientCache } from '@/utils/clientCache';
 import { toast } from 'react-hot-toast';
+import { FiCheck, FiSlash } from 'react-icons/fi';
 
 interface CheckoutLeadItem {
   productId?: string;
@@ -218,39 +219,33 @@ export default function CheckoutLeadsPage() {
             </select>
           </div>
           
-          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            <div className="bg-gradient-to-br from-purple-50 to-white border border-purple-100 rounded-xl p-3 sm:p-4 shadow-sm">
-              <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-purple-100 flex items-center justify-center text-blue-600 shrink-0">
-                  <ShoppingCart className="w-3 h-3 sm:w-4 sm:h-4" />
-                </div>
-                <span className="text-[10px] sm:text-sm font-medium text-purple-900 leading-tight">Abandoned Checkouts</span>
+          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <span className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Abandoned Checkouts</span>
+                <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
               </div>
-              <div className="text-lg sm:text-2xl font-bold text-gray-900 pl-1">
+              <div className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">
                 {statsLoading ? '-' : stats?.[timeframe]?.abandoned || 0}
               </div>
             </div>
             
-            <div className="bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 rounded-xl p-3 sm:p-4 shadow-sm">
-              <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                  <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4" />
-                </div>
-                <span className="text-[10px] sm:text-sm font-medium text-emerald-900 leading-tight">Recovered Checkouts</span>
+            <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <span className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Recovered Checkouts</span>
+                <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
               </div>
-              <div className="text-lg sm:text-2xl font-bold text-gray-900 pl-1">
+              <div className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">
                 {statsLoading ? '-' : stats?.[timeframe]?.completed || 0}
               </div>
             </div>
             
-            <div className="bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-xl p-3 sm:p-4 shadow-sm col-span-2 lg:col-span-1">
-              <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
-                  <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4" />
-                </div>
-                <span className="text-[10px] sm:text-sm font-medium text-blue-900 leading-tight">Recovery Rate</span>
+            <div className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-1.5 min-w-0 col-span-2 lg:col-span-1">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <span className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Recovery Rate</span>
+                <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
               </div>
-              <div className="text-lg sm:text-2xl font-bold text-gray-900 pl-1">
+              <div className="text-base sm:text-xl font-semibold text-slate-900 tabular-nums">
                 {statsLoading ? '-' : 
                   (stats?.[timeframe]?.abandoned + stats?.[timeframe]?.completed > 0) 
                   ? Math.round((stats?.[timeframe]?.completed / (stats?.[timeframe]?.abandoned + stats?.[timeframe]?.completed)) * 100) + '%' 
@@ -276,7 +271,7 @@ export default function CheckoutLeadsPage() {
               className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 w-full bg-white transition-all"
             />
           </div>
-          <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-xl w-full sm:w-auto justify-center">
+          <div className="inline-flex items-center gap-1 bg-gray-100 p-1 rounded-lg border border-gray-200/70 w-full sm:w-auto justify-center">
             {[
               { key: 'all', label: 'All' },
               { key: 'abandoned', label: 'Abandoned' },
@@ -289,10 +284,10 @@ export default function CheckoutLeadsPage() {
                   setStatusFilter(tab.key as 'all' | 'abandoned' | 'completed');
                   setPage(1);
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                   statusFilter === tab.key
-                    ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 {tab.label}
@@ -383,31 +378,31 @@ export default function CheckoutLeadsPage() {
                       {new Date(lead.updatedAt).toLocaleDateString('en-GB')} {new Date(lead.updatedAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                  <div className="inline-flex items-center rounded-lg border border-gray-200 bg-white divide-x divide-gray-200 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => handleToggleLeadStatus(lead)}
                       disabled={updatingLeadId === lead._id}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer disabled:opacity-50 ${
                         lead.status === 'completed'
-                          ? 'bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-200'
-                          : 'bg-purple-50 text-blue-600 border-blue-200 hover:bg-purple-100'
+                          ? 'text-emerald-700 bg-emerald-50/70 hover:bg-emerald-100/70'
+                          : 'text-slate-700 hover:bg-gray-50 hover:text-slate-900'
                       }`}
                     >
-                      <CheckCircle className="w-3 h-3" />
+                      <FiCheck className="w-3 h-3" />
                       {lead.status === 'completed' ? 'Recovered' : 'Mark Recovered'}
                     </button>
                     {lead.phone && (
                       <button
                         onClick={() => handleToggleBlockPhone(lead)}
                         disabled={togglingPhone === normalizeBDPhone(lead.phone)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer disabled:opacity-50 ${
                           blockedPhones.has(normalizeBDPhone(lead.phone))
-                            ? 'bg-red-100 text-red-700 border-red-200 hover:bg-red-200'
-                            : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200'
+                            ? 'text-rose-700 bg-rose-50/70 hover:bg-rose-100/70'
+                            : 'text-slate-600 hover:bg-gray-50 hover:text-rose-600'
                         }`}
                       >
-                        <PhoneOff className="w-3 h-3" />
+                        <FiSlash className="w-3 h-3" />
                         {blockedPhones.has(normalizeBDPhone(lead.phone)) ? 'Blocked' : 'Block'}
                       </button>
                     )}
@@ -514,38 +509,38 @@ export default function CheckoutLeadsPage() {
                     <td className="px-6 py-4">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border capitalize ${
                         lead.status === 'completed' || lead.status === 'recovered'
-                          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-                          : 'bg-yellow-100 text-yellow-800 border-yellow-200'
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                          : 'bg-slate-100 text-slate-700 border-slate-200'
                       }`}>
                         {lead.status === 'completed' ? 'Recovered' : lead.status}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <div className="inline-flex items-center justify-end gap-2">
+                      <div className="inline-flex items-center rounded-lg border border-gray-200 bg-white divide-x divide-gray-200 overflow-hidden shadow-xs">
                         <button
                           type="button"
                           onClick={() => handleToggleLeadStatus(lead)}
                           disabled={updatingLeadId === lead._id}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 ${
                             lead.status === 'completed'
-                              ? 'bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-200'
-                              : 'bg-purple-50 text-blue-600 border-blue-200 hover:bg-purple-100'
+                              ? 'text-emerald-700 bg-emerald-50/70 hover:bg-emerald-100/70'
+                              : 'text-slate-700 hover:bg-gray-50 hover:text-slate-900'
                           }`}
                         >
-                          <CheckCircle className="w-3.5 h-3.5" />
+                          <FiCheck className="w-3.5 h-3.5" />
                           {lead.status === 'completed' ? 'Recovered' : 'Mark Recovered'}
                         </button>
                         {lead.phone && (
                           <button
                             onClick={() => handleToggleBlockPhone(lead)}
                             disabled={togglingPhone === normalizeBDPhone(lead.phone)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 ${
                               blockedPhones.has(normalizeBDPhone(lead.phone))
-                                ? 'bg-red-100 text-red-700 border-red-200 hover:bg-red-200'
-                                : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200'
+                                ? 'text-rose-700 bg-rose-50/70 hover:bg-rose-100/70'
+                                : 'text-slate-600 hover:bg-gray-50 hover:text-rose-600'
                             }`}
                           >
-                            <PhoneOff className="w-3.5 h-3.5" />
+                            <FiSlash className="w-3.5 h-3.5" />
                             {blockedPhones.has(normalizeBDPhone(lead.phone)) ? 'Blocked' : 'Block Phone'}
                           </button>
                         )}
@@ -650,8 +645,8 @@ export default function CheckoutLeadsPage() {
             className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border border-gray-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Gradient Header */}
-            <div className="bg-gradient-to-r from-[#155dfc] to-[#6D38EB] px-6 py-5 text-white flex items-start justify-between gap-4">
+            {/* Header */}
+            <div className="bg-slate-900 px-5 sm:px-6 py-4 sm:py-5 text-white flex items-start justify-between gap-4 border-b border-slate-800">
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h2 className="text-lg font-bold tracking-tight">
