@@ -110,7 +110,10 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
       joinRooms();
     }
 
-    const onStoreLogoUpdated = () => {
+    const onStoreLogoUpdated = (p: any) => {
+      if (p?.logo && typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('storeLogoUpdated', { detail: p.logo }));
+      }
       toast.success('Store logo synced!', { id: 'store-logo-sync' });
     };
     const onStoreLogoFailed = (p: any) => {
@@ -122,7 +125,22 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     const onThemeBannersFailed = (p: any) => {
       toast.error(p?.message || 'Failed to upload banner images', { id: 'theme-banners-sync-err' });
     };
-    const onUserAvatarUpdated = () => {
+    const onUserAvatarUpdated = (p: any) => {
+      if (p?.avatar && typeof window !== 'undefined') {
+        try {
+          const raw = localStorage.getItem('merchantUser') || sessionStorage.getItem('merchantUser');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (!p.userId || String(parsed._id) === String(p.userId)) {
+              const updated = { ...parsed, avatar: p.avatar };
+              const serialized = JSON.stringify(updated);
+              localStorage.setItem('merchantUser', serialized);
+              sessionStorage.setItem('merchantUser', serialized);
+              window.dispatchEvent(new CustomEvent('merchantUserUpdated', { detail: updated }));
+            }
+          }
+        } catch {}
+      }
       toast.success('Profile avatar synced!', { id: 'user-avatar-sync' });
     };
     const onUserAvatarFailed = (p: any) => {

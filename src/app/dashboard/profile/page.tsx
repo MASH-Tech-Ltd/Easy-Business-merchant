@@ -30,12 +30,14 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  Camera,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { api } from "@/utils/api";
+import { getAvatarImageUrl, getStoreLogoUrl } from "@/utils/imageOptimizer";
 import { toast } from "react-hot-toast";
 import { FiGlobe, FiUser, FiShoppingBag, FiHeadphones, FiCheckSquare } from "react-icons/fi";
 
@@ -55,6 +57,7 @@ function ProfileContent() {
   // Form State
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [avatarImgError, setAvatarImgError] = useState<boolean>(false);
   const [checkoutNote, setCheckoutNote] = useState("");
   const [storeLogo, setStoreLogo] = useState<File | null>(null);
   const [storeLogoPreview, setStoreLogoPreview] = useState<string>("");
@@ -112,12 +115,50 @@ function ProfileContent() {
           returnPolicy: (extraDetails as any).returnPolicy || "14 Days",
         });
         if (user.avatar?.secure_url) {
-          setPreviewUrl(user.avatar.secure_url);
+          setPreviewUrl(getAvatarImageUrl(user.avatar));
         }
       }
     } catch (e) {
       console.error("Failed to parse merchant user", e);
     }
+
+    const fetchCurrentUser = async () => {
+      try {
+        const res = await api.get("/users/me");
+        const freshUser = res.data?.data;
+        if (freshUser) {
+          const serialized = JSON.stringify(freshUser);
+          localStorage.setItem("merchantUser", serialized);
+          sessionStorage.setItem("merchantUser", serialized);
+          setMerchantUser(freshUser);
+          setAvatarImgError(false);
+          setPreviewUrl(getAvatarImageUrl(freshUser.avatar) || null);
+          window.dispatchEvent(
+            new CustomEvent("merchantUserUpdated", { detail: freshUser }),
+          );
+
+          let extraDetails: any = {};
+          try {
+            if (freshUser.details && freshUser.details.startsWith("{")) {
+              extraDetails = JSON.parse(freshUser.details);
+            }
+          } catch {}
+
+          setFormData((prev) => ({
+            ...prev,
+            name: freshUser.name || prev.name,
+            email: freshUser.email || prev.email,
+            phone: freshUser.phone ?? prev.phone,
+            address: prev.address || freshUser.address || "",
+            taxId: extraDetails.taxId ?? prev.taxId,
+            warrantyPeriod: extraDetails.warrantyPeriod || prev.warrantyPeriod,
+            returnPolicy: extraDetails.returnPolicy || prev.returnPolicy,
+          }));
+        }
+      } catch (err) {
+        console.error("Failed to fetch current user profile", err);
+      }
+    };
 
     const fetchStoreSettings = async () => {
       try {
@@ -172,8 +213,30 @@ function ProfileContent() {
       }
     };
 
+    fetchCurrentUser();
     fetchStoreSettings();
     fetchAnalyticsSummary();
+
+    const handleUserSynced = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail) {
+        setMerchantUser(detail);
+        setAvatarImgError(false);
+        setPreviewUrl(getAvatarImageUrl(detail.avatar) || null);
+      }
+    };
+    const handleLogoSynced = (e: Event) => {
+      const logoUrl = (e as CustomEvent).detail;
+      if (typeof logoUrl === "string" && logoUrl) {
+        setStoreLogoPreview(logoUrl);
+      }
+    };
+    window.addEventListener("merchantUserUpdated", handleUserSynced);
+    window.addEventListener("storeLogoUpdated", handleLogoSynced);
+    return () => {
+      window.removeEventListener("merchantUserUpdated", handleUserSynced);
+      window.removeEventListener("storeLogoUpdated", handleLogoSynced);
+    };
   }, []);
 
   const handleToggleDashboardSetupCard = () => {
@@ -253,17 +316,27 @@ function ProfileContent() {
   };
 
   const handleImageChange = (file: File | null) => {
-    if (file && file.size > 10 * 1024 * 1024) {
+    if (!file) {
+      setImageFile(null);
+      setAvatarImgError(false);
+      setPreviewUrl(getAvatarImageUrl(merchantUser?.avatar) || null);
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/jpg", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      toast.error("Only JPG, PNG, and WEBP images are supported");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
       toast.error("Avatar image size must be less than 10MB");
       return;
     }
+
     setImageFile(file);
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setPreviewUrl(url);
-    } else {
-      setPreviewUrl(merchantUser?.avatar?.secure_url || null);
-    }
+    setAvatarImgError(false);
+    setPreviewUrl(URL.createObjectURL(file));
   };
 
   const handleStoreLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -376,15 +449,22 @@ function ProfileContent() {
       ]);
 
       if (userResponse.data?.data) {
-        localStorage.setItem(
-          "merchantUser",
-          JSON.stringify(userResponse.data.data),
+        const updatedUser = userResponse.data.data;
+        const serialized = JSON.stringify(updatedUser);
+        localStorage.setItem("merchantUser", serialized);
+        sessionStorage.setItem("merchantUser", serialized);
+        setMerchantUser(updatedUser);
+        setImageFile(null);
+        setAvatarImgError(false);
+        setPreviewUrl(getAvatarImageUrl(updatedUser.avatar) || null);
+        window.dispatchEvent(
+          new CustomEvent("merchantUserUpdated", { detail: updatedUser }),
         );
-        sessionStorage.setItem(
-          "merchantUser",
-          JSON.stringify(userResponse.data.data),
-        );
-        setMerchantUser(userResponse.data.data);
+      }
+
+      if (storeResponse.data?.data?.logo) {
+        setStoreLogoPreview(storeResponse.data.data.logo);
+        setStoreLogo(null);
       }
 
       toast.success("Profile & Store Settings updated!");
@@ -427,30 +507,67 @@ function ProfileContent() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             {/* Merchant / Store Avatar */}
-            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 shadow-md shrink-0 group relative overflow-hidden">
-              {previewUrl ? (
-                <img
-                  src={previewUrl}
-                  alt="Store Avatar"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-white/20 flex items-center justify-center">
-                  <User className="w-5 h-5 sm:w-6 sm:h-6 text-white/80" />
-                </div>
-              )}
-              <label 
-                className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer z-10"
-                title="Change Avatar"
+            <div className="relative shrink-0 group">
+              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 shadow-md relative overflow-hidden">
+                {previewUrl && !avatarImgError ? (
+                  <img
+                    src={
+                      previewUrl.startsWith("blob:") ||
+                      previewUrl.startsWith("data:")
+                        ? previewUrl
+                        : getAvatarImageUrl(previewUrl)
+                    }
+                    alt="Profile Avatar"
+                    className="w-full h-full object-cover"
+                    onError={() => setAvatarImgError(true)}
+                  />
+                ) : (
+                  <div className="w-full h-full bg-white/15 flex items-center justify-center">
+                    <User className="w-5 h-5 sm:w-6 sm:h-6 text-white/80" />
+                  </div>
+                )}
+
+                <label
+                  className={`absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10 ${
+                    loading ? "pointer-events-none" : "cursor-pointer"
+                  }`}
+                  title="Select Profile Photo (Click Save Settings to apply)"
+                >
+                  <ImagePlus className="w-4 h-4 text-white" />
+                  <input
+                    type="file"
+                    className="hidden"
+                    accept="image/jpeg,image/png,image/jpg,image/webp"
+                    disabled={loading}
+                    onChange={(e) => {
+                      const selected = e.target.files?.[0] || null;
+                      e.target.value = "";
+                      if (selected) {
+                        handleImageChange(selected);
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+
+              {/* Visible Camera Badge so merchants clearly know profile photo is editable */}
+              <label
+                className={`absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-600 hover:bg-blue-500 border-2 border-slate-900 text-white flex items-center justify-center shadow-sm transition-colors z-20 ${
+                  loading ? "pointer-events-none opacity-60" : "cursor-pointer"
+                }`}
+                title="Select Profile Photo (Click Save Settings to apply)"
               >
-                <ImagePlus className="w-4 h-4 text-white" />
+                <Camera className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 <input
                   type="file"
                   className="hidden"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/jpg,image/webp"
+                  disabled={loading}
                   onChange={(e) => {
-                    if (e.target.files && e.target.files[0]) {
-                      handleImageChange(e.target.files[0]);
+                    const selected = e.target.files?.[0] || null;
+                    e.target.value = "";
+                    if (selected) {
+                      handleImageChange(selected);
                     }
                   }}
                 />
@@ -479,7 +596,12 @@ function ProfileContent() {
               >
                 {storeLogoPreview ? (
                   <img
-                    src={storeLogoPreview}
+                    src={
+                      storeLogoPreview.startsWith("blob:") ||
+                      storeLogoPreview.startsWith("data:")
+                        ? storeLogoPreview
+                        : getStoreLogoUrl(storeLogoPreview)
+                    }
                     alt="Store Logo"
                     className="w-full h-full object-cover"
                   />

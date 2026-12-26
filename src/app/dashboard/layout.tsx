@@ -1,6 +1,6 @@
 "use client";
 
-import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
+import { getOptimizedImageUrl, getAvatarImageUrl } from '@/utils/imageOptimizer';
 
 import { useEffect, useState, useMemo, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
@@ -242,6 +242,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [merchantUser, setMerchantUser] = useState<any>(null);
+  const [avatarLoadError, setAvatarLoadError] = useState(false);
   const [isAccountFrozen, setIsAccountFrozen] = useState(false);
   const [storeStatus, setStoreStatus] = useState<string>("active");
   const [currentPlan, setCurrentPlan] = useState<string>("");
@@ -559,6 +560,57 @@ export default function DashboardLayout({
       window.removeEventListener("focus", onFocus);
     };
   }, [isAuthenticated, isSocketConnected]);
+
+  useEffect(() => {
+    setAvatarLoadError(false);
+  }, [merchantUser?.avatar?.secure_url]);
+
+  useEffect(() => {
+    const handleMerchantUserUpdated = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      if (customEvent.detail) {
+        setMerchantUser(customEvent.detail);
+        setAvatarLoadError(false);
+        return;
+      }
+      try {
+        const stored =
+          localStorage.getItem("merchantUser") ||
+          sessionStorage.getItem("merchantUser");
+        if (stored) {
+          setMerchantUser(JSON.parse(stored));
+          setAvatarLoadError(false);
+        }
+      } catch {}
+    };
+    window.addEventListener("merchantUserUpdated", handleMerchantUserUpdated);
+    return () => {
+      window.removeEventListener("merchantUserUpdated", handleMerchantUserUpdated);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    const syncFreshUser = async () => {
+      try {
+        const res = await api.get("/users/me");
+        const freshUser = res.data?.data;
+        if (!cancelled && freshUser && freshUser.role === "tenant_admin") {
+          const serialized = JSON.stringify(freshUser);
+          localStorage.setItem("merchantUser", serialized);
+          sessionStorage.setItem("merchantUser", serialized);
+          setMerchantUser(freshUser);
+        }
+      } catch {
+        // Ignore transient network errors; cached user stays active
+      }
+    };
+    syncFreshUser();
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated]);
 
   useEffect(() => {
     const storedUser =
@@ -1387,11 +1439,12 @@ export default function DashboardLayout({
                     </div>
                   </div>
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold overflow-hidden border border-gray-200 shrink-0">
-                    {merchantUser.avatar?.secure_url ? (
+                    {merchantUser.avatar?.secure_url && !avatarLoadError ? (
                       <img
-                        src={getOptimizedImageUrl(merchantUser.avatar.secure_url, 100)}
+                        src={getAvatarImageUrl(merchantUser.avatar)}
                         alt="Profile"
                         className="w-full h-full object-cover"
+                        onError={() => setAvatarLoadError(true)}
                       />
                     ) : (
                       (merchantUser.name || merchantUser.email || "M")

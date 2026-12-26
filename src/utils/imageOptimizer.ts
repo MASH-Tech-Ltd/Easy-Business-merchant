@@ -57,6 +57,11 @@ function mapR2VariantUrl(trimmed: string, width: number): string | null {
   const match = trimmed.match(/^(https?:\/\/media\.masheco\.com\/.+?)(?:_w\d+)?\.webp(?:\?.*)?$/i);
   if (!match || !match[1]) return null;
   const base = match[1];
+  // Avatars (max 400x400) and store logos (max 512x512) are already compact WebP assets;
+  // serve the canonical main URL so Merchant Dashboard & Super Dashboard share identical URLs.
+  if (/\/(avatars|store\/logo)\//i.test(base)) {
+    return `${base}.webp`;
+  }
   if (width <= 120) return `${base}_w100.webp`;
   if (width <= 450) return `${base}_w400.webp`;
   return `${base}.webp`;
@@ -129,3 +134,9 @@ export const getMerchantProductThumbnailUrl = (url?: string | null, size: number
 export const getMerchantCategoryThumbnailUrl = (url?: string | null, size: number = 80) =>
   getOptimizedImageUrl(url, size, size);
 export const getStoreLogoUrl = (url?: string | null) => getOptimizedImageUrl(url, 150);
+export const getAvatarImageUrl = (
+  avatar?: string | { secure_url?: string | null } | null,
+): string => {
+  const raw = typeof avatar === 'string' ? avatar : avatar?.secure_url || '';
+  return getOptimizedImageUrl(raw, 400);
+};
