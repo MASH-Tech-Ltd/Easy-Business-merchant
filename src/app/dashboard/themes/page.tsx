@@ -444,12 +444,13 @@ function ThemesContent() {
       ],
     },
     storeTitleFont: {
-      title: "Store Title / Brand Font (স্টোরের নাম ও ব্র্যান্ড ফন্ট)",
+      title: "Store Title / Brand Font & Color (স্টোরের নাম, ফন্ট ও কালার)",
       description:
-        "আপনার স্টোরের হেডার এবং ফুটারে ব্র্যান্ডের নাম/লোগো টেক্সট কোন ফন্টে দেখাবে তা এখান থেকে পছন্দ করুন।",
+        "আপনার স্টোরের হেডার (Navbar), মোবাইল মেনু, ফুটার এবং অন্যান্য জায়গায় ব্র্যান্ডের নাম কোন ফন্টে ও কোন কালারে দেখাবে তা এখান থেকে কাস্টমাইজ করুন।",
       points: [
-        "বাংলা ও ইংরেজি উভয় প্রিমিয়াম ফন্ট রয়েছে এবং ড্রপডাউনেই লাইভ প্রিভিউ দেখতে পারবেন।",
-        "শুধুমাত্র স্টোরের নামের স্টাইল সুন্দর করতে এটি কাজ করে।",
+        "বাংলা ও ইংরেজি উভয় প্রিমিয়াম ফন্ট রয়েছে এবং ড্রপডাউনেই আপনার নির্বাচিত কালারসহ লাইভ প্রিভিউ দেখতে পারবেন।",
+        "Brand Text Color থেকে পছন্দমতো রঙ বেছে নিলে স্টোরের ন্যাভবার, মোবাইল ড্রয়ার ও ফুটারসহ সব জায়গায় ডাইনামিকভাবে পরিবর্তন হবে।",
+        "Reset বাটনে ক্লিক করলে থিমের ডিফল্ট কালারে ফিরে যাবে।",
       ],
     },
   };
@@ -497,6 +498,9 @@ function ThemesContent() {
   );
   const [storeTitleFont, setStoreTitleFont] = useState(
     globalThemeCache?.storeTitleFont || "Inter",
+  );
+  const [storeTitleColor, setStoreTitleColor] = useState(
+    globalThemeCache?.storeTitleColor || "",
   );
   const [storeName, setStoreName] = useState(
     globalThemeCache?.storeName || "ALI FASHION",
@@ -840,6 +844,8 @@ function ThemesContent() {
         }
         if (themeData.fontFamily) setFontFamily(themeData.fontFamily);
         if (themeData.storeTitleFont) setStoreTitleFont(themeData.storeTitleFont);
+        if (themeData.storeTitleColor !== undefined)
+          setStoreTitleColor(themeData.storeTitleColor || "");
         if (themeData.language) setLanguage(themeData.language);
         if (themeData.currencySymbol)
           setCurrencySymbol(themeData.currencySymbol);
@@ -971,6 +977,7 @@ function ThemesContent() {
           },
           fontFamily: themeData.fontFamily || "Inter",
           storeTitleFont: themeData.storeTitleFont || "Inter",
+          storeTitleColor: themeData.storeTitleColor || "",
           storeName: storeName || "ALI FASHION",
           language: themeData.language || "en",
           currencySymbol: themeData.currencySymbol || "৳",
@@ -1143,6 +1150,7 @@ function ThemesContent() {
           customLabels,
           fontFamily,
           storeTitleFont,
+          storeTitleColor,
           language,
           currencySymbol,
           footer,
@@ -1990,176 +1998,291 @@ function ThemesContent() {
                     </p>
                   </div>
 
-                  <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100 relative">
+                  <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200/80 shadow-2xs relative">
                     {/* Preload flagship Google Web Fonts */}
                     <link rel="stylesheet" href={PRELOAD_GOOGLE_FONTS_URL} />
 
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <label className="flex items-center gap-2 text-sm font-bold text-gray-700 truncate">
-                        <FiType className="w-4 h-4 text-slate-500 shrink-0" /> Store Title / Brand Font
-                        <button
-                          type="button"
-                          onClick={() => setInfoModal(CUSTOMIZATION_INFO.storeTitleFont)}
-                          className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer shrink-0"
-                          aria-label="Store Title / Brand Font তথ্য"
-                        >
-                          <Info className="w-3.5 h-3.5" />
-                        </button>
-                      </label>
-                      {/* Compact live text preview badge right beside label */}
-                      <span className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 bg-white border border-gray-200/80 px-2 py-0.5 rounded-md shadow-2xs shrink-0">
-                        <span className="text-gray-400">Preview:</span>
-                        <span
-                          style={{ fontFamily: `'${storeTitleFont || "Inter"}', sans-serif` }}
-                          className="font-bold text-gray-900 truncate max-w-[110px] sm:max-w-[140px]"
-                        >
-                          {storeName || "ALI FASHION"}
-                        </span>
-                      </span>
-                    </div>
+                    {(() => {
+                      const defaultBrandColor =
+                        activeTheme === "design-03" ? "#ffffff" : "#111827";
+                      const effectiveBrandColor =
+                        storeTitleColor || defaultBrandColor;
+                      const isLightBrandColor =
+                        (parseHexBrightness(effectiveBrandColor) ?? 0) > 0.78;
 
-                    {/* Custom Dropdown Trigger */}
-                    <div className="relative" ref={fontPickerRef}>
-                      <button
-                        type="button"
-                        onClick={() => setFontPickerOpen(!fontPickerOpen)}
-                        className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-sm transition-all focus:outline-none border cursor-pointer ${
-                          fontPickerOpen
-                            ? "bg-white border-blue-600 ring-2 ring-blue-600/20 shadow-sm"
-                            : "bg-white/90 hover:bg-white border-gray-200 hover:border-gray-300 shadow-2xs"
-                        }`}
-                      >
-                        {/* Selected Font Name & Category */}
-                        <div className="flex items-center gap-2 truncate text-left">
-                          <span className="font-semibold text-gray-900 truncate">
-                            {storeTitleFont}
-                          </span>
-                          <span className="text-[10px] font-medium px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded shrink-0">
-                            {STORE_TITLE_FONTS.find((f) => f.value === storeTitleFont)?.category || "Serif"}
-                          </span>
-                        </div>
-
-                        {/* Live Text Preview right beside the select value */}
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span
-                            style={{ fontFamily: `'${storeTitleFont || "Inter"}', sans-serif` }}
-                            className="text-sm sm:text-base font-bold tracking-wide text-gray-900 px-2 py-0.5 bg-gray-50 border border-gray-200/90 rounded shadow-2xs max-w-[120px] sm:max-w-[160px] truncate"
-                          >
-                            {storeName || "NOt Load"}
-                          </span>
-                          <ChevronDown
-                            className={`w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0 ${
-                              fontPickerOpen ? "rotate-180" : ""
-                            }`}
-                          />
-                        </div>
-                      </button>
-
-                      {/* Dropdown Menu Popover with Option Previews */}
-                      {fontPickerOpen && (
-                        <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border border-gray-200 rounded-xl shadow-2xl p-3 flex flex-col gap-2.5 animate-in fade-in-50 zoom-in-95 duration-150">
-                          {/* Search Input */}
-                          <div className="relative">
-                            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                            <input
-                              type="text"
-                              value={fontPickerSearch}
-                              onChange={(e) => setFontPickerSearch(e.target.value)}
-                              placeholder={`Search ${STORE_TITLE_FONTS.length}+ luxury, sans, script, mono & bengali fonts...`}
-                              className="w-full pl-9 pr-8 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-gray-900 placeholder:text-gray-400"
-                              autoFocus
-                            />
-                            {fontPickerSearch && (
+                      return (
+                        <>
+                          <div className="flex items-center justify-between gap-2 mb-2.5">
+                            <label className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-800 truncate">
+                              <FiType className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500 shrink-0" />{" "}
+                              Store Title / Brand Font &amp; Color
                               <button
                                 type="button"
-                                onClick={() => setFontPickerSearch("")}
-                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 rounded cursor-pointer"
+                                onClick={() =>
+                                  setInfoModal(CUSTOMIZATION_INFO.storeTitleFont)
+                                }
+                                className="inline-flex items-center justify-center w-4 h-4 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer shrink-0"
+                                aria-label="Store Title / Brand Font & Color তথ্য"
                               >
-                                <X className="w-3.5 h-3.5" />
+                                <Info className="w-3.5 h-3.5" />
                               </button>
-                            )}
-                          </div>
+                            </label>
 
-                          {/* Category Filter Tabs */}
-                          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] font-medium scrollbar-none">
-                            {(["All", "Serif", "Sans", "Script", "Display", "Mono", "Bengali"] as const).map((tab) => (
-                              <button
-                                type="button"
-                                key={tab}
-                                onClick={() => setFontPickerTab(tab)}
-                                className={`px-2.5 py-1 rounded-md transition-colors shrink-0 cursor-pointer ${
-                                  fontPickerTab === tab
-                                    ? "bg-blue-600 text-white font-semibold shadow-2xs"
-                                    : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                            <div className="flex items-center gap-2 shrink-0">
+                              {/* Compact live text preview badge right beside label */}
+                              <span
+                                className={`text-[11px] font-semibold flex items-center gap-1.5 border px-2 py-0.5 rounded-md shadow-2xs shrink-0 ${
+                                  isLightBrandColor
+                                    ? "bg-slate-900 border-slate-800 text-slate-300"
+                                    : "bg-white border-gray-200/80 text-gray-500"
                                 }`}
                               >
-                                {tab === "All" ? `All (${STORE_TITLE_FONTS.length})` : tab}
-                              </button>
-                            ))}
+                                <span
+                                  className={
+                                    isLightBrandColor
+                                      ? "text-slate-400"
+                                      : "text-gray-400"
+                                  }
+                                >
+                                  Preview:
+                                </span>
+                                <span
+                                  style={{
+                                    fontFamily: `'${storeTitleFont || "Inter"}', sans-serif`,
+                                    color: effectiveBrandColor,
+                                  }}
+                                  className="font-bold truncate max-w-[100px] sm:max-w-[130px]"
+                                >
+                                  {storeName || "ALI FASHION"}
+                                </span>
+                              </span>
+
+                              {storeTitleColor && (
+                                <button
+                                  type="button"
+                                  onClick={() => setStoreTitleColor("")}
+                                  className="text-[10px] font-semibold text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+                                >
+                                  Reset
+                                </button>
+                              )}
+                            </div>
                           </div>
 
-                          {/* Options List with LIVE TEXT PREVIEWS on the right */}
-                          <div className="max-h-[300px] overflow-y-auto space-y-1 pr-1 divide-y divide-gray-50">
-                            {filteredFonts.length === 0 ? (
-                              <div className="py-6 text-center text-xs text-gray-400">
-                                No fonts found matching "{fontPickerSearch}"
-                              </div>
-                            ) : (
-                              filteredFonts.map((font) => {
-                                const isSelected = storeTitleFont === font.value;
-                                // On-demand dynamic font loading as items are rendered
-                                ensureFontLoaded(font.value);
-                                return (
-                                  <button
-                                    type="button"
-                                    key={font.value}
-                                    onClick={() => {
-                                      setStoreTitleFont(font.value);
-                                      setFontPickerOpen(false);
-                                      setFontPickerSearch("");
-                                    }}
-                                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-all cursor-pointer group ${
-                                      isSelected
-                                        ? "bg-slate-50/80 border border-blue-200 text-slate-900"
-                                        : "hover:bg-gray-50 border border-transparent text-gray-800"
-                                    }`}
-                                  >
-                                    {/* Left: Font Name + category label */}
-                                    <div className="min-w-0 pr-2">
-                                      <div className="flex items-center gap-1.5">
-                                        <span className="font-semibold text-xs sm:text-sm truncate">
-                                          {font.label}
-                                        </span>
-                                        {isSelected && (
-                                          <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                                        )}
-                                      </div>
-                                      <span className="text-[10px] text-gray-400 font-medium">
-                                        {font.category}
-                                      </span>
-                                    </div>
+                          <div
+                            className="relative"
+                            ref={fontPickerRef}
+                          >
+                            <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_175px] gap-2.5 sm:gap-3">
+                              {/* Left: Font Selector */}
+                              <div className="min-w-0">
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">
+                                  Brand Font
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setFontPickerOpen(!fontPickerOpen)
+                                  }
+                                  className={`w-full h-8 sm:h-9 flex items-center justify-between gap-2 px-2.5 sm:px-3 rounded-lg text-xs sm:text-sm transition-all focus:outline-none border cursor-pointer ${
+                                    fontPickerOpen
+                                      ? "bg-white border-blue-600 ring-2 ring-blue-600/20 shadow-sm"
+                                      : "bg-white/90 hover:bg-white border-gray-200 hover:border-gray-300 shadow-2xs"
+                                  }`}
+                                >
+                                  {/* Selected Font Name & Category */}
+                                  <div className="flex items-center gap-1.5 min-w-0 truncate text-left">
+                                    <span className="font-semibold text-gray-900 truncate">
+                                      {storeTitleFont}
+                                    </span>
+                                    <span className="hidden xl:inline-block text-[10px] font-medium px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded shrink-0">
+                                      {STORE_TITLE_FONTS.find(
+                                        (f) => f.value === storeTitleFont,
+                                      )?.category || "Serif"}
+                                    </span>
+                                  </div>
 
-                                    {/* Right: Real-time text preview in that exact font (WHERE USER'S RED BOX IS!) */}
-                                    <div className="shrink-0 text-right">
-                                      <span
-                                        style={{ fontFamily: `'${font.value}', serif` }}
-                                        className="text-base sm:text-lg font-bold tracking-wider text-gray-900 group-hover:text-black truncate max-w-[130px] sm:max-w-[200px] block"
-                                      >
-                                        {storeName || "ALI FASHION"}
-                                      </span>
+                                  {/* Live Text Preview right beside the select value */}
+                                  <div className="flex items-center gap-1.5 shrink-0">
+                                    <span
+                                      style={{
+                                        fontFamily: `'${storeTitleFont || "Inter"}', sans-serif`,
+                                        color: effectiveBrandColor,
+                                      }}
+                                      className={`text-xs sm:text-sm font-bold tracking-wide px-2 py-0.5 border rounded shadow-2xs max-w-[100px] sm:max-w-[130px] truncate ${
+                                        isLightBrandColor
+                                          ? "bg-slate-900 border-slate-800"
+                                          : "bg-gray-50 border-gray-200/90"
+                                      }`}
+                                    >
+                                      {storeName || "Store"}
+                                    </span>
+                                    <ChevronDown
+                                      className={`w-3.5 h-3.5 text-gray-500 transition-transform duration-200 shrink-0 ${
+                                        fontPickerOpen ? "rotate-180" : ""
+                                      }`}
+                                    />
+                                  </div>
+                                </button>
+                              </div>
+
+                              {/* Right: Brand Text Color Picker + Hex Input */}
+                              <div>
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">
+                                  Brand Color
+                                </span>
+                                <div className="flex items-center gap-2">
+                                  <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden ring-1 ring-black/10 shadow-2xs cursor-pointer shrink-0">
+                                    <input
+                                      type="color"
+                                      value={effectiveBrandColor}
+                                      onChange={(e) =>
+                                        setStoreTitleColor(e.target.value)
+                                      }
+                                      className="absolute inset-[-10px] w-16 h-16 cursor-pointer"
+                                    />
+                                  </div>
+                                  <Input
+                                    value={storeTitleColor}
+                                    onChange={(e) =>
+                                      setStoreTitleColor(e.target.value)
+                                    }
+                                    placeholder={defaultBrandColor.toUpperCase()}
+                                    className="h-8 sm:h-9 font-mono text-[11px] sm:text-xs uppercase text-center px-1.5"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Dropdown Menu Popover with Option Previews */}
+                            {fontPickerOpen && (
+                              <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border border-gray-200 rounded-xl shadow-2xl p-3 flex flex-col gap-2.5 animate-in fade-in-50 zoom-in-95 duration-150">
+                                {/* Search Input */}
+                                <div className="relative">
+                                  <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                  <input
+                                    type="text"
+                                    value={fontPickerSearch}
+                                    onChange={(e) =>
+                                      setFontPickerSearch(e.target.value)
+                                    }
+                                    placeholder={`Search ${STORE_TITLE_FONTS.length}+ luxury, sans, script, mono & bengali fonts...`}
+                                    className="w-full pl-9 pr-8 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-gray-900 placeholder:text-gray-400"
+                                    autoFocus
+                                  />
+                                  {fontPickerSearch && (
+                                    <button
+                                      type="button"
+                                      onClick={() => setFontPickerSearch("")}
+                                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 rounded cursor-pointer"
+                                    >
+                                      <X className="w-3.5 h-3.5" />
+                                    </button>
+                                  )}
+                                </div>
+
+                                {/* Category Filter Tabs */}
+                                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] font-medium scrollbar-none">
+                                  {(
+                                    [
+                                      "All",
+                                      "Serif",
+                                      "Sans",
+                                      "Script",
+                                      "Display",
+                                      "Mono",
+                                      "Bengali",
+                                    ] as const
+                                  ).map((tab) => (
+                                    <button
+                                      type="button"
+                                      key={tab}
+                                      onClick={() => setFontPickerTab(tab)}
+                                      className={`px-2.5 py-1 rounded-md transition-colors shrink-0 cursor-pointer ${
+                                        fontPickerTab === tab
+                                          ? "bg-blue-600 text-white font-semibold shadow-2xs"
+                                          : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                                      }`}
+                                    >
+                                      {tab === "All"
+                                        ? `All (${STORE_TITLE_FONTS.length})`
+                                        : tab}
+                                    </button>
+                                  ))}
+                                </div>
+
+                                {/* Options List with LIVE TEXT PREVIEWS on the right */}
+                                <div className="max-h-[300px] overflow-y-auto space-y-1 pr-1 divide-y divide-gray-50">
+                                  {filteredFonts.length === 0 ? (
+                                    <div className="py-6 text-center text-xs text-gray-400">
+                                      No fonts found matching &quot;{fontPickerSearch}&quot;
                                     </div>
-                                  </button>
-                                );
-                              })
+                                  ) : (
+                                    filteredFonts.map((font) => {
+                                      const isSelected =
+                                        storeTitleFont === font.value;
+                                      ensureFontLoaded(font.value);
+                                      return (
+                                        <button
+                                          type="button"
+                                          key={font.value}
+                                          onClick={() => {
+                                            setStoreTitleFont(font.value);
+                                            setFontPickerOpen(false);
+                                            setFontPickerSearch("");
+                                          }}
+                                          className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-all cursor-pointer group ${
+                                            isSelected
+                                              ? "bg-slate-50/80 border border-blue-200 text-slate-900"
+                                              : "hover:bg-gray-50 border border-transparent text-gray-800"
+                                          }`}
+                                        >
+                                          {/* Left: Font Name + category label */}
+                                          <div className="min-w-0 pr-2">
+                                            <div className="flex items-center gap-1.5">
+                                              <span className="font-semibold text-xs sm:text-sm truncate">
+                                                {font.label}
+                                              </span>
+                                              {isSelected && (
+                                                <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                                              )}
+                                            </div>
+                                            <span className="text-[10px] text-gray-400 font-medium">
+                                              {font.category}
+                                            </span>
+                                          </div>
+
+                                          {/* Right: Real-time text preview in that exact font & selected brand color */}
+                                          <div className="shrink-0 text-right">
+                                            <span
+                                              style={{
+                                                fontFamily: `'${font.value}', serif`,
+                                                color: effectiveBrandColor,
+                                              }}
+                                              className={`text-base sm:text-lg font-bold tracking-wider truncate max-w-[130px] sm:max-w-[200px] block ${
+                                                isLightBrandColor
+                                                  ? "bg-slate-900 px-2 py-0.5 rounded"
+                                                  : ""
+                                              }`}
+                                            >
+                                              {storeName || "ALI FASHION"}
+                                            </span>
+                                          </div>
+                                        </button>
+                                      );
+                                    })
+                                  )}
+                                </div>
+                              </div>
                             )}
                           </div>
-                        </div>
-                      )}
-                    </div>
 
-                    <p className="text-xs text-gray-500 mt-3 font-medium">
-                      Select font specifically for your storefront logo / brand name text in header & footer.
-                    </p>
+                          <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                            Customize font &amp; text color for your store brand name in header, mobile menu &amp; footer.
+                          </p>
+                        </>
+                      );
+                    })()}
                   </div>
 
                   <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
@@ -2523,8 +2646,65 @@ function ThemesContent() {
                       </div>
                     </div>
 
-                    {/* Right Column: Live Storefront Cart & Section Labels Preview */}
+                    {/* Right Column: Live Storefront Header/Footer Brand, Cart & Section Labels Preview */}
                     <div className="w-full space-y-4">
+                      {/* Live Storefront Navbar & Footer Brand Title Preview */}
+                      <div className="bg-white rounded-2xl border border-gray-50 shadow-md p-4 sm:p-5 space-y-3">
+                        <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                            Storefront Navbar &amp; Footer Brand Preview
+                          </span>
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                            {storeTitleFont || "Inter"}
+                          </span>
+                        </div>
+                        <div
+                          className={`rounded-xl border px-3.5 py-3 flex items-center justify-between gap-3 ${
+                            activeTheme === "design-03" ||
+                            (parseHexBrightness(
+                              storeTitleColor ||
+                                (activeTheme === "design-03"
+                                  ? "#ffffff"
+                                  : "#111827"),
+                            ) ?? 0) > 0.78
+                              ? "bg-[#050505] border-white/10 text-white"
+                              : "bg-gray-50/70 border-gray-100 text-gray-900"
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              style={{
+                                backgroundColor: primaryColor || "#111827",
+                                color: getContrastTextColor(
+                                  primaryColor || "#111827",
+                                  primaryTextColor,
+                                ),
+                              }}
+                              className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                            >
+                              {(storeName || "S").charAt(0).toUpperCase()}
+                            </span>
+                            <span
+                              style={{
+                                fontFamily: `'${storeTitleFont || "Inter"}', sans-serif`,
+                                color:
+                                  storeTitleColor ||
+                                  (activeTheme === "design-03"
+                                    ? "#ffffff"
+                                    : "#111827"),
+                              }}
+                              className="text-sm sm:text-base font-bold tracking-wider uppercase truncate"
+                            >
+                              {storeName || "ALI FASHION"}
+                            </span>
+                          </div>
+                          <div className="hidden sm:flex items-center gap-3 text-[11px] font-semibold opacity-60 shrink-0">
+                            <span>{language === "bn" ? "হোম" : "Home"}</span>
+                            <span>{language === "bn" ? "শপ" : "Shop"}</span>
+                          </div>
+                        </div>
+                      </div>
+
                       {/* Section Headings Preview */}
                       <div className="bg-white rounded-2xl border border-gray-50 shadow-md p-4 sm:p-5 space-y-3">
                         <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
