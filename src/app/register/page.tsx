@@ -3,12 +3,21 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Eye, EyeOff, Gift, CheckCircle2, AlertCircle, Loader2, Sparkles, Check } from "lucide-react";
+import { Eye, EyeOff, Gift, CheckCircle2, AlertCircle, Loader2, Sparkles, Check, Globe, XCircle, RotateCcw } from "lucide-react";
 import toast from "react-hot-toast";
 import {
   getPlatformTrackingContext,
   trackPlatformDeduplicatedBrowserEvent,
 } from "@/utils/platformTracking";
+
+const BASE_DOMAIN = process.env.NEXT_PUBLIC_BASE_DOMAIN || "masheco.com";
+
+const deriveSubdomainFromStoreName = (rawName: string): string =>
+  rawName
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "")
+    .slice(0, 32);
 
 function RegisterContent() {
   const router = useRouter();
@@ -16,6 +25,13 @@ function RegisterContent() {
 
   const [name, setName] = useState("");
   const [storeName, setStoreName] = useState("");
+  const [subdomain, setSubdomain] = useState("");
+  const [isSubdomainManuallyEdited, setIsSubdomainManuallyEdited] = useState(false);
+  const [subdomainStatus, setSubdomainStatus] = useState<
+    "idle" | "checking" | "available" | "unavailable" | "invalid"
+  >("idle");
+  const [subdomainMessage, setSubdomainMessage] = useState("");
+  const [subdomainSuggestions, setSubdomainSuggestions] = useState<string[]>([]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -79,6 +95,83 @@ function RegisterContent() {
       setReferralCode(codeUpper);
     }
   }, [searchParams]);
+
+  // Real-time debounced backend availability check for Store Subdomain
+  useEffect(() => {
+    const trimmed = subdomain.trim().toLowerCase();
+
+    if (!trimmed) {
+      setSubdomainStatus("idle");
+      setSubdomainMessage("");
+      setSubdomainSuggestions([]);
+      return;
+    }
+
+    if (trimmed.startsWith("-") || trimmed.endsWith("-")) {
+      setSubdomainStatus("invalid");
+      setSubdomainMessage("Subdomain cannot start or end with a hyphen (-).");
+      setSubdomainSuggestions([]);
+      return;
+    }
+
+    if (trimmed.length < 3) {
+      setSubdomainStatus("invalid");
+      setSubdomainMessage("Minimum 3 characters required (letters or numbers).");
+      setSubdomainSuggestions([]);
+      return;
+    }
+
+    if (trimmed.length > 40) {
+      setSubdomainStatus("invalid");
+      setSubdomainMessage("Maximum 40 characters allowed.");
+      setSubdomainSuggestions([]);
+      return;
+    }
+
+    setSubdomainStatus("checking");
+    setSubdomainSuggestions([]);
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `/api/auth/check-subdomain?subdomain=${encodeURIComponent(trimmed)}`,
+          { signal: controller.signal }
+        );
+        const data = await res.json();
+        const result = data?.data;
+
+        if (res.ok && result) {
+          if (result.available) {
+            setSubdomainStatus("available");
+            setSubdomainMessage(result.message || "Subdomain is available!");
+            setSubdomainSuggestions([]);
+          } else if (result.validFormat === false) {
+            setSubdomainStatus("invalid");
+            setSubdomainMessage(result.message || "Invalid subdomain format.");
+            setSubdomainSuggestions([]);
+          } else {
+            setSubdomainStatus("unavailable");
+            setSubdomainMessage(result.message || "This subdomain is already taken.");
+            setSubdomainSuggestions(
+              Array.isArray(result.suggestions) ? result.suggestions : []
+            );
+          }
+        } else {
+          setSubdomainStatus("unavailable");
+          setSubdomainMessage(data?.message || "Could not verify subdomain.");
+        }
+      } catch (err: any) {
+        if (err?.name === "AbortError") return;
+        setSubdomainStatus("idle");
+      }
+    }, 320);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [subdomain]);
 
   // Real-time verification with debounce whenever referralCode changes
   useEffect(() => {
@@ -160,6 +253,51 @@ function RegisterContent() {
       errors.name = "Full name must be at least 2 characters";
     if (!storeName.trim() || storeName.trim().length < 2)
       errors.storeName = "Store name must be at least 2 characters";
+
+    const trimmedSubdomain = subdomain.trim().toLowerCase();
+    if (trimmedSubdomain) {
+      if (
+        trimmedSubdomain.length < 3 ||
+        trimmedSubdomain.length > 40 ||
+        trimmedSubdomain.startsWith("-") ||
+        trimmedSubdomain.endsWith("-") ||
+        subdomainStatus === "invalid"
+      ) {
+        errors.subdomain =
+          subdomainMessage || "Please enter a valid subdomain (3–40 characters).";
+      } else if (subdomainStatus === "unavailable") {
+        errors.subdomain =
+          subdomainMessage ||
+          "This subdomain is already taken. Choose another or leave blank.";
+      } else if (subdomainStatus === "checking") {
+        try {
+          const checkRes = await fetch(
+            `/api/auth/check-subdomain?subdomain=${encodeURIComponent(trimmedSubdomain)}`
+          );
+          const checkData = await checkRes.json();
+          if (!checkRes.ok || !checkData?.data?.available) {
+            const msg =
+              checkData?.data?.message ||
+              "This subdomain is not available. Please choose another.";
+            setSubdomainStatus(
+              checkData?.data?.validFormat === false ? "invalid" : "unavailable"
+            );
+            setSubdomainMessage(msg);
+            setSubdomainSuggestions(
+              Array.isArray(checkData?.data?.suggestions)
+                ? checkData.data.suggestions
+                : []
+            );
+            errors.subdomain = msg;
+          } else {
+            setSubdomainStatus("available");
+          }
+        } catch {
+          // Let backend register endpoint perform final atomic check if network check fails
+        }
+      }
+    }
+
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       errors.email = "Please provide a valid email address";
     if (!password) {
@@ -185,6 +323,10 @@ function RegisterContent() {
         ...trackingCtx,
       };
 
+      if (trimmedSubdomain) {
+        payload.subdomain = trimmedSubdomain;
+      }
+
       if (referralCode.trim()) {
         payload.referralCode = referralCode.trim().toUpperCase();
       }
@@ -205,6 +347,15 @@ function RegisterContent() {
           });
           setFieldErrors(beErrors);
           throw new Error("Please fix the errors below.");
+        }
+        if (
+          res.status === 409 &&
+          typeof data.message === "string" &&
+          data.message.toLowerCase().includes("subdomain")
+        ) {
+          setSubdomainStatus("unavailable");
+          setSubdomainMessage(data.message);
+          setFieldErrors({ subdomain: data.message });
         }
         throw new Error(data.message || "Registration failed");
       }
@@ -433,12 +584,175 @@ function RegisterContent() {
                 className={`w-full px-4 py-3 rounded-xl border ${fieldErrors.storeName ? "border-red-400 bg-red-50/30" : "border-gray-200 bg-white"} text-gray-900 text-sm focus:ring-2 focus:ring-[hsl(var(--accent-primary))] focus:border-[hsl(var(--accent-primary))] transition-all outline-none placeholder:text-gray-400`}
                 placeholder="e.g. Business Name"
                 value={storeName}
-                onChange={(e) => setStoreName(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setStoreName(val);
+                  if (!isSubdomainManuallyEdited) {
+                    setSubdomain(deriveSubdomainFromStoreName(val));
+                    if (fieldErrors.subdomain) {
+                      setFieldErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.subdomain;
+                        return next;
+                      });
+                    }
+                  }
+                }}
                 required
               />
               {fieldErrors.storeName && (
                 <span className="text-xs text-red-500 font-medium">
                   {fieldErrors.storeName}
+                </span>
+              )}
+            </div>
+
+            {/* Optional Store Subdomain Field (Auto-synced from Business Name + Real-time Validated) */}
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="subdomain"
+                  className="text-sm font-semibold text-gray-700 flex items-center gap-1.5"
+                >
+                  <span>Store Subdomain</span>
+                  <span className="text-xs font-normal text-gray-400">(optional)</span>
+                </label>
+                {isSubdomainManuallyEdited && storeName.trim().length >= 2 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const autoVal = deriveSubdomainFromStoreName(storeName);
+                      setIsSubdomainManuallyEdited(false);
+                      setSubdomain(autoVal);
+                      if (fieldErrors.subdomain) {
+                        setFieldErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.subdomain;
+                          return next;
+                        });
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[hsl(var(--accent-primary))] hover:underline cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Auto from name</span>
+                  </button>
+                )}
+              </div>
+
+              <div
+                className={`flex items-stretch rounded-xl border overflow-hidden transition-all bg-white focus-within:ring-2 ${
+                  fieldErrors.subdomain ||
+                  subdomainStatus === "unavailable" ||
+                  subdomainStatus === "invalid"
+                    ? "border-red-400 focus-within:ring-red-200 focus-within:border-red-400"
+                    : subdomainStatus === "available"
+                    ? "border-emerald-500 focus-within:ring-emerald-200 focus-within:border-emerald-500"
+                    : "border-gray-200 focus-within:ring-[hsl(var(--accent-primary))] focus-within:border-[hsl(var(--accent-primary))]"
+                }`}
+              >
+                <div className="pl-3.5 flex items-center text-gray-400 pointer-events-none">
+                  <Globe className="w-4 h-4 shrink-0" />
+                </div>
+                <input
+                  type="text"
+                  id="subdomain"
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="flex-1 min-w-0 px-2.5 py-3 bg-transparent text-gray-900 text-sm font-medium outline-none placeholder:text-gray-400 placeholder:font-normal"
+                  placeholder="yourstore"
+                  value={subdomain}
+                  onChange={(e) => {
+                    const sanitized = e.target.value
+                      .toLowerCase()
+                      .replace(/[^a-z0-9-]/g, "")
+                      .replace(/--+/g, "-")
+                      .slice(0, 40);
+                    setSubdomain(sanitized);
+                    setIsSubdomainManuallyEdited(true);
+                    if (fieldErrors.subdomain) {
+                      setFieldErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.subdomain;
+                        return next;
+                      });
+                    }
+                  }}
+                />
+                <div className="flex items-center gap-1.5 pr-3 pl-2.5 bg-gray-50 border-l border-gray-200 text-xs font-semibold text-gray-500 select-none shrink-0">
+                  <span>.{BASE_DOMAIN}</span>
+                  {subdomainStatus === "checking" && (
+                    <Loader2 className="w-3.5 h-3.5 text-blue-500 animate-spin shrink-0" />
+                  )}
+                  {subdomainStatus === "available" && (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  )}
+                  {(subdomainStatus === "unavailable" ||
+                    subdomainStatus === "invalid") && (
+                    <XCircle className="w-4 h-4 text-red-500 shrink-0" />
+                  )}
+                </div>
+              </div>
+
+              {/* Real-time status & suggestions */}
+              {subdomainStatus === "checking" && (
+                <span className="text-xs text-blue-600 font-medium flex items-center gap-1.5">
+                  <Loader2 className="w-3 h-3 animate-spin shrink-0" />
+                  <span>Checking availability...</span>
+                </span>
+              )}
+
+              {subdomainStatus === "available" && subdomain.trim() && (
+                <span className="text-xs text-emerald-600 font-medium flex items-center gap-1.5 flex-wrap">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    Available! Store link:{" "}
+                    <strong className="font-semibold text-emerald-700">
+                      {subdomain.trim()}.{BASE_DOMAIN}
+                    </strong>
+                  </span>
+                </span>
+              )}
+
+              {(subdomainStatus === "unavailable" ||
+                subdomainStatus === "invalid" ||
+                fieldErrors.subdomain) && (
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-xs text-red-500 font-medium flex items-center gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{fieldErrors.subdomain || subdomainMessage}</span>
+                  </span>
+                  {subdomainSuggestions.length > 0 && (
+                    <div className="flex items-center gap-1.5 flex-wrap text-xs">
+                      <span className="text-gray-500 font-medium">Available:</span>
+                      {subdomainSuggestions.map((suggestion) => (
+                        <button
+                          key={suggestion}
+                          type="button"
+                          onClick={() => {
+                            setSubdomain(suggestion);
+                            setIsSubdomainManuallyEdited(true);
+                            if (fieldErrors.subdomain) {
+                              setFieldErrors((prev) => {
+                                const next = { ...prev };
+                                delete next.subdomain;
+                                return next;
+                              });
+                            }
+                          }}
+                          className="px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold transition-colors cursor-pointer"
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {subdomainStatus === "idle" && !fieldErrors.subdomain && (
+                <span className="text-[11px] text-gray-400">
+                  Auto-filled from your business name. Leave blank to auto-generate.
                 </span>
               )}
             </div>
@@ -560,7 +874,7 @@ function RegisterContent() {
                     ? "bg-blue-100 text-blue-800"
                     : "bg-slate-100 text-slate-600 border border-slate-200"
                 }`}>
-                  <Sparkles className={`w-3 h-3 shrink-0 ${referralStatus === "valid" ? "fill-white text-white" : "text-emerald-600"}`} />
+                  {/* <Sparkles className={`w-3 h-3 shrink-0 ${referralStatus === "valid" ? "fill-white text-white" : "text-emerald-600"}`} /> */}
                   <span className="truncate">
                     {referralStatus === "valid" && referralOffer
                       ? referralOffer.offerType === "subscription_discount"
