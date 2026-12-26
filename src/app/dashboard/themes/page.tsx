@@ -759,6 +759,30 @@ function ThemesContent() {
   useEffect(() => {
     fetchTheme();
     fetchThemePreviews();
+
+    const handleThemeBannersSynced = (e: Event) => {
+      const syncedImages = (e as CustomEvent).detail;
+      if (Array.isArray(syncedImages) && syncedImages.length > 0) {
+        const validImgs = syncedImages.filter(
+          (img: any) => img && (img.secure_url || img.public_id),
+        );
+        setBannerExistingImages(validImgs);
+        setBannerPreviewUrls(validImgs.map((img: any) => img.secure_url));
+        setBannerImagesFiles([]);
+        if (globalThemeCache) {
+          globalThemeCache = {
+            ...globalThemeCache,
+            bannerExistingImages: validImgs,
+            bannerPreviewUrls: validImgs.map((img: any) => img.secure_url),
+          };
+        }
+      }
+    };
+
+    window.addEventListener("themeBannersUpdated", handleThemeBannersSynced);
+    return () => {
+      window.removeEventListener("themeBannersUpdated", handleThemeBannersSynced);
+    };
   }, []);
 
   useEffect(() => {
@@ -1179,13 +1203,18 @@ function ThemesContent() {
         formData.append("bannerImages", file);
       });
 
+      const hadNewBannerUploads = bannerImagesFiles.length > 0;
       await api.put("/themes/update", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       setSavedTheme(activeTheme);
       toast.success("Settings saved successfully!");
-      // Refetch to refresh cache & previews
-      await fetchTheme();
+      if (hadNewBannerUploads) {
+        // Keep optimistic WebP previews visible while background upload finishes and syncs via Socket.IO
+        setBannerImagesFiles([]);
+      } else {
+        await fetchTheme();
+      }
     } catch (error: any) {
       console.error("Error saving theme", error);
       const errorMessage =

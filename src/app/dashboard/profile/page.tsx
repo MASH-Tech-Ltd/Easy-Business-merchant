@@ -38,6 +38,7 @@ import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { api } from "@/utils/api";
 import { getAvatarImageUrl, getStoreLogoUrl } from "@/utils/imageOptimizer";
+import { compressImageToWebp } from "@/utils/imageCompressor";
 import { toast } from "react-hot-toast";
 import { FiGlobe, FiUser, FiShoppingBag, FiHeadphones, FiCheckSquare } from "react-icons/fi";
 
@@ -222,8 +223,22 @@ function ProfileContent() {
       if (detail) {
         setMerchantUser(detail);
         setAvatarImgError(false);
-        setPreviewUrl(getAvatarImageUrl(detail.avatar) || null);
+        const syncedUrl = getAvatarImageUrl(detail.avatar);
+        if (syncedUrl) {
+          setPreviewUrl(syncedUrl);
+        }
       }
+    };
+    const handleAvatarFailed = () => {
+      try {
+        const raw =
+          localStorage.getItem("merchantUser") ||
+          sessionStorage.getItem("merchantUser");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          setPreviewUrl(getAvatarImageUrl(parsed?.avatar) || null);
+        }
+      } catch {}
     };
     const handleLogoSynced = (e: Event) => {
       const logoUrl = (e as CustomEvent).detail;
@@ -231,11 +246,23 @@ function ProfileContent() {
         setStoreLogoPreview(logoUrl);
       }
     };
+    const handleLogoFailed = () => {
+      api
+        .get("/tenants/my-store")
+        .then((res) => {
+          setStoreLogoPreview(res.data?.data?.logo || "");
+        })
+        .catch(() => undefined);
+    };
     window.addEventListener("merchantUserUpdated", handleUserSynced);
+    window.addEventListener("userAvatarUploadFailed", handleAvatarFailed);
     window.addEventListener("storeLogoUpdated", handleLogoSynced);
+    window.addEventListener("storeLogoUploadFailed", handleLogoFailed);
     return () => {
       window.removeEventListener("merchantUserUpdated", handleUserSynced);
+      window.removeEventListener("userAvatarUploadFailed", handleAvatarFailed);
       window.removeEventListener("storeLogoUpdated", handleLogoSynced);
+      window.removeEventListener("storeLogoUploadFailed", handleLogoFailed);
     };
   }, []);
 
@@ -315,7 +342,7 @@ function ProfileContent() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleImageChange = (file: File | null) => {
+  const handleImageChange = async (file: File | null) => {
     if (!file) {
       setImageFile(null);
       setAvatarImgError(false);
@@ -334,14 +361,29 @@ function ProfileContent() {
       return;
     }
 
-    setImageFile(file);
+    // Convert avatar to compact WebP (<=400x400) on the frontend before upload
+    const webpAvatar = await compressImageToWebp(file, {
+      maxDimension: 400,
+      quality: 0.85,
+    });
+    if (previewUrl && previewUrl.startsWith("blob:")) {
+      URL.revokeObjectURL(previewUrl);
+    }
+    setImageFile(webpAvatar);
     setAvatarImgError(false);
-    setPreviewUrl(URL.createObjectURL(file));
+    setPreviewUrl(URL.createObjectURL(webpAvatar));
   };
 
-  const handleStoreLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleStoreLogoChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
+      if (!file.type.startsWith("image/")) {
+        toast.error("Only image files are supported for Store Logo");
+        if (storeLogoInputRef.current) storeLogoInputRef.current.value = "";
+        return;
+      }
       if (file.size > 10 * 1024 * 1024) {
         toast.error("Store Logo size must be less than 10MB");
         if (storeLogoInputRef.current) {
@@ -349,12 +391,16 @@ function ProfileContent() {
         }
         return;
       }
-      setStoreLogo(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setStoreLogoPreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      // Convert store logo to crisp WebP (<=512x512) on the frontend before upload
+      const webpLogo = await compressImageToWebp(file, {
+        maxDimension: 512,
+        quality: 0.9,
+      });
+      if (storeLogoPreview && storeLogoPreview.startsWith("blob:")) {
+        URL.revokeObjectURL(storeLogoPreview);
+      }
+      setStoreLogo(webpLogo);
+      setStoreLogoPreview(URL.createObjectURL(webpLogo));
     }
   };
 
@@ -439,6 +485,10 @@ function ProfileContent() {
         storeData.append("warrantyPeriod", formData.warrantyPeriod);
       }
 
+      const hadNewAvatar = Boolean(imageFile);
+      const hadNewLogo = Boolean(storeLogo);
+      const optimisticAvatarUrl = hadNewAvatar ? previewUrl : null;
+
       const [userResponse, storeResponse] = await Promise.all([
         api.put("/users/me", data, {
           headers: { "Content-Type": "multipart/form-data" },
@@ -449,22 +499,40 @@ function ProfileContent() {
       ]);
 
       if (userResponse.data?.data) {
-        const updatedUser = userResponse.data.data;
+        const { avatarUploadPending, ...updatedUser } = userResponse.data.data;
         const serialized = JSON.stringify(updatedUser);
         localStorage.setItem("merchantUser", serialized);
         sessionStorage.setItem("merchantUser", serialized);
         setMerchantUser(updatedUser);
         setImageFile(null);
         setAvatarImgError(false);
-        setPreviewUrl(getAvatarImageUrl(updatedUser.avatar) || null);
-        window.dispatchEvent(
-          new CustomEvent("merchantUserUpdated", { detail: updatedUser }),
-        );
+
+        if (avatarUploadPending && optimisticAvatarUrl) {
+          // Keep optimistic WebP preview visible until Socket.IO emits `user_avatar_updated`
+          setPreviewUrl(optimisticAvatarUrl);
+          window.dispatchEvent(
+            new CustomEvent("merchantUserUpdated", {
+              detail: {
+                ...updatedUser,
+                avatar: { secure_url: optimisticAvatarUrl },
+              },
+            }),
+          );
+        } else {
+          setPreviewUrl(getAvatarImageUrl(updatedUser.avatar) || null);
+          window.dispatchEvent(
+            new CustomEvent("merchantUserUpdated", { detail: updatedUser }),
+          );
+        }
       }
 
-      if (storeResponse.data?.data?.logo) {
-        setStoreLogoPreview(storeResponse.data.data.logo);
+      if (storeResponse.data?.data) {
+        const { logoUploadPending, logo } = storeResponse.data.data;
         setStoreLogo(null);
+        // Keep optimistic WebP logo preview while background R2 upload completes and syncs via Socket.IO
+        if (!logoUploadPending && !hadNewLogo && logo) {
+          setStoreLogoPreview(logo);
+        }
       }
 
       toast.success("Profile & Store Settings updated!");

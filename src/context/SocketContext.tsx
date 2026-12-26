@@ -117,9 +117,15 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
       toast.success('Store logo synced!', { id: 'store-logo-sync' });
     };
     const onStoreLogoFailed = (p: any) => {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('storeLogoUploadFailed', { detail: p }));
+      }
       toast.error(p?.message || 'Failed to upload store logo', { id: 'store-logo-sync-err' });
     };
-    const onThemeBannersUpdated = () => {
+    const onThemeBannersUpdated = (p: any) => {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('themeBannersUpdated', { detail: p?.images || [] }));
+      }
       toast.success('Theme banners synced!', { id: 'theme-banners-sync' });
     };
     const onThemeBannersFailed = (p: any) => {
@@ -144,6 +150,9 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
       toast.success('Profile avatar synced!', { id: 'user-avatar-sync' });
     };
     const onUserAvatarFailed = (p: any) => {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('userAvatarUploadFailed', { detail: p }));
+      }
       toast.error(p?.message || 'Failed to upload profile avatar', { id: 'user-avatar-sync-err' });
     };
 
