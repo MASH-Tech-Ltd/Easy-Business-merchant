@@ -60,7 +60,17 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    if (fieldErrors[name]) {
+    if (name === 'description') {
+      setFieldErrors(prev => {
+        const updated = { ...prev };
+        if (value.length > 99) {
+          updated.description = `Description cannot exceed 99 characters (${value.length}/99)`;
+        } else {
+          delete updated.description;
+        }
+        return updated;
+      });
+    } else if (fieldErrors[name]) {
       setFieldErrors(prev => {
         const updated = { ...prev };
         delete updated[name];
@@ -88,7 +98,7 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
   };
 
   const scrollToFirstError = (errors: Record<string, string>) => {
-    const fieldOrder = ['name', 'image'];
+    const fieldOrder = ['name', 'description', 'image'];
     const firstInvalid = fieldOrder.find(f => errors[f]) || Object.keys(errors)[0];
     if (firstInvalid) {
       const container = document.getElementById(`field-${firstInvalid}`);
@@ -107,6 +117,10 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
 
     if (!formData.name || !formData.name.trim()) {
       errors.name = 'Category name is required';
+    }
+
+    if (formData.description && formData.description.length > 99) {
+      errors.description = 'Description cannot exceed 99 characters';
     }
 
     if (!imageFile && !previewUrl) {
@@ -232,13 +246,19 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
                 />
               </div>
               
-              <Textarea 
-                label="Description" 
-                name="description"
-                value={formData.description}
-                onChange={handleChange}
-                placeholder="Write a short description..."
-              />
+              <div id="field-description">
+                <Textarea 
+                  label="Description" 
+                  name="description"
+                  value={formData.description}
+                  onChange={handleChange}
+                  error={fieldErrors.description}
+                  placeholder="Write a short description (max 99 characters)..."
+                />
+                <div className={`mt-1 text-right text-xs font-medium ${formData.description.length > 99 ? 'text-red-600 font-semibold' : 'text-slate-400'}`}>
+                  {formData.description.length}/99
+                </div>
+              </div>
             </div>
           </Card>
 

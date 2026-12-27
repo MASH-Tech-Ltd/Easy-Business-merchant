@@ -294,12 +294,14 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         <textarea
           ref={setRefs}
           maxLength={maxLength}
-          className={`w-full px-4 py-3 border rounded-lg text-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[100px] resize-y ${
-            error ? "border-red-300 bg-red-50/30" : "border-gray-200"
+          className={`w-full px-4 py-3 border rounded-lg text-sm transition-all focus:outline-none focus:ring-2 bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[100px] resize-y ${
+            error
+              ? "border-red-500 bg-red-50/30 focus:ring-red-500/20 focus:border-red-500"
+              : "border-gray-200 focus:ring-blue-600/20 focus:border-blue-600"
           } ${className}`}
           {...props}
         />
-        {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+        {error && <p className="mt-1 text-xs font-medium text-red-600">{error}</p>}
       </div>
     );
   },
