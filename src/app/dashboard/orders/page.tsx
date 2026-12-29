@@ -460,6 +460,25 @@ export default function OrdersPage() {
     }
   };
 
+  const isLandingPageOrder = (order: any) =>
+    Boolean(order?.note && String(order.note).startsWith("Landing Page:"));
+
+  const parseLandingPageNote = (note?: string) => {
+    if (!note || !note.startsWith("Landing Page:")) return null;
+    const parts = note.split("|").map((s) => s.trim());
+    const info: { page?: string; shipping?: string; payment?: string } = {};
+    for (const part of parts) {
+      if (part.startsWith("Landing Page:")) {
+        info.page = part.replace("Landing Page:", "").trim();
+      } else if (part.startsWith("Shipping:")) {
+        info.shipping = part.replace("Shipping:", "").trim();
+      } else if (part.startsWith("Payment:")) {
+        info.payment = part.replace("Payment:", "").trim();
+      }
+    }
+    return info;
+  };
+
   const getOrderSourceBadges = (order: Order) => {
     const isManual = order.orderSourceType === "manual";
     if (isManual) {
@@ -473,6 +492,15 @@ export default function OrdersPage() {
               {order.orderSource}
             </span>
           )}
+        </div>
+      );
+    }
+    if (isLandingPageOrder(order)) {
+      return (
+        <div className="flex flex-wrap items-center gap-1 mt-1">
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+            L-Page
+          </span>
         </div>
       );
     }
@@ -1071,6 +1099,10 @@ export default function OrdersPage() {
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-blue-600 border border-blue-200">
                       Manual Order{viewOrder.orderSource ? ` • ${viewOrder.orderSource}` : ""}
                     </span>
+                  ) : isLandingPageOrder(viewOrder) ? (
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                      L-Page Order
+                    </span>
                   ) : (
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
                       Storefront Order
@@ -1140,7 +1172,9 @@ export default function OrdersPage() {
                     <span className="font-semibold text-gray-700">
                       {viewOrder.orderSourceType === "manual"
                         ? `Manual Order (${viewOrder.orderSource || "Manual"})`
-                        : "Storefront"}
+                        : isLandingPageOrder(viewOrder)
+                          ? "L-Page"
+                          : "Storefront"}
                     </span>
                   </p>
                 </div>
@@ -1177,16 +1211,54 @@ export default function OrdersPage() {
                 </div>
               </div>
 
-              {viewOrder.note && (
-                <div className="pt-2">
-                  <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1">
-                    <FileText className="w-3 h-3" /> Order Note
-                  </h3>
-                  <p className="text-sm text-gray-700 bg-yellow-50 p-4 rounded-xl border border-yellow-100 italic print:bg-transparent print:border-gray-200">
-                    {viewOrder.note}
-                  </p>
-                </div>
-              )}
+              {viewOrder.note && (() => {
+                const lpMeta = parseLandingPageNote(viewOrder.note);
+                if (lpMeta) {
+                  return (
+                    <div className="pt-2">
+                      <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                        <FileText className="w-3 h-3" /> Landing Page Details
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-purple-50/50 p-4 rounded-xl border border-purple-100 print:bg-transparent print:border-gray-200">
+                        <div>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                            Page URL
+                          </span>
+                          <span className="text-xs font-mono font-semibold text-purple-700 break-all">
+                            {lpMeta.page || "—"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                            Delivery Zone
+                          </span>
+                          <span className="text-xs font-semibold text-gray-800">
+                            {lpMeta.shipping || "—"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                            Payment Method
+                          </span>
+                          <span className="text-xs font-semibold text-gray-800">
+                            {lpMeta.payment || "Cash on Delivery"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+                return (
+                  <div className="pt-2">
+                    <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                      <FileText className="w-3 h-3" /> Order Note
+                    </h3>
+                    <p className="text-sm text-gray-700 bg-yellow-50 p-4 rounded-xl border border-yellow-100 italic print:bg-transparent print:border-gray-200">
+                      {viewOrder.note}
+                    </p>
+                  </div>
+                );
+              })()}
 
               <div className="pt-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">
