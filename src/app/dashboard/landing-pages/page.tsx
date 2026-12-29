@@ -32,25 +32,31 @@ export default function LandingPagesListPage() {
   const fetchPages = async () => {
     try {
       setLoading(true);
-      const [lpRes, tenantRes] = await Promise.all([
+      const [lpRes, summaryRes] = await Promise.all([
         api.get('/landing-pages'),
-        api.get('/tenants/my-tenant').catch(() => null),
+        api.get('/analytics/dashboard-summary').catch(() => null),
       ]);
       setPages(Array.isArray(lpRes.data?.data) ? lpRes.data.data : []);
       if (lpRes.data?.meta?.quota) {
         setQuota(lpRes.data.meta.quota);
       }
-      const tenant = tenantRes?.data?.data;
-      if (tenant) {
-        const isLocal = typeof window !== 'undefined' && window.location.hostname.includes('localhost');
-        if (tenant.customDomain && tenant.domainStatus === 'active') {
-          setStoreOrigin(`https://${tenant.customDomain}`);
-        } else if (isLocal && tenant.slug) {
-          setStoreOrigin(`http://${tenant.slug}.localhost:3000`);
-        } else if (tenant.slug) {
-          setStoreOrigin(`https://${tenant.slug}.masheco.com`);
-        } else if (tenant.domain) {
-          setStoreOrigin(tenant.domain.startsWith('http') ? tenant.domain : `https://${tenant.domain}`);
+      const store = summaryRes?.data?.data?.store;
+      if (store) {
+        const rawBaseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN || '';
+        const baseDomain =
+          rawBaseDomain && !rawBaseDomain.includes('localhost')
+            ? rawBaseDomain
+            : 'masheco.com';
+        const cleanCustomDomain = store.customDomain
+          ? String(store.customDomain).replace(/^https?:\/\//i, '').replace(/\/+$/, '')
+          : '';
+        const displayHost = cleanCustomDomain
+          ? cleanCustomDomain
+          : store.slug
+            ? `${store.slug}.${baseDomain}`
+            : '';
+        if (displayHost) {
+          setStoreOrigin(`https://${displayHost}`);
         }
       }
     } catch (err: any) {

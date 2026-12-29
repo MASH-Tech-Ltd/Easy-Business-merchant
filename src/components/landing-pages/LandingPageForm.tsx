@@ -261,19 +261,19 @@ export default function LandingPageForm({ initialData, isEdit = false }: Landing
   useEffect(() => {
     Promise.all([
       api.get('/products?limit=150').catch(() => null),
-      api.get('/tenants/my-tenant').catch(() => null),
-    ]).then(([prodRes, tenantRes]) => {
+      api.get('/analytics/dashboard-summary').catch(() => null),
+    ]).then(([prodRes, summaryRes]) => {
       const rawProducts = prodRes?.data?.data?.products || prodRes?.data?.data || [];
       const list = Array.isArray(rawProducts) ? rawProducts : [];
       setProducts(list);
 
-      const tenant = tenantRes?.data?.data;
-      if (tenant) {
-        setStoreInfo(tenant);
+      const store = summaryRes?.data?.data?.store;
+      if (store) {
+        setStoreInfo(store);
         setForm((prev) => ({
           ...prev,
-          logoUrl: prev.logoUrl || tenant.logo || '',
-          contactPhone: prev.contactPhone || tenant.phone || '',
+          logoUrl: prev.logoUrl || store.logo || '',
+          contactPhone: prev.contactPhone || store.phone || store.contactPhone || '',
         }));
       }
     });
