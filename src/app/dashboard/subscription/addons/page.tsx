@@ -27,7 +27,8 @@ import {
   Code2,
   TrendingUp,
   Crown,
-  Lock
+  Lock,
+  LayoutTemplate
 } from 'lucide-react';
 
 import { useSocket } from '@/context/SocketContext';
@@ -358,6 +359,7 @@ export default function AddonsPage() {
 
   const getAddonIcon = (slug: string) => {
     const s = (slug || '').toLowerCase();
+    if (s.includes('landing')) return <LayoutTemplate className="w-6 h-6 text-[#0284c7]" />;
     if (s.includes('courier')) return <Truck className="w-6 h-6 text-[#0284c7]" />;
     if (s.includes('abandoned')) return <ShoppingCart className="w-6 h-6 text-[#0284c7]" />;
     if (s.includes('fraud')) return <ShieldCheck className="w-6 h-6 text-[#0284c7]" />;
@@ -371,6 +373,7 @@ export default function AddonsPage() {
 
   const getAddonLimitText = (addon: any) => {
     const s = (addon.slug || '').toLowerCase();
+    if (s.includes('landing')) return `${addon.defaultLimit || 3} landing pages/mo`;
     if (s.includes('courier')) return `${addon.defaultLimit} orders/mo`;
     if (s.includes('abandoned')) return `${addon.defaultLimit} leads/mo`;
     if (s.includes('sms')) return `${addon.defaultLimit} SMS alerts/mo`;

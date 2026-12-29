@@ -18,6 +18,12 @@ import {
 
 export default function LandingPagesListPage() {
   const [pages, setPages] = useState<any[]>([]);
+  const [quota, setQuota] = useState<{
+    hasAddon: boolean;
+    limit: number;
+    used: number;
+    remaining: number;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
   const [storeOrigin, setStoreOrigin] = useState('');
   const [search, setSearch] = useState('');
@@ -31,6 +37,9 @@ export default function LandingPagesListPage() {
         api.get('/tenants/my-tenant').catch(() => null),
       ]);
       setPages(Array.isArray(lpRes.data?.data) ? lpRes.data.data : []);
+      if (lpRes.data?.meta?.quota) {
+        setQuota(lpRes.data.meta.quota);
+      }
       const tenant = tenantRes?.data?.data;
       if (tenant) {
         const isLocal = typeof window !== 'undefined' && window.location.hostname.includes('localhost');
@@ -108,7 +117,14 @@ export default function LandingPagesListPage() {
       <div className="bg-white rounded-xl border border-gray-200 shadow-2xs overflow-hidden">
         {/* Top Toolbar */}
         <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100">
-          <h2 className="text-base font-semibold text-gray-900">Landing Pages</h2>
+          <h2 className="text-base font-semibold text-gray-900">
+            Landing Pages
+            {quota && (
+              <span className="ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-200">
+                {quota.hasAddon ? `${quota.used} / ${quota.limit} Used` : 'Add-on Required'}
+              </span>
+            )}
+          </h2>
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
@@ -139,6 +155,23 @@ export default function LandingPagesListPage() {
             </Link>
           </div>
         </div>
+
+        {/* Quota / Add-on Callout */}
+        {quota && (!quota.hasAddon || quota.remaining === 0) && (
+          <div className="mx-4 mt-3 px-4 py-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+              {!quota.hasAddon
+                ? 'Landing Pages add-on (3 pages / ৳199 per month) is required to create new landing pages.'
+                : `You have reached your Landing Pages limit (${quota.used}/${quota.limit}).`}
+            </span>
+            <Link
+              href="/dashboard/subscription/addons"
+              className="inline-flex items-center justify-center px-3 py-1.5 rounded-md bg-amber-600 hover:bg-amber-700 text-white font-semibold shrink-0"
+            >
+              Get Landing Pages Add-on (৳199/mo)
+            </Link>
+          </div>
+        )}
 
         {/* Tip Bar */}
         <div className="mx-4 my-3 px-3.5 py-2.5 rounded-lg bg-gray-50 border border-gray-200/80 text-xs text-gray-600 flex items-center gap-2">
