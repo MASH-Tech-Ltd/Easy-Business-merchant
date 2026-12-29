@@ -45,7 +45,7 @@ body {
 }
 
 @layer base {
-  input, textarea, select {
+  input:not(.lp-inline-input), textarea:not(.lp-inline-input), select:not(.lp-inline-input) {
     color: #000000 !important;
   }
 

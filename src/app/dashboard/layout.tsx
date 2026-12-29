@@ -853,6 +853,13 @@ export default function DashboardLayout({
         },
         { name: "Themes", path: "/dashboard/themes", icon: Palette },
         {
+          name: "Landing Pages",
+          path: "/dashboard/landing-pages",
+          icon: LayoutTemplate,
+          badge: "NEW",
+          badgeType: "NEW",
+        },
+        {
           name: "Refer & Earn (৳)",
           path: "/dashboard/refer-and-earn",
           icon: Gift,
@@ -1294,6 +1301,8 @@ export default function DashboardLayout({
                                     ? "Blocked Phone Numbers"
                                   : pathname === "/dashboard/themes"
                                     ? "Store Themes & Branding"
+                                    : pathname.startsWith("/dashboard/landing-pages")
+                                      ? "Landing Pages"
                                     : pathname === "/dashboard/subscription"
                                       ? "Subscription & Plan"
                                       : pathname ===
@@ -1351,6 +1360,8 @@ export default function DashboardLayout({
                                       ? "Block specific customer phone numbers from ordering on your store"
                                     : pathname === "/dashboard/themes"
                                       ? "Customize your storefront appearance"
+                                      : pathname.startsWith("/dashboard/landing-pages")
+                                        ? "Create high-converting standalone product landing pages"
                                       : pathname === "/dashboard/subscription"
                                         ? "Manage your subscription plan and billing"
                                         : pathname ===
