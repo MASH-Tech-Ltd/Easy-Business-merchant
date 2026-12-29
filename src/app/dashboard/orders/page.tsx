@@ -1211,54 +1211,16 @@ export default function OrdersPage() {
                 </div>
               </div>
 
-              {viewOrder.note && (() => {
-                const lpMeta = parseLandingPageNote(viewOrder.note);
-                if (lpMeta) {
-                  return (
-                    <div className="pt-2">
-                      <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1">
-                        <FileText className="w-3 h-3" /> Landing Page Details
-                      </h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-purple-50/50 p-4 rounded-xl border border-purple-100 print:bg-transparent print:border-gray-200">
-                        <div>
-                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-                            Page URL
-                          </span>
-                          <span className="text-xs font-mono font-semibold text-purple-700 break-all">
-                            {lpMeta.page || "—"}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-                            Delivery Zone
-                          </span>
-                          <span className="text-xs font-semibold text-gray-800">
-                            {lpMeta.shipping || "—"}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-                            Payment Method
-                          </span>
-                          <span className="text-xs font-semibold text-gray-800">
-                            {lpMeta.payment || "Cash on Delivery"}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                }
-                return (
-                  <div className="pt-2">
-                    <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1">
-                      <FileText className="w-3 h-3" /> Order Note
-                    </h3>
-                    <p className="text-sm text-gray-700 bg-yellow-50 p-4 rounded-xl border border-yellow-100 italic print:bg-transparent print:border-gray-200">
-                      {viewOrder.note}
-                    </p>
-                  </div>
-                );
-              })()}
+              {viewOrder.note && !isLandingPageOrder(viewOrder) && (
+                <div className="pt-2">
+                  <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                    <FileText className="w-3 h-3" /> Order Note
+                  </h3>
+                  <p className="text-sm text-gray-700 bg-yellow-50 p-4 rounded-xl border border-yellow-100 italic print:bg-transparent print:border-gray-200">
+                    {viewOrder.note}
+                  </p>
+                </div>
+              )}
 
               <div className="pt-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">

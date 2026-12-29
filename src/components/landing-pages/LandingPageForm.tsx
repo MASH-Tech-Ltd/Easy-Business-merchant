@@ -272,7 +272,6 @@ export default function LandingPageForm({ initialData, isEdit = false }: Landing
         setStoreInfo(store);
         setForm((prev) => ({
           ...prev,
-          logoUrl: prev.logoUrl || store.logo || '',
           contactPhone: prev.contactPhone || store.phone || store.contactPhone || '',
         }));
       }
