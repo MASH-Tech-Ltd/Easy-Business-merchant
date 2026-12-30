@@ -13,8 +13,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <div className="mb-1.5">
-            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide">
+          <div className="mb-1 sm:mb-1.5">
+            <label className="block text-[10px] sm:text-xs font-semibold text-gray-700 uppercase tracking-wide">
               {label} {required && <span className="text-red-500">*</span>}
             </label>
             {hint && (
@@ -31,7 +31,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         )}
         <select
           ref={ref}
-          className={`w-full px-4 py-2.5 border rounded-lg text-sm transition-all focus:outline-none focus:ring-2 bg-gray-50/50 hover:bg-gray-50 text-gray-900 appearance-none ${
+          className={`w-full px-3 py-1.5 sm:px-4 sm:py-2.5 border rounded-lg text-xs sm:text-sm transition-all focus:outline-none focus:ring-2 bg-gray-50/50 hover:bg-gray-50 text-gray-900 appearance-none ${
             error
               ? "border-red-500 bg-red-50/40 focus:ring-red-500/20 focus:border-red-500"
               : "border-gray-200 focus:ring-blue-600/20 focus:border-blue-600"

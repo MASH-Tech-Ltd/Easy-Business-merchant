@@ -32,7 +32,7 @@ export function MultipleImageUpload({
 
   const getGridColsClass = () => {
     if (columns) return columns;
-    if (maxFiles <= 3) return 'grid-cols-3';
+    if (maxFiles <= 3) return 'grid-cols-2 sm:grid-cols-3';
     if (maxFiles <= 4) return 'grid-cols-2 sm:grid-cols-4';
     return 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5';
   };

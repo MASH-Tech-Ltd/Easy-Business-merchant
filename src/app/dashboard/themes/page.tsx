@@ -1262,7 +1262,7 @@ function ThemesContent() {
   }
 
   return (
-    <div className="p-3 sm:p-6 w-full max-w-[1800px] mx-auto min-h-screen">
+    <div className="p-2 sm:p-6 w-full max-w-[1800px] mx-auto min-h-screen overflow-x-hidden">
       {/* Header Section (Hidden)
       <div className="relative mb-6 sm:mb-10 overflow-hidden rounded-2xl bg-gradient-to-r from-[#1E1B4B] via-[#312E81] to-[#1E1B4B] shadow-xl">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
@@ -1284,9 +1284,9 @@ function ThemesContent() {
       </div>
       */}
 
-      <div className="flex flex-col pb-32">
+      <div className="flex flex-col pb-24 sm:pb-32">
         {/* Tabs Navigation */}
-        <div className="flex flex-nowrap sm:flex-wrap justify-start items-center gap-1.5 sm:gap-2 mb-6 sm:mb-8 bg-gray-50/80 p-1.5 sm:p-2 rounded-xl border border-gray-100 shadow-sm w-full overflow-x-auto">
+        <div className="flex flex-nowrap sm:flex-wrap justify-start items-center gap-1.5 sm:gap-2 mb-4 sm:mb-8 bg-gray-50/80 p-1 sm:p-2 rounded-xl border border-gray-100 shadow-sm w-full overflow-x-auto">
           {[
             { id: "template", label: "Theme Template", icon: LayoutTemplate },
             {
@@ -1318,25 +1318,25 @@ function ThemesContent() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 gap-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-8">
           {/* Theme Template Selection */}
           {activeTab === "template" && (
-            <Card className="border-0 shadow-lg shadow-gray-200/50 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl">
-              <div className="border-b border-gray-100 bg-gray-50/50 p-6 flex items-center gap-3">
-                <div className="p-2.5 bg-slate-100 text-slate-600 rounded-xl">
-                  <LayoutTemplate className="w-5 h-5" />
+            <Card className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white">
+              <div className="border-b border-gray-200 bg-gray-50/70 p-3 sm:p-5 flex items-center gap-2.5 sm:gap-3">
+                <div className="p-1.5 sm:p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg shrink-0">
+                  <LayoutTemplate className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <h2 className="text-lg font-bold text-gray-900">
+                <div className="min-w-0">
+                  <h2 className="text-sm sm:text-lg font-bold text-gray-900">
                     Choose a Theme Template
                   </h2>
-                  <p className="text-xs text-gray-500 font-medium">
+                  <p className="text-[11px] sm:text-xs text-gray-500 font-medium">
                     Select a base design for your store
                   </p>
                 </div>
               </div>
-              <div className="p-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="p-2.5 sm:p-5">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
                   {availableThemes.map((theme) => (
                     <div
                       key={theme.id}
@@ -1344,47 +1344,47 @@ function ThemesContent() {
                         setActiveTheme(theme.id);
                         setPrimaryColor(theme.accent);
                       }}
-                      className={`group relative border-2 rounded-2xl p-4 cursor-pointer transition-all duration-300 flex flex-col justify-between ${
+                      className={`group relative border rounded-xl p-2 sm:p-3.5 cursor-pointer transition-all duration-200 flex flex-col justify-between bg-white ${
                         activeTheme === theme.id
-                          ? "border-slate-600 ring-4 ring-slate-50 bg-slate-50/10 scale-[1.02]"
-                          : "border-gray-200 hover:border-slate-300 hover:shadow-md"
+                          ? "border-blue-600 ring-2 ring-blue-100"
+                          : "border-slate-200 hover:border-slate-300 hover:shadow-xs"
                       }`}
                     >
                       {savedTheme === theme.id && (
-                        <div className="absolute top-0 left-0 bg-blue-600 text-white text-[10px] uppercase tracking-wide font-bold px-2.5 py-1 rounded-br-lg rounded-tl-xl z-20 shadow-sm border-r border-b border-slate-700">
+                        <div className="absolute top-0 left-0 bg-blue-600 text-white text-[9px] sm:text-[10px] uppercase tracking-wide font-bold px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-br-md rounded-tl-lg z-20">
                           Live
                         </div>
                       )}
                       {activeTheme === theme.id && (
-                        <div className="absolute top-3 right-3 text-slate-600 z-10">
-                          <CheckCircle2 className="w-6 h-6 fill-indigo-100" />
+                        <div className="absolute top-2 right-2 text-blue-600 z-10">
+                          <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 fill-blue-50" />
                         </div>
                       )}
 
                       <div>
                         <div
-                          className="w-full h-36 rounded-xl mb-3 border border-gray-200 shadow-sm flex flex-col p-4 relative overflow-hidden group-hover:shadow-md transition-shadow"
+                          className="w-full h-20 sm:h-32 rounded-lg mb-2 sm:mb-3 border border-gray-200 flex flex-col p-2 sm:p-3.5 relative overflow-hidden"
                           style={{ backgroundColor: theme.color }}
                         >
                           {/* Mockup UI */}
-                          <div className="flex justify-between items-center mb-4">
+                          <div className="flex justify-between items-center mb-2 sm:mb-3.5">
                             <div
-                              className="w-16 h-4 rounded-md"
+                              className="w-10 sm:w-16 h-2.5 sm:h-4 rounded"
                               style={{
                                 backgroundColor: theme.textColor,
                                 opacity: 0.8,
                               }}
                             ></div>
-                            <div className="flex gap-1.5">
+                            <div className="flex gap-1 sm:gap-1.5">
                               <div
-                                className="w-4 h-4 rounded-full"
+                                className="w-2.5 h-2.5 sm:w-4 sm:h-4 rounded-full"
                                 style={{
                                   backgroundColor: theme.textColor,
                                   opacity: 0.2,
                                 }}
                               ></div>
                               <div
-                                className="w-4 h-4 rounded-full"
+                                className="w-2.5 h-2.5 sm:w-4 sm:h-4 rounded-full"
                                 style={{
                                   backgroundColor: theme.textColor,
                                   opacity: 0.2,
@@ -1393,21 +1393,21 @@ function ThemesContent() {
                             </div>
                           </div>
                           <div
-                            className="w-3/4 h-6 rounded-md mb-2"
+                            className="w-3/4 h-3.5 sm:h-5 rounded mb-1.5 sm:mb-2"
                             style={{
                               backgroundColor: theme.textColor,
                               opacity: 0.9,
                             }}
                           ></div>
                           <div
-                            className="w-1/2 h-4 rounded-md mb-4"
+                            className="w-1/2 h-2.5 sm:h-3.5 rounded mb-2 sm:mb-3"
                             style={{
                               backgroundColor: theme.textColor,
                               opacity: 0.5,
                             }}
                           ></div>
                           <div
-                            className="w-24 h-8 rounded-lg mt-auto shadow-sm transition-colors duration-300"
+                            className="w-14 sm:w-24 h-5 sm:h-7 rounded-md mt-auto transition-colors duration-300"
                             style={{
                               backgroundColor:
                                 activeTheme === theme.id
@@ -1417,14 +1417,14 @@ function ThemesContent() {
                           ></div>
 
                           {/* Hover Quick Preview Action */}
-                          <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                          <div className="hidden sm:flex absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center backdrop-blur-[1px]">
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handlePreviewTheme(theme.id, theme.name);
                               }}
-                              className="px-3.5 py-1.5 bg-white text-slate-900 font-semibold text-xs rounded-xl shadow-lg flex items-center gap-1.5 hover:scale-105 transition-transform"
+                              className="px-3 py-1.5 bg-white text-slate-900 font-semibold text-xs rounded-lg shadow-md flex items-center gap-1.5"
                             >
                               <Eye className="w-3.5 h-3.5 text-slate-600" />
                               <span>Live Preview</span>
@@ -1433,9 +1433,9 @@ function ThemesContent() {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100/90 mt-1">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 pt-2 border-t border-gray-100 mt-0.5">
                         <h4
-                          className={`text-xs font-bold truncate transition-colors ${activeTheme === theme.id ? "text-slate-700" : "text-gray-800"}`}
+                          className={`text-[10px] sm:text-xs font-semibold leading-tight sm:truncate ${activeTheme === theme.id ? "text-blue-700" : "text-gray-800"}`}
                         >
                           {theme.name}
                         </h4>
@@ -1445,10 +1445,10 @@ function ThemesContent() {
                             e.stopPropagation();
                             handlePreviewTheme(theme.id, theme.name);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-slate-600 bg-slate-100 hover:bg-slate-50 border border-slate-200/80 hover:border-slate-200 rounded-lg transition-all shadow-2xs hover:shadow-xs flex-shrink-0 active:scale-95"
+                          className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold text-slate-700 hover:text-blue-700 bg-slate-100 hover:bg-blue-50 border border-slate-200 rounded-md transition-colors shrink-0 w-full sm:w-auto"
                           title={`Preview live demo for ${theme.name}`}
                         >
-                          <ExternalLink className="w-3 h-3 text-slate-500" />
+                          <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-500" />
                           <span>Preview</span>
                         </button>
                       </div>
@@ -1465,20 +1465,20 @@ function ThemesContent() {
               id="customization-section"
               className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white h-full mb-0"
             >
-              <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center gap-3">
-                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg">
-                  <FiSliders className="w-5 h-5" />
+              <div className="border-b border-gray-200 bg-gray-50/70 p-3 sm:p-5 flex items-center gap-2.5 sm:gap-3">
+                <div className="p-1.5 sm:p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg shrink-0">
+                  <FiSliders className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <h2 className="text-lg font-bold text-gray-900">
+                <div className="min-w-0">
+                  <h2 className="text-sm sm:text-lg font-bold text-gray-900">
                     Advanced Customization
                   </h2>
-                  <p className="text-xs text-gray-500 font-medium">
+                  <p className="text-[11px] sm:text-xs text-gray-500 font-medium">
                     Fine-tune your store's appearance
                   </p>
                 </div>
               </div>
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
                   <div className="bg-gray-50/50 p-3 sm:p-4 rounded-xl border border-gray-100">
                     <label className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-700 mb-2">
@@ -1492,7 +1492,7 @@ function ThemesContent() {
                         <Info className="w-3.5 h-3.5" />
                       </button>
                     </label>
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
                         <div className="flex items-center gap-2">
@@ -1531,7 +1531,7 @@ function ThemesContent() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-gray-500 mt-2 font-medium">
+                    <p className="text-[11px] text-gray-500 mt-2 font-normal leading-relaxed">
                       Used for primary buttons, badges, and highlights.
                     </p>
                   </div>
@@ -1562,7 +1562,7 @@ function ThemesContent() {
                         </button>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
                         <div className="flex items-center gap-2">
@@ -1602,7 +1602,7 @@ function ThemesContent() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                    <p className="text-[11px] text-gray-500 mt-2 font-normal leading-relaxed">
                       Separate color for discount/save badges on product cards.
                     </p>
                   </div>
@@ -1636,7 +1636,7 @@ function ThemesContent() {
                         </button>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
                         <div className="flex items-center gap-2">
@@ -1696,7 +1696,7 @@ function ThemesContent() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                    <p className="text-[11px] text-gray-500 mt-2 font-normal leading-relaxed">
                       Optional. Defaults to primary accent color.
                     </p>
                   </div>
@@ -1730,7 +1730,7 @@ function ThemesContent() {
                         </button>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Background</span>
                         <div className="flex items-center gap-2">
@@ -1790,7 +1790,7 @@ function ThemesContent() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                    <p className="text-[11px] text-gray-500 mt-2 font-normal leading-relaxed">
                       Optional. Defaults to primary accent color.
                     </p>
                   </div>
@@ -1821,7 +1821,7 @@ function ThemesContent() {
                         </button>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Price Color</span>
                         <div className="flex items-center gap-2">
@@ -1861,7 +1861,7 @@ function ThemesContent() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                    <p className="text-[11px] text-gray-500 mt-2 font-normal leading-relaxed">
                       Customize product price and title text colors across all themes.
                     </p>
                   </div>
@@ -1869,7 +1869,7 @@ function ThemesContent() {
                   {/* Heading Font (Hidden per user request) */}
                   <div className="hidden">
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <label className="flex items-center gap-2 text-sm font-bold text-gray-700 truncate">
+                      <label className="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-700 truncate">
                         <Type className="w-4 h-4 text-blue-600 shrink-0" /> Heading Font
                       </label>
                       {/* Compact live text preview badge right beside label */}
@@ -2306,7 +2306,7 @@ function ThemesContent() {
                             )}
                           </div>
 
-                          <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                          <p className="text-[11px] text-gray-500 mt-2 font-normal leading-relaxed">
                             Customize font &amp; text color for your store brand name in header, mobile menu &amp; footer.
                           </p>
                         </>
@@ -2315,7 +2315,7 @@ function ThemesContent() {
                   </div>
 
                   <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
-                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
+                    <label className="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-700 mb-2 sm:mb-3">
                       <LayoutTemplate className="w-4 h-4 text-gray-500" /> Store
                       Language
                     </label>
@@ -2333,7 +2333,7 @@ function ThemesContent() {
                   </div>
 
                   <div className="bg-gray-50/50 p-5 rounded-xl border border-gray-100">
-                    <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
+                    <label className="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-700 mb-2 sm:mb-3">
                       <Type className="w-4 h-4 text-gray-500" /> Currency Symbol
                     </label>
                     <Input
@@ -2349,7 +2349,7 @@ function ThemesContent() {
                   {/* Storefront Badges, Buttons & Section Labels */}
                   <div className="lg:col-span-2 p-5 border border-gray-200 rounded-xl bg-gray-50/40 space-y-4">
                     <div>
-                      <label className="text-sm font-semibold text-gray-900 block">
+                      <label className="text-xs sm:text-sm font-semibold text-gray-900 block">
                         Storefront Badges, Buttons &amp; Section Labels
                       </label>
                       <p className="text-xs text-gray-500 mt-0.5">
@@ -2480,7 +2480,7 @@ function ThemesContent() {
                   <div className="lg:col-span-2 pt-6 border-t border-gray-100">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                       <div>
-                        <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+                        <h3 className="text-xs sm:text-sm font-bold text-gray-900 flex items-center gap-2">
                           <FiEye className="w-4 h-4 text-slate-500" />
                           Instant Color & Button Live Storefront Preview
                         </h3>
@@ -2860,28 +2860,28 @@ function ThemesContent() {
               id="banner-section"
               className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white h-full mb-0 lg:col-span-2"
             >
-              <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center gap-3">
-                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg">
-                  <FiImage className="w-5 h-5" />
+              <div className="border-b border-gray-200 bg-gray-50/70 p-3 sm:p-5 flex items-center gap-2.5 sm:gap-3">
+                <div className="p-1.5 sm:p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg shrink-0">
+                  <FiImage className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <h2 className="text-lg font-bold text-gray-900">
+                <div className="min-w-0">
+                  <h2 className="text-sm sm:text-lg font-bold text-gray-900">
                     Banner Settings
                   </h2>
-                  <p className="text-xs text-gray-500 font-medium">
+                  <p className="text-[11px] sm:text-xs text-gray-500 font-medium">
                     Configure the hero banner for your storefront
                   </p>
                 </div>
               </div>
 
-              <div className="p-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                  <div className="space-y-6">
-                    <div className="border-b border-gray-100 pb-2 flex items-center justify-between">
-                      <h4 className="font-bold text-gray-800">
+              <div className="p-3 sm:p-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10">
+                  <div className="space-y-4 sm:space-y-6 min-w-0">
+                    <div className="border-b border-gray-100 pb-2 flex items-center justify-between gap-2">
+                      <h4 className="font-bold text-sm sm:text-base text-gray-800">
                         Banner Images (Max 3)
                       </h4>
-                      <span className="text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-full">
+                      <span className="text-[11px] sm:text-xs font-semibold text-slate-600 bg-slate-50 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md whitespace-nowrap">
                         {bannerPreviewUrls.length} / 3 Images
                       </span>
                     </div>
@@ -2942,7 +2942,7 @@ function ThemesContent() {
                     <div className="bg-gray-50/70 p-5 rounded-2xl border border-gray-200/80 space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <h4 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+                          <h4 className="font-bold text-gray-900 text-xs sm:text-sm flex items-center gap-2">
                             <Megaphone className="w-4 h-4 text-blue-600" /> Top
                             Announcement Bar
                           </h4>
@@ -3174,7 +3174,7 @@ function ThemesContent() {
                   <div className="space-y-6">
                     <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                       <div>
-                        <h4 className="font-bold text-gray-800 flex items-center gap-2">
+                        <h4 className="font-bold text-xs sm:text-base text-gray-800 flex items-center gap-2">
                           Banner Content
                           {banner.showBannerContent === false ? (
                             <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
@@ -3257,7 +3257,7 @@ function ThemesContent() {
                           placeholder="e.g. Up to 50% off on all electronics"
                         />
                         <div className="space-y-1">
-                          <label className="block text-sm font-semibold text-gray-700">
+                          <label className="block text-xs sm:text-sm font-semibold text-gray-700">
                             Description
                           </label>
                           <textarea
@@ -3280,7 +3280,7 @@ function ThemesContent() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between">
-                              <label className="block text-sm font-semibold text-gray-700">
+                              <label className="block text-xs sm:text-sm font-semibold text-gray-700">
                                 Button Text
                               </label>
                               <select
@@ -3326,7 +3326,7 @@ function ThemesContent() {
 
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between">
-                              <label className="block text-sm font-semibold text-gray-700">
+                              <label className="block text-xs sm:text-sm font-semibold text-gray-700">
                                 Button Link
                               </label>
                               <select
@@ -3377,29 +3377,29 @@ function ThemesContent() {
               id="footer-policies-section"
               className="border border-slate-200 shadow-xs rounded-xl overflow-hidden bg-white h-full mb-0"
             >
-              <div className="border-b border-gray-200 bg-gray-50/70 p-4 sm:p-5 flex items-center gap-3">
-                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg">
-                  <FiLayout className="w-5 h-5" />
+              <div className="border-b border-gray-200 bg-gray-50/70 p-3 sm:p-5 flex items-center gap-2.5 sm:gap-3">
+                <div className="p-1.5 sm:p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg shrink-0">
+                  <FiLayout className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <h2 className="text-lg font-bold text-gray-900">
+                <div className="min-w-0">
+                  <h2 className="text-sm sm:text-lg font-bold text-gray-900">
                     Footer Settings
                   </h2>
-                  <p className="text-xs text-gray-500 font-medium">
+                  <p className="text-[11px] sm:text-xs text-gray-500 font-medium">
                     Manage contact info and important links
                   </p>
                 </div>
               </div>
 
-              <div className="p-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+              <div className="p-3 sm:p-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10">
                   {/* Contact Info */}
-                  <div className="space-y-6">
-                    <h4 className="font-bold text-gray-800 border-b border-gray-100 pb-2 flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-gray-400" /> Contact
+                  <div className="space-y-4 sm:space-y-6 min-w-0">
+                    <h4 className="font-bold text-sm sm:text-base text-gray-800 border-b border-gray-100 pb-2 flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-gray-400 shrink-0" /> Contact
                       Information
                     </h4>
-                    <div className="space-y-5">
+                    <div className="space-y-4 sm:space-y-5">
                       <Input
                         label="Support Email"
                         type="email"
@@ -3428,7 +3428,7 @@ function ThemesContent() {
                           )}
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">
+                        <label className="block text-[11px] sm:text-xs font-semibold text-gray-700 mb-1 sm:mb-1.5 uppercase tracking-wide">
                           Store Address
                         </label>
                         <textarea
@@ -3441,16 +3441,16 @@ function ThemesContent() {
                             )
                           }
                           placeholder="123 Main St, City, Country"
-                          className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slate-600/20 focus:border-slate-600 bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[100px] resize-none"
+                          className="w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-200 rounded-xl text-xs sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slate-600/20 focus:border-slate-600 bg-gray-50/50 hover:bg-gray-50 text-gray-900 placeholder:text-gray-400 min-h-[80px] sm:min-h-[100px] resize-none"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Policy Content */}
-                  <div className="space-y-6">
-                    <h4 className="font-bold text-gray-800 border-b border-gray-100 pb-2 flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-gray-400" /> Policy
+                  <div className="space-y-4 sm:space-y-6 min-w-0">
+                    <h4 className="font-bold text-sm sm:text-base text-gray-800 border-b border-gray-100 pb-2 flex items-center gap-2">
+                      <Shield className="w-4 h-4 text-gray-400 shrink-0" /> Policy
                       Content
                     </h4>
                     <div className="space-y-3">
@@ -3471,7 +3471,7 @@ function ThemesContent() {
                           className="border border-gray-200 rounded-xl overflow-hidden bg-white"
                         >
                           <button
-                            className="w-full flex items-center justify-between p-4 bg-gray-50/50 hover:bg-gray-50 text-sm font-bold text-gray-700 transition-colors"
+                            className="w-full flex items-center justify-between p-3 sm:p-4 bg-gray-50/50 hover:bg-gray-50 text-xs sm:text-sm font-bold text-gray-700 transition-colors"
                             onClick={() =>
                               setActivePolicyTab(
                                 activePolicyTab === policy.id ? "" : policy.id,
@@ -3495,7 +3495,7 @@ function ThemesContent() {
                           </button>
 
                           {activePolicyTab === policy.id && (
-                            <div className="p-4 border-t border-gray-100">
+                            <div className="p-2.5 sm:p-4 border-t border-gray-100">
                               <Textarea
                                 value={
                                   footer.policies[
@@ -3522,7 +3522,7 @@ function ThemesContent() {
 
                   {/* Social Links & Copyright */}
                   <div className="lg:col-span-2 space-y-6 pt-4">
-                    <h4 className="font-bold text-gray-800 border-b border-gray-100 pb-2 flex items-center gap-2">
+                    <h4 className="font-bold text-xs sm:text-base text-gray-800 border-b border-gray-100 pb-2 flex items-center gap-2">
                       <LinkIcon className="w-4 h-4 text-gray-400" /> Social
                       Links & Copyright
                     </h4>
@@ -3583,31 +3583,31 @@ function ThemesContent() {
           {activeTab === "shipping" && (
             <Card
               id="shipping-section"
-              className="p-8 border border-gray-100 shadow-sm rounded-2xl bg-white animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-visible"
+              className="p-3.5 sm:p-8 border border-gray-100 shadow-sm rounded-xl sm:rounded-2xl bg-white animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-visible"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-slate-500/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
 
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg flex items-center justify-center shrink-0">
-                  <FiTruck className="w-5 h-5" />
+              <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-6">
+                <div className="p-1.5 sm:p-2 bg-slate-100 border border-slate-200 text-slate-600 rounded-lg flex items-center justify-center shrink-0">
+                  <FiTruck className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 tracking-tight">
+                <div className="min-w-0">
+                  <h3 className="text-sm sm:text-lg font-bold text-gray-900 tracking-tight">
                     Shipping Zones
                   </h3>
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-gray-500 text-[11px] sm:text-xs">
                     Configure delivery charges based on customer location.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-8">
+              <div className="space-y-5 sm:space-y-8">
                 {/* Default Shipping */}
-                <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
-                  <h4 className="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                <div className="bg-gray-50 rounded-xl p-3.5 sm:p-6 border border-gray-100">
+                  <h4 className="font-bold text-xs sm:text-base text-gray-800 mb-1.5 sm:mb-2 flex items-center gap-2">
                     Default Shipping Cost
                   </h4>
-                  <p className="text-sm text-gray-500 mb-4">
+                  <p className="text-xs sm:text-sm text-gray-500 mb-3 sm:mb-4">
                     This cost applies to any location that doesn't match a
                     specific zone below.
                   </p>
@@ -3626,12 +3626,12 @@ function ThemesContent() {
 
                 {/* Existing Zones */}
                 <div className="space-y-4">
-                  <h4 className="font-bold text-gray-800 flex items-center gap-2">
+                  <h4 className="font-bold text-xs sm:text-base text-gray-800 flex items-center gap-2">
                     Configured Zones
                   </h4>
                   {shippingZones.length === 0 ? (
-                    <div className="text-center py-8 bg-gray-50 rounded-xl border border-dashed border-gray-200">
-                      <p className="text-gray-500 text-sm">
+                    <div className="text-center py-6 sm:py-8 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+                      <p className="text-gray-500 text-xs sm:text-sm">
                         No shipping zones configured yet. Add one below.
                       </p>
                     </div>
@@ -3649,7 +3649,7 @@ function ThemesContent() {
                                 {zone.cost === 0 ? "Free" : `৳ ${zone.cost}`}
                               </span>
                             </h5>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-xs sm:text-sm text-gray-500">
                               <span className="font-medium text-gray-700">
                                 {zone.division}
                               </span>
@@ -3677,8 +3677,8 @@ function ThemesContent() {
                 </div>
 
                 {/* Add New Zone */}
-                <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                  <h4 className="font-bold text-gray-800 mb-4">Add New Zone</h4>
+                <div className="bg-white border border-gray-200 rounded-xl p-3.5 sm:p-6 shadow-sm">
+                  <h4 className="font-bold text-xs sm:text-base text-gray-800 mb-3 sm:mb-4">Add New Zone</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <Input
                       label="Zone Name"
@@ -3705,7 +3705,7 @@ function ThemesContent() {
                     />
 
                     <div className="space-y-1">
-                      <label className="text-sm font-semibold text-gray-700">
+                      <label className="text-xs sm:text-sm font-semibold text-gray-700">
                         Division
                       </label>
                       <Select
@@ -3734,7 +3734,7 @@ function ThemesContent() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-sm font-semibold text-gray-700 flex justify-between">
+                      <label className="text-xs sm:text-sm font-semibold text-gray-700 flex justify-between">
                         <span>Districts</span>
                         <span className="text-xs text-gray-400 font-normal">
                           Optional
@@ -3890,7 +3890,7 @@ function ThemesContent() {
                           </svg>
                         </div>
                         <div className="min-w-0">
-                          <h4 className="text-sm font-bold text-gray-900">
+                          <h4 className="text-xs sm:text-sm font-bold text-gray-900">
                             WhatsApp Chat
                           </h4>
                           <p className="text-xs text-gray-500 leading-snug">
@@ -3989,7 +3989,7 @@ function ThemesContent() {
                           </svg>
                         </div>
                         <div className="min-w-0">
-                          <h4 className="text-sm font-bold text-gray-900">
+                          <h4 className="text-xs sm:text-sm font-bold text-gray-900">
                             Facebook Messenger
                           </h4>
                           <p className="text-xs text-gray-500 leading-snug">
@@ -4136,15 +4136,15 @@ function ThemesContent() {
       </div>
 
       {/* Floating Action Bar */}
-      <div className="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:right-8 z-50 flex justify-center sm:justify-end pointer-events-none">
-        <div className="pointer-events-auto bg-white/95 backdrop-blur-xl p-2 sm:p-3.5 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.14)] border border-gray-200/70 flex items-center gap-3 w-full max-w-xs sm:max-w-none sm:w-auto">
+      <div className="fixed bottom-3 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-8 z-50 flex justify-center sm:justify-end pointer-events-none">
+        <div className="pointer-events-auto bg-white/95 backdrop-blur-xl p-1.5 sm:p-3.5 rounded-xl sm:rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.14)] border border-gray-200/70 flex items-center gap-3 w-full sm:w-auto">
           <p className="text-xs sm:text-sm text-gray-500 font-medium ml-2 hidden md:block whitespace-nowrap">
             Update theme to save changes
           </p>
           <button
             onClick={handleSaveTheme}
             disabled={saving}
-            className="px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 shadow-md shadow-blue-500/25 hover:shadow-blue-500/40 w-full sm:w-auto whitespace-nowrap cursor-pointer"
+            className="px-4 sm:px-7 py-2 sm:py-3 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 shadow-md shadow-blue-500/25 hover:shadow-blue-500/40 w-full sm:w-auto whitespace-nowrap cursor-pointer"
           >
             <Save className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
             <span>{saving ? "Saving Changes..." : "Save Theme Settings"}</span>
