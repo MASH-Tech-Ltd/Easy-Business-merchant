@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from 'react-hot-toast';
 import { SocketProvider } from '@/context/SocketContext';
 import PlatformTrackingScripts from '@/components/landing/PlatformTrackingScripts';
+import PwaSplashScreen from '@/components/PwaSplashScreen';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const righteous = Righteous({ weight: '400', subsets: ['latin'], variable: '--font-righteous' });
@@ -51,10 +52,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/masheco-logo.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [
-      { url: '/masheco-logo.png', sizes: '180x180', type: 'image/png' },
+      { url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
     shortcut: ['/favicon.ico'],
   },
@@ -214,9 +216,9 @@ export default function RootLayout({
       <head>
         {/* Explicit Favicons for Googlebot-Image, Google Favicon & Browsers */}
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/masheco-logo.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/masheco-logo.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/masheco-logo.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
 
         <script
           type="application/ld+json"
@@ -228,6 +230,7 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col font-sans">
+        <PwaSplashScreen />
         <PlatformTrackingScripts />
         <Toaster position="top-right" />
         <SocketProvider>

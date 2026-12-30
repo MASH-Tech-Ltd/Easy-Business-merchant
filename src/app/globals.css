@@ -85,3 +85,10 @@ body {
   margin-bottom: 0.35rem !important;
   line-height: 1.85 !important;
 }
+
+/* Installed PWA standalone mode: 80% compact scale without breaking fixed layouts */
+@media (display-mode: standalone) {
+  html {
+    font-size: 80%;
+  }
+}
