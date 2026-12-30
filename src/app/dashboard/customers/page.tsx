@@ -432,7 +432,7 @@ export default function CustomersPage() {
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-gray-900">{customer.name}</span>
                             {isBlocked && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">
                                 Blocked
                               </span>
                             )}
@@ -552,7 +552,7 @@ export default function CustomersPage() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="text-lg font-bold tracking-tight">{selectedCustomer.name}</h2>
                     {selectedCustomer.phone && blockedPhones.has(normalizeBDPhone(selectedCustomer.phone)) && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/30 text-red-100 border border-red-300/30 uppercase">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-500/30 text-red-100 border border-red-300/30 uppercase">
                         Blocked
                       </span>
                     )}
@@ -646,7 +646,7 @@ export default function CustomersPage() {
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 capitalize">
+                          <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-gray-100 text-gray-700 capitalize">
                             {order.status}
                           </span>
                           <span className="text-sm font-bold text-gray-900">

@@ -506,10 +506,10 @@ export default function CheckoutLeadsPage() {
                       <div className="text-sm font-medium text-gray-900">{new Date(lead.updatedAt).toLocaleDateString('en-GB')}</div>
                       <div className="text-xs text-gray-500">{new Date(lead.updatedAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
                     </td>
-                    <td className="px-6 py-4">
-                      <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border capitalize ${
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold border capitalize ${
                         lead.status === 'completed' || lead.status === 'recovered'
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                           : 'bg-slate-100 text-slate-700 border-slate-200'
                       }`}>
                         {lead.status === 'completed' ? 'Recovered' : lead.status}
@@ -652,7 +652,7 @@ export default function CheckoutLeadsPage() {
                   <h2 className="text-lg font-bold tracking-tight">
                     {`${selectedLead.firstName || ''} ${selectedLead.lastName || ''}`.trim() || 'Guest Customer'}
                   </h2>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                  <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider ${
                     selectedLead.status === 'completed'
                       ? 'bg-emerald-400/20 text-emerald-100 border border-emerald-300/30'
                       : 'bg-amber-400/20 text-amber-100 border border-amber-300/30'

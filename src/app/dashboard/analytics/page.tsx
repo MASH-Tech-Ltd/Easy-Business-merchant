@@ -387,7 +387,7 @@ export default function AnalyticsPage() {
                     </span>
                   </td>
                   <td className="p-4">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap
                       ${order.status === 'delivered' ? 'bg-green-50 text-green-700 border-green-200' : 
                         order.status === 'pending' ? 'bg-orange-50 text-orange-700 border-orange-200' : 
                         order.status === 'cancelled' ? 'bg-red-50 text-red-700 border-red-200' : 

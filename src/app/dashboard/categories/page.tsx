@@ -394,12 +394,12 @@ export default function CategoriesPage() {
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                        className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap ${
                           category.status === "DRAFT"
-                            ? "bg-amber-100 text-amber-800"
+                            ? "bg-amber-50 text-amber-800 border border-amber-200"
                             : category.status === "INACTIVE"
-                              ? "bg-rose-100 text-rose-800"
-                              : "bg-green-100 text-green-800"
+                              ? "bg-rose-50 text-rose-800 border border-rose-200"
+                              : "bg-emerald-50 text-emerald-700 border border-emerald-200"
                         }`}
                       >
                         {category.status === "DRAFT"

@@ -417,43 +417,37 @@ export default function OrdersPage() {
     switch (status.toLowerCase()) {
       case "pending":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50/90 text-amber-700 border border-amber-200/80 capitalize">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 capitalize whitespace-nowrap">
             Pending
           </span>
         );
       case "confirmed":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50/90 text-blue-700 border border-blue-200/80 capitalize">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 capitalize whitespace-nowrap">
             Confirmed
           </span>
         );
       case "shipped":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-50/90 text-slate-700 border border-slate-200/80 capitalize">
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 capitalize whitespace-nowrap">
             Shipped
           </span>
         );
       case "delivered":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50/90 text-emerald-700 border border-emerald-200/80 capitalize">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 capitalize whitespace-nowrap">
             Delivered
           </span>
         );
       case "cancelled":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50/90 text-rose-700 border border-rose-200/80 capitalize">
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 capitalize whitespace-nowrap">
             Cancelled
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200 capitalize">
-            <span className="w-1.5 h-1.5 rounded-full bg-gray-500" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200 capitalize whitespace-nowrap">
             {status}
           </span>
         );
@@ -775,7 +769,7 @@ export default function OrdersPage() {
         <div className="hidden md:block overflow-x-auto flex-1">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-200">
+              <tr className="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-200 whitespace-nowrap">
                 <th className="px-6 py-4 font-bold">Order ID</th>
                 <th className="px-6 py-4 font-bold">Customer</th>
                 <th className="px-6 py-4 font-bold">Location</th>
@@ -813,7 +807,7 @@ export default function OrdersPage() {
                     key={order._id}
                     className="hover:bg-gray-50/80 transition-colors group"
                   >
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <span className="font-mono text-xs font-medium text-blue-600 bg-slate-50 px-2 py-1 rounded">
                         #
                         {order.orderId ||
@@ -823,7 +817,7 @@ export default function OrdersPage() {
                       </span>
                       {getOrderSourceBadges(order)}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="font-bold text-gray-900 text-sm">
                         {order.customerName}
                       </div>
@@ -831,7 +825,7 @@ export default function OrdersPage() {
                         {order.customerPhone}
                       </div>
                     </td>
-                    <td className="px-6 py-4 max-w-[200px]">
+                    <td className="px-6 py-4 max-w-[220px]">
                       <div
                         className="text-sm text-gray-700 truncate"
                         title={order.shippingAddress}
@@ -839,7 +833,7 @@ export default function OrdersPage() {
                         {order.shippingAddress}
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">
                         {new Date(order.createdAt).toLocaleDateString("en-GB")}
                       </div>
@@ -850,7 +844,7 @@ export default function OrdersPage() {
                         })}
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="font-bold text-gray-900 text-sm">
                         {order.totalPrice.toLocaleString()} BDT
                       </div>
@@ -858,10 +852,10 @@ export default function OrdersPage() {
                         {order.items?.length || 0} item(s)
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       {getStatusBadge(order.status)}
                     </td>
-                    <td className="pl-6 pr-8 py-4">
+                    <td className="pl-6 pr-8 py-4 whitespace-nowrap">
                       <div className="flex items-center justify-end gap-2">
                         {order.status === "pending" && (
                           <button

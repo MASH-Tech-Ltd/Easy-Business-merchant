@@ -126,7 +126,7 @@ export default function LandingPagesListPage() {
           <h2 className="text-base font-semibold text-gray-900">
             Landing Pages
             {quota && (
-              <span className="ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-200">
+              <span className="ml-2 text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-700 border border-gray-200">
                 {quota.hasAddon ? `${quota.used} / ${quota.limit} Used` : 'Add-on Required'}
               </span>
             )}
