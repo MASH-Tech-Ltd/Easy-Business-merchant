@@ -90,6 +90,13 @@ const availableThemes = [
     textColor: "#0f172a",
     accent: "#111827",
   },
+  {
+    id: "design-07",
+    name: "Design 07 (Modern Grid)",
+    color: "#f8fafc",
+    textColor: "#0f172a",
+    accent: "#2563eb",
+  },
 ];
 
 const STORE_TITLE_FONTS = [
