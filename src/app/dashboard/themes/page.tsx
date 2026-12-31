@@ -97,6 +97,13 @@ const availableThemes = [
     textColor: "#0f172a",
     accent: "#2563eb",
   },
+  {
+    id: "design-08",
+    name: "Design 08 (Ghorer Bazar)",
+    color: "#0f2922",
+    textColor: "#ffffff",
+    accent: "#ea580c",
+  },
 ];
 
 const STORE_TITLE_FONTS = [
