@@ -3573,20 +3573,6 @@ function ThemesContent() {
                         placeholder="https://tiktok.com/@yourstore"
                       />
                     </div>
-                    <div className="pt-2 max-w-md">
-                      <Input
-                        label="Copyright Text"
-                        type="text"
-                        value={footer.copyrightText}
-                        onChange={(e) =>
-                          setFooter((prev) => ({
-                            ...prev,
-                            copyrightText: e.target.value,
-                          }))
-                        }
-                        placeholder="© 2026 Your Store Name"
-                      />
-                    </div>
                   </div>
                 </div>
               </div>
