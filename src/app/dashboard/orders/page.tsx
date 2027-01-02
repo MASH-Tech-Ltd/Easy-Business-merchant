@@ -62,6 +62,8 @@ interface Order {
   isDeliveryChargePaid?: boolean;
   orderSourceType?: "storefront" | "manual";
   orderSource?: string;
+  deliveryMethod?: "standard" | "post_office";
+  postOfficeName?: string;
   consignmentId?: string;
   courierProvider?: string;
   trackingUrl?: string;

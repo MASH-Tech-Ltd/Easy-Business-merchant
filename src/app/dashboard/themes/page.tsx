@@ -723,6 +723,17 @@ function ThemesContent() {
   const [defaultShippingCost, setDefaultShippingCost] = useState(
     globalThemeCache?.defaultShippingCost ?? 120,
   );
+  const [postOfficeDelivery, setPostOfficeDelivery] = useState<{
+    enabled: boolean;
+    cost: number;
+    label: string;
+  }>(
+    globalThemeCache?.postOfficeDelivery || {
+      enabled: false,
+      cost: 60,
+      label: "ডাক বিভাগ / পোস্ট অফিস",
+    },
+  );
   const [shippingZones, setShippingZones] = useState<ShippingZone[]>(
     globalThemeCache?.shippingZones || [],
   );
@@ -891,6 +902,14 @@ function ThemesContent() {
           setShippingZones(themeData.shippingZones);
         if (themeData.defaultShippingCost !== undefined)
           setDefaultShippingCost(themeData.defaultShippingCost);
+        if (themeData.postOfficeDelivery) {
+          setPostOfficeDelivery({
+            enabled: Boolean(themeData.postOfficeDelivery.enabled),
+            cost: Number(themeData.postOfficeDelivery.cost ?? 60),
+            label:
+              themeData.postOfficeDelivery.label || "ডাক বিভাগ / পোস্ট অফিস",
+          });
+        }
 
         let contactEmail = themeData.footer?.contactInfo?.email || "";
         let contactPhone = themeData.footer?.contactInfo?.phone || "";
@@ -1025,6 +1044,11 @@ function ThemesContent() {
           bannerPreviewUrls: existingImgs.map((img) => img.secure_url),
           bannerExistingImages: existingImgs,
           defaultShippingCost: themeData.defaultShippingCost ?? 120,
+          postOfficeDelivery: themeData.postOfficeDelivery || {
+            enabled: false,
+            cost: 60,
+            label: "ডাক বিভাগ / পোস্ট অফিস",
+          },
           shippingZones: Array.isArray(themeData.shippingZones)
             ? themeData.shippingZones
             : [],
@@ -1209,6 +1233,7 @@ function ThemesContent() {
           },
           shippingZones,
           defaultShippingCost,
+          postOfficeDelivery,
           chatWidget,
         }),
       );
@@ -3622,6 +3647,74 @@ function ThemesContent() {
                       label="Amount (BDT)"
                     />
                   </div>
+                </div>
+
+                {/* Dak Bivag / Post Office Delivery */}
+                <div className="bg-gray-50 rounded-xl p-3.5 sm:p-6 border border-gray-100 space-y-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 className="font-bold text-xs sm:text-base text-gray-800 flex items-center gap-2">
+                        Post Office Delivery (ডাক বিভাগ / পোস্ট অফিস)
+                      </h4>
+                      <p className="text-xs sm:text-sm text-gray-500 mt-1">
+                        Enable Bangladesh Post Office (ডাক বিভাগ) as an optional
+                        delivery method on all storefront checkout pages with a
+                        custom flat delivery fee.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPostOfficeDelivery((prev) => ({
+                          ...prev,
+                          enabled: !prev.enabled,
+                        }))
+                      }
+                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
+                        postOfficeDelivery.enabled
+                          ? "bg-blue-600"
+                          : "bg-gray-200"
+                      }`}
+                      aria-label="Toggle Post Office Delivery"
+                    >
+                      <span
+                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                          postOfficeDelivery.enabled
+                            ? "translate-x-5"
+                            : "translate-x-0"
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {postOfficeDelivery.enabled && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2 border-t border-gray-200/80">
+                      <Input
+                        type="number"
+                        value={postOfficeDelivery.cost.toString()}
+                        onChange={(e) =>
+                          setPostOfficeDelivery((prev) => ({
+                            ...prev,
+                            cost: Math.max(0, Number(e.target.value) || 0),
+                          }))
+                        }
+                        placeholder="e.g. 60"
+                        label="Post Office Delivery Charge (BDT)"
+                      />
+                      <Input
+                        type="text"
+                        value={postOfficeDelivery.label}
+                        onChange={(e) =>
+                          setPostOfficeDelivery((prev) => ({
+                            ...prev,
+                            label: e.target.value,
+                          }))
+                        }
+                        placeholder="ডাক বিভাগ / পোস্ট অফিস"
+                        label="Checkout Option Label"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Existing Zones */}

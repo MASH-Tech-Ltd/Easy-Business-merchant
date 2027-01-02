@@ -29,6 +29,8 @@ interface Order {
   status: string;
   orderSourceType?: 'storefront' | 'manual';
   orderSource?: string;
+  deliveryMethod?: 'standard' | 'post_office';
+  postOfficeName?: string;
   createdAt: string;
   items: OrderItem[];
   consignmentId?: string;
@@ -51,6 +53,10 @@ export function EditOrderModal({ order, onClose, onSave }: EditOrderModalProps) 
   const [status, setStatus] = useState(order.status);
   const [paymentStatus, setPaymentStatus] = useState(order.paymentStatus || 'unpaid');
   const [isDeliveryChargePaid, setIsDeliveryChargePaid] = useState(order.isDeliveryChargePaid || false);
+  const [deliveryMethod, setDeliveryMethod] = useState<'standard' | 'post_office'>(
+    order.deliveryMethod === 'post_office' ? 'post_office' : 'standard'
+  );
+  const [postOfficeName, setPostOfficeName] = useState(order.postOfficeName || '');
   const [shippingCharge] = useState(derivedShippingCharge);
   const [discount, setDiscount] = useState(initialDiscount);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -82,6 +88,8 @@ export function EditOrderModal({ order, onClose, onSave }: EditOrderModalProps) 
       status,
       paymentStatus,
       isDeliveryChargePaid,
+      deliveryMethod,
+      postOfficeName: deliveryMethod === 'post_office' ? postOfficeName.trim() : '',
       shippingCharge,
       discount: normalizedDiscount,
       subTotal,
@@ -223,6 +231,34 @@ export function EditOrderModal({ order, onClose, onSave }: EditOrderModalProps) 
                   />
                   <span className="text-sm font-bold text-gray-700">Delivery Charge Paid in Advance</span>
                 </label>
+
+                <div className="mt-4">
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Delivery Method</label>
+                  <select
+                    value={deliveryMethod}
+                    onChange={(e) => setDeliveryMethod(e.target.value as 'standard' | 'post_office')}
+                    className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-100 focus:border-blue-600 bg-white font-medium text-gray-700"
+                  >
+                    <option value="standard">Regular Courier</option>
+                    <option value="post_office">Post Office (ডাক বিভাগ / পোস্ট অফিস)</option>
+                  </select>
+                </div>
+
+                {deliveryMethod === 'post_office' && (
+                  <div className="mt-3">
+                    <label className="block text-xs font-bold text-gray-600 mb-1.5">
+                      Post Office / Branch Name (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={postOfficeName}
+                      onChange={(e) => setPostOfficeName(e.target.value)}
+                      placeholder="e.g. Gazipur Sadar Post Office"
+                      maxLength={120}
+                      className="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-100 focus:border-blue-600 bg-white text-gray-800"
+                    />
+                  </div>
+                )}
               </div>
             </div>
 
